@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="body" x1="338" y1="326" x2="851" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#555F66"/>
+      <stop offset=".16" stop-color="#202B32"/>
+      <stop offset=".47" stop-color="#11191F"/>
+      <stop offset=".76" stop-color="#273239"/>
+      <stop offset="1" stop-color="#090F14"/>
+    </linearGradient>
+    <linearGradient id="top" x1="467" y1="304" x2="796" y2="393" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8F9999"/>
+      <stop offset=".18" stop-color="#3C484C"/>
+      <stop offset=".55" stop-color="#202A30"/>
+      <stop offset="1" stop-color="#697273"/>
+    </linearGradient>
+    <linearGradient id="front" x1="478" y1="394" x2="749" y2="602" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46535A"/>
+      <stop offset=".29" stop-color="#202B31"/>
+      <stop offset=".66" stop-color="#121A20"/>
+      <stop offset="1" stop-color="#536064"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="775" y1="383" x2="865" y2="602" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#626D70"/>
+      <stop offset=".13" stop-color="#2B363B"/>
+      <stop offset=".72" stop-color="#121A1F"/>
+      <stop offset="1" stop-color="#596366"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="352" y1="414" x2="453" y2="577" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A16C48"/>
+      <stop offset=".18" stop-color="#714632"/>
+      <stop offset=".54" stop-color="#422D27"/>
+      <stop offset=".83" stop-color="#624332"/>
+      <stop offset="1" stop-color="#B17D52"/>
+    </linearGradient>
+    <linearGradient id="lensBarrel" x1="535" y1="457" x2="773" y2="602" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A2A9A5"/>
+      <stop offset=".08" stop-color="#3C484B"/>
+      <stop offset=".19" stop-color="#141C21"/>
+      <stop offset=".3" stop-color="#737E7D"/>
+      <stop offset=".39" stop-color="#20292D"/>
+      <stop offset=".57" stop-color="#0A1117"/>
+      <stop offset=".75" stop-color="#485356"/>
+      <stop offset=".84" stop-color="#141B20"/>
+      <stop offset="1" stop-color="#8A918B"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="564" y1="446" x2="748" y2="596" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8D2C4"/>
+      <stop offset=".11" stop-color="#647174"/>
+      <stop offset=".25" stop-color="#151D23"/>
+      <stop offset=".43" stop-color="#B8B8AA"/>
+      <stop offset=".51" stop-color="#333D41"/>
+      <stop offset=".69" stop-color="#11191F"/>
+      <stop offset=".83" stop-color="#A6A79D"/>
+      <stop offset="1" stop-color="#303A3D"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0" cy="0" r="1" gradientTransform="matrix(75 72 -75 78 657 512)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B2D0CF"/>
+      <stop offset=".2" stop-color="#55777E"/>
+      <stop offset=".43" stop-color="#172C39"/>
+      <stop offset=".69" stop-color="#09151E"/>
+      <stop offset=".82" stop-color="#36545D"/>
+      <stop offset="1" stop-color="#090F16"/>
+    </radialGradient>
+    <radialGradient id="glassCore" cx="0" cy="0" r="1" gradientTransform="matrix(36 31 -37 43 659 514)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18303A"/>
+      <stop offset=".46" stop-color="#080E17"/>
+      <stop offset=".72" stop-color="#223843"/>
+      <stop offset="1" stop-color="#080D14"/>
+    </radialGradient>
+    <linearGradient id="stand" x1="590" y1="632" x2="623" y2="795" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B7B3A9"/>
+      <stop offset=".14" stop-color="#333D40"/>
+      <stop offset=".48" stop-color="#141C20"/>
+      <stop offset=".82" stop-color="#586164"/>
+      <stop offset="1" stop-color="#20282C"/>
+    </linearGradient>
+    <linearGradient id="softbox" x1="285" y1="250" x2="440" y2="431" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4DDB5" stop-opacity=".96"/>
+      <stop offset=".3" stop-color="#D6AE78" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#AF825D" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="print" x1="874" y1="241" x2="1007" y2="397" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6D9C4"/>
+      <stop offset="1" stop-color="#A99C88"/>
+    </linearGradient>
+    <linearGradient id="portraitBg" x1="899" y1="269" x2="982" y2="349" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A7B6B1"/>
+      <stop offset=".5" stop-color="#6D8381"/>
+      <stop offset="1" stop-color="#344D52"/>
+    </linearGradient>
+    <radialGradient id="stageGlow" cx="0" cy="0" r="1" gradientTransform="matrix(0 230 -465 0 610 655)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C99565" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#5D7275" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#112027" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="366" y1="709" x2="838" y2="758" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4D5552" stop-opacity=".16"/>
+      <stop offset=".48" stop-color="#B3845E" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#455258" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="shadow" x="235" y="295" width="771" height="567" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="23"/>
+    </filter>
+    <filter id="softBlur" x="200" y="175" width="300" height="330" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="lightBlur" x="329" y="292" width="662" height="422" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="printShadow" x="845" y="218" width="190" height="204" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <clipPath id="portraitClip">
+      <path d="M897 270h83v80h-83z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Warm studio spill and a softbox silhouette keep the transparent scene grounded. -->
+  <ellipse cx="610" cy="663" rx="416" ry="145" fill="url(#stageGlow)"/>
+  <g opacity=".66" filter="url(#softBlur)">
+    <path d="m286 256 67-42 116 196-74 41-109-195Z" fill="#D2A979" fill-opacity=".33"/>
+    <ellipse cx="359" cy="331" rx="80" ry="102" fill="#F0D5AC" fill-opacity=".2"/>
+  </g>
+  <path d="m310 247 68-36 112 196-76 43-104-203Z" fill="#313D40" fill-opacity=".54" stroke="#D9C4A2" stroke-opacity=".33" stroke-width="2"/>
+  <path d="m323 252 54-28 96 172-57 32-93-176Z" fill="url(#softbox)" opacity=".82"/>
+  <path d="M352 433 309 579m69-177-50 190" stroke="#7D817A" stroke-opacity=".52" stroke-width="5"/>
+  <path d="m329 583-56 31m50-19 52 31" stroke="#3D494B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="356" cy="434" r="7" fill="#D2B489" fill-opacity=".74"/>
+
+  <!-- Floating finished portrait print, kept within the same studio scene. -->
+  <g transform="rotate(7 944 321)">
+    <rect x="867" y="229" width="146" height="179" rx="4" fill="#171E20" fill-opacity=".34" filter="url(#printShadow)"/>
+    <path d="M874 231h137v171H874z" fill="url(#print)"/>
+    <path d="M883 241h119v124H883z" fill="url(#portraitBg)"/>
+    <g clip-path="url(#portraitClip)">
+      <path d="M880 360c16-36 34-48 62-50 27-2 47 12 62 52l4 25H880v-27Z" fill="#26383A"/>
+      <path d="M922 295c-1-21 8-34 24-34 16 1 24 15 22 34l-4 16c-4 12-11 18-20 18-10 0-17-8-20-19l-2-15Z" fill="#C9A88D"/>
+      <path d="M918 295c-3-19 4-34 18-39 17-7 33 4 36 20l-4 8c-7-7-17-12-25-12-5 13-13 19-25 23Z" fill="#403833"/>
+      <path d="M934 329c8 6 18 7 27 0l11 30h-48l10-30Z" fill="#D1B69A"/>
+      <path d="M911 368c12-20 24-30 38-30 17 0 30 12 40 34l-78-4Z" fill="#667C78"/>
+      <path d="M892 264c18-18 39-26 63-22" stroke="#F0DAB9" stroke-opacity=".63" stroke-width="4"/>
+    </g>
+    <path d="M884 371h117v22H884z" fill="#D9CCB8"/>
+    <path d="M890 381h47" stroke="#786F62" stroke-opacity=".43" stroke-width="2"/>
+    <path d="M993 247v9m-102 114h8" stroke="#F7EBDD" stroke-opacity=".82" stroke-width="2"/>
+  </g>
+
+  <!-- Diffuse floor contact and the camera's restrained reflection. -->
+  <ellipse cx="619" cy="741" rx="328" ry="50" fill="#071117" fill-opacity=".48" filter="url(#shadow)"/>
+  <path d="M356 704c114 21 347 25 500-1l-35 45c-119 37-319 26-427 1l-38-45Z" fill="url(#floor)"/>
+  <path d="M444 726c83 15 229 15 323-1" stroke="#D9B183" stroke-opacity=".16" stroke-width="2"/>
+
+  <!-- Camera body: sculpted shoulders, matte magnesium shell, and tactile leather. -->
+  <path d="M346 388c0-18 14-33 32-35l92-11 34-40c9-11 23-18 37-18h173c16 0 31 8 39 21l24 37 77 17c19 4 32 20 32 39v193c0 23-18 41-41 41H386c-22 0-40-18-40-40V388Z" fill="url(#body)" stroke="#C5C7BB" stroke-opacity=".5" stroke-width="3"/>
+  <path d="m469 344 34-42c7-9 18-14 30-14h177c12 0 23 6 29 16l28 42-22 21H478l-9-23Z" fill="url(#top)" stroke="#AEB3AD" stroke-opacity=".56" stroke-width="2"/>
+  <path d="M363 398c0-16 12-29 28-31l74-9v216l-77-1c-14 0-25-11-25-25V398Z" fill="url(#leather)" stroke="#C4A17C" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M375 403v160m14-166v173m14-174v174m14-176v178m14-180v180" stroke="#D5AE83" stroke-opacity=".27" stroke-width="2"/>
+  <path d="M374 398c13-9 45-15 76-15m-72 191c22 7 43 8 72 6" stroke="#E4C29C" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M779 372c32 3 59 11 81 21v182c-25 12-50 17-79 16l-4-219Z" fill="url(#grip)" stroke="#A9B0AB" stroke-opacity=".44" stroke-width="2"/>
+  <path d="M797 397c16 4 31 9 46 16m-46 7c16 4 31 9 46 16m-46 7c16 4 31 9 46 16m-46 7c16 4 31 9 46 16m-46 7c16 4 31 9 46 16m-46 7c16 4 31 9 46 16" stroke="#C7C9BD" stroke-opacity=".19" stroke-width="2"/>
+  <path d="M355 420c-4 46-4 106 0 147m490-174c11 13 15 33 15 54v82c0 21-6 40-17 54" stroke="#E4D1B7" stroke-opacity=".38" stroke-width="2"/>
+
+  <!-- Top controls and viewfinder. -->
+  <path d="M492 345c21-17 54-26 93-27" stroke="#E0C7A4" stroke-opacity=".52" stroke-width="2"/>
+  <path d="M512 321h103c8 0 15 7 15 15v20H509v-20c0-8 1-12 3-15Z" fill="#182126" stroke="#AEB3AA" stroke-opacity=".64" stroke-width="2"/>
+  <path d="M525 327h78v22h-78z" fill="#4B5B60" stroke="#C8C4B6" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M533 333h61v10h-61z" fill="#13232A"/>
+  <path d="M535 335h58" stroke="#9BC4C5" stroke-opacity=".6" stroke-width="2"/>
+  <rect x="666" y="302" width="75" height="12" rx="4" fill="#12191D" stroke="#8F9995" stroke-width="2"/>
+  <path d="M676 301v-10h54v10" stroke="#B8B8AC" stroke-width="3"/>
+  <path d="M474 350c-17 4-27 15-31 31l28 5 15-25-12-11Z" fill="#192126" stroke="#89918E" stroke-width="2"/>
+  <ellipse cx="459" cy="370" rx="16" ry="21" fill="#303B3E" stroke="#AEB1A7" stroke-width="2"/>
+  <ellipse cx="459" cy="370" rx="10" ry="14" fill="#101820"/>
+  <path d="M490 370h257" stroke="#AAB0AA" stroke-opacity=".27" stroke-width="2"/>
+  <path d="M761 354c13 1 26 4 39 9" stroke="#E9D7BD" stroke-opacity=".55" stroke-width="2"/>
+
+  <!-- Shutter dial, exposure wheel and warm metal shutter release. -->
+  <ellipse cx="780" cy="344" rx="35" ry="15" fill="#12191D" stroke="#AEB3AA" stroke-width="2"/>
+  <path d="M749 339v-7m10 4v-7m10 6v-7m10 8v-7m10 10v-7m10 12v-7" stroke="#D2C8B4" stroke-opacity=".78" stroke-width="2"/>
+  <ellipse cx="781" cy="337" rx="24" ry="11" fill="#596366" stroke="#D5C8B2" stroke-width="2"/>
+  <ellipse cx="781" cy="336" rx="15" ry="6" fill="#1B2428"/>
+  <circle cx="820" cy="360" r="10" fill="#B5895F" stroke="#E2C7A4" stroke-width="2"/>
+  <circle cx="820" cy="360" r="4" fill="#352C26"/>
+
+  <!-- Lens mount and barrel, concentric machined rings. -->
+  <path d="M495 420c0-15 12-27 27-27h237c15 0 27 12 27 27v169c0 15-12 27-27 27H522c-15 0-27-12-27-27V420Z" fill="#0B1217" stroke="#8C9999" stroke-width="3"/>
+  <path d="M508 428c0-11 9-20 20-20h220c11 0 20 9 20 20v154c0 11-9 20-20 20H528c-11 0-20-9-20-20V428Z" fill="url(#lensBarrel)" stroke="#C1C1B5" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M519 432v145m12-152v158m14-163v169m185-166v164m14-158v150m12-140v132" stroke="#D9D4C8" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M520 439h220M520 570h220" stroke="#11171A" stroke-opacity=".88" stroke-width="7"/>
+  <path d="M529 445h204M529 563h204" stroke="#AFB4AD" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M546 452c13-7 37-11 56-10m84 5c15 2 28 6 40 12M543 556c24 9 51 12 73 10m89-6c13-2 23-6 32-11" stroke="#ECE3D1" stroke-opacity=".46" stroke-width="2"/>
+  <path d="M575 447v-10m14 10v-10m14 10v-10m14 10v-10m14 10v-10m14 10v-10m14 10v-10m14 10v-10" stroke="#D7C8AE" stroke-opacity=".58" stroke-width="2"/>
+  <path d="M568 581v9m15-9v9m15-9v9m15-9v9m15-9v9m15-9v9m15-9v9m15-9v9" stroke="#0B1115" stroke-width="3"/>
+  <ellipse cx="658" cy="504" rx="105" ry="94" fill="url(#metal)" stroke="#D3D0C3" stroke-opacity=".77" stroke-width="3"/>
+  <ellipse cx="658" cy="504" rx="89" ry="79" fill="#10181D" stroke="#222D32" stroke-width="5"/>
+  <ellipse cx="658" cy="504" rx="78" ry="69" fill="url(#glass)" stroke="#9DA49F" stroke-width="3"/>
+  <ellipse cx="658" cy="504" rx="58" ry="52" fill="url(#glassCore)" stroke="#56676A" stroke-width="2"/>
+  <ellipse cx="658" cy="504" rx="37" ry="34" fill="#071019" stroke="#456068" stroke-width="3"/>
+  <ellipse cx="658" cy="504" rx="22" ry="20" fill="#101D26"/>
+  <path d="M601 473c14-21 36-31 62-29 12 1 23 5 32 12" stroke="#D9F0E9" stroke-opacity=".82" stroke-width="5" stroke-linecap="round"/>
+  <path d="M604 484c10-10 20-15 31-17" stroke="#F2DBB9" stroke-opacity=".76" stroke-width="3" stroke-linecap="round"/>
+  <path d="M692 549c17-7 30-18 39-34" stroke="#A7D2D0" stroke-opacity=".63" stroke-width="3" stroke-linecap="round"/>
+  <path d="M630 489c9-7 18-10 28-10" stroke="#E9F2E7" stroke-opacity=".64" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="674" cy="491" r="4" fill="#E9F4E8" fill-opacity=".85"/>
+  <path d="M652 535c9 1 16 0 23-4" stroke="#7FA1A2" stroke-opacity=".67" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Fine engraved markings, grip rivets and finder details. -->
+  <circle cx="527" cy="373" r="4" fill="#CDB28B"/>
+  <circle cx="542" cy="373" r="4" fill="#89918D"/>
+  <path d="M554 373h27" stroke="#B9B8AD" stroke-opacity=".56" stroke-width="2"/>
+  <rect x="610" y="359" width="65" height="11" rx="5" fill="#0B1115" stroke="#87908B" stroke-width="2"/>
+  <path d="M618 364h48" stroke="#AFC6C2" stroke-opacity=".62" stroke-width="2"/>
+  <circle cx="736" cy="374" r="11" fill="#202A2E" stroke="#A5AAA1" stroke-width="2"/>
+  <circle cx="736" cy="374" r="5" fill="#B3B1A4"/>
+  <circle cx="392" cy="590" r="3" fill="#D2B18B"/>
+  <circle cx="414" cy="590" r="3" fill="#D2B18B"/>
+  <path d="M400 611h45" stroke="#D8B18A" stroke-opacity=".56" stroke-width="2"/>
+  <path d="M842 421v117" stroke="#D6D3C7" stroke-opacity=".36" stroke-width="2"/>
+  <circle cx="836" cy="435" r="3" fill="#D8D0C0"/>
+  <circle cx="836" cy="528" r="3" fill="#D8D0C0"/>
+  <path d="m452 379 13 3m-13 8 12 3m-12 6 12 3" stroke="#D2C4AE" stroke-opacity=".42" stroke-width="2"/>
+
+  <!-- Camera plate, support head, and slim studio stand. -->
+  <path d="M527 615h263v20H527z" fill="#151D21" stroke="#909994" stroke-width="2"/>
+  <path d="M556 633h197l-12 24H568l-12-24Z" fill="url(#stand)" stroke="#BEC0B5" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M595 657h116v30H595z" fill="#252F33" stroke="#A1A7A1" stroke-width="2"/>
+  <path d="M606 661h94v21h-94z" fill="#11191E"/>
+  <circle cx="616" cy="671" r="4" fill="#B99065"/>
+  <circle cx="690" cy="671" r="4" fill="#B99065"/>
+  <path d="m614 688-45 77m100-77 2 88m34-88 51 77" stroke="url(#stand)" stroke-width="12" stroke-linecap="round"/>
+  <path d="m567 765-36 13m140-3 3 16m99-25 40 11" stroke="#374347" stroke-width="7" stroke-linecap="round"/>
+  <path d="M614 706h85" stroke="#C9B99F" stroke-opacity=".52" stroke-width="2"/>
+
+  <!-- Subtle edge reflections unify the camera with the warm/cool studio light. -->
+  <g filter="url(#lightBlur)" opacity=".24">
+    <path d="M379 388c127-42 351-47 455-3" stroke="#E7D0AC" stroke-width="9"/>
+    <path d="M380 613c120 28 345 30 456-7" stroke="#9BC2C4" stroke-width="8"/>
+    <ellipse cx="658" cy="505" rx="110" ry="96" stroke="#C9D6CB" stroke-width="8"/>
+  </g>
+  <path d="M388 369c91-23 185-28 274-25" stroke="#E5D0B2" stroke-opacity=".39" stroke-width="2"/>
+  <path d="M391 627c132 21 299 22 423-4" stroke="#B5CBC6" stroke-opacity=".31" stroke-width="2"/>
+</svg>

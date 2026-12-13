@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Graphic design workspace</title>
+  <desc id="desc">A transparent illustration of a laptop displaying a graphic design workspace in Adobe Illustrator.</desc>
+  <defs>
+    <style>image { display: none; }</style>
+    <linearGradient id="shell" x1="600" y1="82" x2="600" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#203846"/>
+      <stop offset="1" stop-color="#142833"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="575" y1="671" x2="575" y2="777" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7DDDA"/>
+      <stop offset="1" stop-color="#AAB7B7"/>
+    </linearGradient>
+    <filter id="deviceShadow" x="38" y="40" width="1124" height="806" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="19"/>
+      <feGaussianBlur stdDeviation="23"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 .09 0 0 0 0 .15 0 0 0 0 .18 0 0 0 .20 0"/>
+      <feBlend in2="BackgroundImageFix" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="181" y="100" width="838" height="551" rx="17"/>
+    </clipPath>
+    <clipPath id="posterClip">
+      <rect x="355" y="199" width="333" height="386" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#deviceShadow)">
+    <rect x="164" y="82" width="872" height="587" rx="31" fill="url(#shell)"/>
+    <rect x="181" y="100" width="838" height="551" rx="17" fill="#F3F4F0"/>
+    <circle cx="600" cy="91" r="3.5" fill="#647A82"/>
+
+    <g clip-path="url(#screenClip)">
+      <rect x="181" y="100" width="838" height="551" fill="#333333"/>
+
+      <!-- Adobe Illustrator-style application chrome -->
+      <rect x="181" y="100" width="838" height="53" fill="#252525"/>
+      <image x="198" y="111" width="95" height="27" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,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"/>
+      <rect x="198" y="108" width="23" height="28" rx="4" fill="#E65A2A"/>
+      <text x="202" y="127" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="-1">Ai</text>
+      <text x="230" y="119" fill="#F3F3F3" font-family="Arial, sans-serif" font-size="10" font-weight="600">Adobe Illustrator</text>
+      <text x="230" y="135" fill="#A9A9A9" font-family="Arial, sans-serif" font-size="7.5" letter-spacing=".3">Vector design workspace</text>
+      <path d="M362 108v35" stroke="#4A4A4A"/>
+      <text x="376" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">File</text>
+      <text x="402" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Edit</text>
+      <text x="429" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Object</text>
+      <text x="470" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Type</text>
+      <text x="499" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Select</text>
+      <text x="539" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Effect</text>
+      <text x="578" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">View</text>
+      <text x="610" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Window</text>
+      <text x="654" y="130" fill="#D3D3D3" font-family="Arial, sans-serif" font-size="8">Help</text>
+      <rect x="829" y="111" width="74" height="30" rx="7" fill="#3A3A3A"/>
+      <text x="846" y="130" fill="#D0D0D0" font-family="Arial, sans-serif" font-size="9">74%  ▾</text>
+      <rect x="914" y="111" width="82" height="30" rx="7" fill="#343A36"/>
+      <circle cx="929" cy="126" r="4" fill="#72B890"/>
+      <text x="940" y="130" fill="#B8D8C4" font-family="Arial, sans-serif" font-size="9">Saved</text>
+      <path d="M181 153h838" stroke="#4A4A4A"/>
+
+      <!-- Tool rail -->
+      <rect x="181" y="154" width="59" height="497" fill="#2C2C2C"/>
+      <path d="M240 154v497" stroke="#4A4A4A"/>
+      <rect x="192" y="168" width="36" height="36" rx="9" fill="#484848"/>
+      <path d="m204 177 12 12-7 2-3 7-2-21Z" fill="#F2F2F2"/>
+      <circle cx="209" cy="184" r="1.7" fill="#2C2C2C"/>
+      <rect x="192" y="214" width="36" height="36" rx="9" fill="#3A3A3A"/>
+      <path d="M201 222h18v18h-18zM201 231h18M210 222v18" stroke="#B9B9B9" stroke-width="1.4"/>
+      <rect x="192" y="260" width="36" height="36" rx="9" fill="#3A3A3A"/>
+      <path d="m202 286 13-16 5 5-13 16-6 2 1-7Z" stroke="#B9B9B9" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="192" y="306" width="36" height="36" rx="9" fill="#3A3A3A"/>
+      <path d="M201 315h18v18h-18zM205 320h10m-10 4h7m-7 4h9" stroke="#B9B9B9" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="192" y="352" width="36" height="36" rx="9" fill="#3A3A3A"/>
+      <circle cx="210" cy="370" r="8" stroke="#B9B9B9" stroke-width="1.4"/>
+      <path d="M210 362v16m-8-8h16" stroke="#B9B9B9" stroke-width="1.2"/>
+      <rect x="192" y="398" width="36" height="36" rx="9" fill="#3A3A3A"/>
+      <path d="m210 407 9 9-9 9-9-9 9-9Z" stroke="#B9B9B9" stroke-width="1.4"/>
+      <path d="M198 459h24" stroke="#555555"/>
+      <circle cx="210" cy="483" r="8" fill="#F1C34B"/>
+      <circle cx="210" cy="509" r="8" fill="#E45B3E"/>
+
+      <!-- Work surface -->
+      <rect x="240" y="154" width="572" height="497" fill="#3B3B3B"/>
+      <rect x="240" y="154" width="572" height="35" fill="#2E2E2E"/>
+      <path d="M240 189h572" stroke="#505050"/>
+      <text x="259" y="176" fill="#D0D0D0" font-family="Arial, sans-serif" font-size="9" letter-spacing=".2">Field Notes — Poster Study 04</text>
+      <path d="M432 170h47" stroke="#777777" stroke-width="3" stroke-linecap="round"/>
+      <path d="M493 170h25" stroke="#777777" stroke-width="3" stroke-linecap="round"/>
+      <rect x="745" y="162" width="48" height="18" rx="5" fill="#454545"/>
+      <path d="M755 171h9m4 0h15" stroke="#B9B9B9" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="355" y="199" width="333" height="386" fill="#222222" opacity=".72"/>
+
+      <g clip-path="url(#posterClip)">
+        <rect x="355" y="199" width="333" height="386" fill="#F1EBDD"/>
+        <path d="M355 199h333v41H355z" fill="#DDE96A"/>
+        <text x="375" y="225" fill="#27373A" font-family="Georgia, serif" font-size="9" font-weight="700" letter-spacing="1.25">VISUAL CULTURE / STUDY</text>
+        <text x="651" y="225" fill="#27373A" font-family="Georgia, serif" font-size="9" letter-spacing="1">04—24</text>
+
+        <text x="374" y="291" fill="#253237" font-family="Georgia, serif" font-size="48" font-weight="700" letter-spacing="-2.2">MAKE</text>
+        <text x="376" y="322" fill="#253237" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="5">A LITTLE</text>
+        <text x="376" y="346" fill="#253237" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="5">MORE</text>
+
+        <circle cx="590" cy="337" r="76" fill="#EA6547"/>
+        <path d="M514 337c0-42 34-76 76-76v76h-76Z" fill="#DDE96A"/>
+        <path d="M558 290c22-20 54-16 72 6 18 22 13 55-8 72-21 17-54 13-71-8" stroke="#27373A" stroke-width="8" stroke-linecap="round"/>
+        <path d="M504 366c24-25 48-26 71-4 17 16 31 17 48 4 12-9 26-12 43-3" stroke="#238276" stroke-width="12" stroke-linecap="round"/>
+        <path d="M528 377c20 16 44 17 66 4 18-10 34-8 49 5 12 10 24 12 39 7" stroke="#27373A" stroke-width="3" stroke-linecap="round"/>
+
+        <path d="M377 378h99v93h-99z" fill="#25373B"/>
+        <text x="390" y="405" fill="#F1EBDD" font-family="Georgia, serif" font-size="11" letter-spacing="1.2">THE ART OF</text>
+        <text x="390" y="438" fill="#DDE96A" font-family="Georgia, serif" font-size="31" font-weight="700">LOOKING</text>
+        <text x="391" y="457" fill="#E7E4D9" font-family="Georgia, serif" font-size="8" letter-spacing="1.1">FORM  /  COLOR  /  FEELING</text>
+
+        <path d="M501 430h160v63H501z" fill="#E56447"/>
+        <path d="M501 430h26v63h-26z" fill="#DDE96A"/>
+        <text x="542" y="456" fill="#FFF4E6" font-family="Georgia, serif" font-size="17" font-weight="700" letter-spacing="1">SHAPE</text>
+        <text x="543" y="476" fill="#FFF4E6" font-family="Georgia, serif" font-size="9" letter-spacing="2">YOUR OWN WORLD</text>
+
+        <path d="M378 493h283" stroke="#29393C" stroke-width="1"/>
+        <text x="378" y="518" fill="#29393C" font-family="Georgia, serif" font-size="9" letter-spacing="1.5">A STUDY IN CONTRAST</text>
+        <text x="378" y="555" fill="#29393C" font-family="Georgia, serif" font-size="26" font-weight="700" letter-spacing="2">IDEAS TAKE FORM.</text>
+        <circle cx="650" cy="548" r="13" fill="#238276"/>
+        <path d="M644 548h12m-6-6v12" stroke="#F4EBDD" stroke-width="1.5"/>
+
+        <!-- Active vector object and anchor points -->
+        <path d="M514 261h152v132H514z" stroke="#687FE3" stroke-width="1.2" stroke-dasharray="4 4" opacity=".9"/>
+        <circle cx="514" cy="261" r="3" fill="#F8F8F4" stroke="#687FE3" stroke-width="1.3"/>
+        <circle cx="666" cy="261" r="3" fill="#F8F8F4" stroke="#687FE3" stroke-width="1.3"/>
+        <circle cx="514" cy="393" r="3" fill="#F8F8F4" stroke="#687FE3" stroke-width="1.3"/>
+        <circle cx="666" cy="393" r="3" fill="#F8F8F4" stroke="#687FE3" stroke-width="1.3"/>
+      </g>
+      <path d="M355 199h333v386H355z" stroke="#CFD3CC"/>
+
+      <!-- Layers and art direction inspector -->
+      <rect x="812" y="154" width="207" height="497" fill="#2D2D2D"/>
+      <path d="M812 154v497" stroke="#4A4A4A"/>
+      <text x="831" y="177" fill="#D2D2D2" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">LAYERS</text>
+      <path d="M831 187h169" stroke="#4B4B4B"/>
+      <rect x="825" y="197" width="181" height="31" rx="6" fill="#414141"/>
+      <rect x="838" y="207" width="11" height="11" rx="2" fill="#E45E42"/>
+      <text x="859" y="216" fill="#EEEEEE" font-family="Arial, sans-serif" font-size="9">Circle / coral</text>
+      <circle cx="987" cy="212" r="2" fill="#AFAFAF"/>
+      <path d="M840 241h9v9h-9z" stroke="#8F8F8F"/>
+      <path d="M859 249h71" stroke="#777777" stroke-width="2" stroke-linecap="round"/>
+      <text x="859" y="248" fill="#BEBEBE" font-family="Arial, sans-serif" font-size="9">Headline type</text>
+      <path d="M840 265h9v9h-9z" stroke="#8F8F8F"/>
+      <path d="M859 273h71" stroke="#777777" stroke-width="2" stroke-linecap="round"/>
+      <text x="859" y="272" fill="#BEBEBE" font-family="Arial, sans-serif" font-size="9">Wave path</text>
+      <path d="M840 289h9v9h-9z" stroke="#8F8F8F"/>
+      <path d="M859 297h71" stroke="#777777" stroke-width="2" stroke-linecap="round"/>
+      <text x="859" y="296" fill="#BEBEBE" font-family="Arial, sans-serif" font-size="9">Paper grain</text>
+      <path d="M831 314h169" stroke="#4B4B4B"/>
+      <text x="831" y="338" fill="#D2D2D2" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">PALETTE</text>
+      <rect x="831" y="350" width="31" height="25" rx="5" fill="#25373B"/>
+      <rect x="870" y="350" width="31" height="25" rx="5" fill="#E56447"/>
+      <rect x="909" y="350" width="31" height="25" rx="5" fill="#DDE96A"/>
+      <rect x="948" y="350" width="31" height="25" rx="5" fill="#238276"/>
+      <text x="831" y="391" fill="#AAAAAA" font-family="Arial, sans-serif" font-size="8">INK     PAPRIKA     CITRON     JADE</text>
+      <path d="M831 405h169" stroke="#4B4B4B"/>
+      <text x="831" y="429" fill="#D2D2D2" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">TYPE STYLES</text>
+      <text x="831" y="465" fill="#F0F0F0" font-family="Georgia, serif" font-size="27" font-weight="700" letter-spacing="-1">Aa</text>
+      <text x="874" y="450" fill="#C5C5C5" font-family="Arial, sans-serif" font-size="9">Editorial Display</text>
+      <path d="M874 461h103" stroke="#777777" stroke-width="3" stroke-linecap="round"/>
+      <text x="831" y="501" fill="#E0E0E0" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3">FORM &amp; FEEL</text>
+      <text x="831" y="522" fill="#A8A8A8" font-family="Arial, sans-serif" font-size="8" letter-spacing=".7">UPPERCASE / TRACKED</text>
+      <path d="M831 540h169" stroke="#4B4B4B"/>
+      <text x="831" y="564" fill="#D2D2D2" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">ALIGNMENT</text>
+      <path d="M835 581h19m-19 5h13m-13 5h17M875 581h19m-19 5h13m-13 5h17M915 581h19m-19 5h13m-13 5h17" stroke="#B0B0B0" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="965" y="576" width="25" height="21" rx="4" fill="#414141"/>
+      <path d="M971 582h13m-13 4h13m-13 4h13" stroke="#78B99B" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M181 628h838" stroke="#4A4A4A"/>
+      <circle cx="199" cy="638" r="3" fill="#318579"/>
+      <text x="208" y="641" fill="#AAAAAA" font-family="Arial, sans-serif" font-size="8">VECTOR TOOL ACTIVE</text>
+      <text x="955" y="641" fill="#AAAAAA" font-family="Arial, sans-serif" font-size="8">RGB  /  300 DPI</text>
+    </g>
+
+    <!-- Keyboard deck -->
+    <path d="M145 669h910l66 70c6 7 1 16-10 17H89c-11-1-16-10-10-17l66-70Z" fill="url(#deck)"/>
+    <path d="M145 669h910l-11 12H156l-11-12Z" fill="#B6C1C0"/>
+    <path d="M314 691h572M300 701h600M327 711h546" stroke="#A3B0AF" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+    <path d="M535 692h130l13 13H522l13-13Z" fill="#C3CDCA"/>
+    <path d="M88 754c3 7 9 10 18 10h988c9 0 15-3 18-10l-8 21H96l-8-21Z" fill="#95A4A4"/>
+  </g>
+</svg>

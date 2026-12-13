@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="A film clapperboard marked scene 12, take 3.">
+<defs>
+<radialGradient id="bgA" cx="20%" cy="12%" r="75%"><stop offset="0" stop-color="#EE4B23" stop-opacity=".38"/><stop offset="1" stop-color="#EE4B23" stop-opacity="0"/></radialGradient>
+<radialGradient id="bgB" cx="85%" cy="95%" r="75%"><stop offset="0" stop-color="#1E9EA8" stop-opacity=".34"/><stop offset="1" stop-color="#1E9EA8" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a20"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+<filter id="blur8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="blur3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="blur1"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs>
+<rect width="800" height="600" fill="#0b0b0e"/>
+<rect width="800" height="600" fill="url(#bgA)"/>
+<rect width="800" height="600" fill="url(#bgB)"/>
+<defs>
+<filter id="chalk" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+<linearGradient id="slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2b31"/><stop offset=".5" stop-color="#141418"/><stop offset="1" stop-color="#0a0a0d"/></linearGradient>
+<linearGradient id="barShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<linearGradient id="hinge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5853"/><stop offset=".4" stop-color="#e4e0d8"/><stop offset="1" stop-color="#6a6862"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="barA"><rect x="-230" y="-50" width="460" height="46" rx="3"/></clipPath>
+<clipPath id="barB"><rect x="-230" y="-50" width="460" height="46" rx="3"/></clipPath>
+<radialGradient id="spot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="400" cy="330" rx="360" ry="250" fill="url(#spot)"/>
+<g transform="translate(400 300) rotate(-5)">
+<ellipse cx="14" cy="238" rx="270" ry="22" fill="#000" opacity=".65" filter="url(#blur14)"/>
+<rect x="-230" y="-8" width="460" height="228" rx="8" fill="url(#slate)"/>
+<rect x="-230" y="-8" width="460" height="228" rx="8" fill="none" stroke="#3a3a42" stroke-width="2"/>
+<rect x="-230" y="-8" width="460" height="228" rx="8" fill="url(#sheen)"/>
+<g stroke="#F4F0EB" stroke-opacity=".75" stroke-width="2.2" filter="url(#chalk)">
+<path d="M-212 40 H212 M-212 100 H212 M-212 160 H212 M-30 40 V160 M110 40 V100"/></g>
+<g font-family="'Courier New',Courier,monospace" fill="#F4F0EB" filter="url(#chalk)">
+<text x="-206" y="30" font-size="11" opacity=".7">PROD.</text><text x="-150" y="30" font-size="19" font-weight="700">OEUVRE MEDIA</text>
+<text x="-206" y="68" font-size="11" opacity=".7">SCENE</text><text x="-206" y="94" font-size="34" font-weight="700">12</text>
+<text x="-22" y="68" font-size="11" opacity=".7">TAKE</text><text x="-22" y="94" font-size="34" font-weight="700">03</text>
+<text x="118" y="68" font-size="11" opacity=".7">ROLL</text><text x="118" y="94" font-size="34" font-weight="700" fill="#F2692F">A</text>
+<text x="-206" y="128" font-size="11" opacity=".7">DIRECTOR</text><text x="-206" y="150" font-size="17">E. OKELLO</text>
+<text x="-22" y="128" font-size="11" opacity=".7">CAMERA</text><text x="-22" y="150" font-size="17">A-CAM / 24fps</text>
+<text x="-206" y="188" font-size="11" opacity=".7">DATE</text><text x="-206" y="208" font-size="15">30 / 10 / 26</text>
+<text x="-22" y="188" font-size="11" opacity=".7">LOCATION</text><text x="-22" y="208" font-size="15">ENTEBBE</text></g>
+<circle cx="190" cy="190" r="8" fill="#EE4B23"/><circle cx="187" cy="187" r="3" fill="#fff" opacity=".6"/>
+<!-- fixed bar -->
+<g clip-path="url(#barA)"><rect x="-230" y="-50" width="460" height="46" fill="#0b0b0e"/><polygon points="-271.8181818181818,-50 -250.9090909090909,-50 -223.3090909090909,-4 -244.21818181818182,-4" fill="#F4F0EB"/><polygon points="-230.0,-50 -209.0909090909091,-50 -181.4909090909091,-4 -202.4,-4" fill="#F4F0EB"/><polygon points="-188.1818181818182,-50 -167.27272727272728,-50 -139.6727272727273,-4 -160.5818181818182,-4" fill="#F4F0EB"/><polygon points="-146.36363636363637,-50 -125.45454545454547,-50 -97.85454545454547,-4 -118.76363636363638,-4" fill="#F4F0EB"/><polygon points="-104.54545454545453,-50 -83.63636363636363,-50 -56.03636363636363,-4 -76.94545454545454,-4" fill="#F4F0EB"/><polygon points="-62.72727272727272,-50 -41.81818181818181,-50 -14.218181818181815,-4 -35.127272727272725,-4" fill="#F4F0EB"/><polygon points="-20.909090909090907,-50 3.552713678800501e-15,-50 27.6,-4 6.690909090909091,-4" fill="#F4F0EB"/><polygon points="20.909090909090935,-50 41.81818181818184,-50 69.41818181818184,-4 48.50909090909093,-4" fill="#F4F0EB"/><polygon points="62.72727272727275,-50 83.63636363636365,-50 111.23636363636365,-4 90.32727272727274,-4" fill="#F4F0EB"/><polygon points="104.54545454545456,-50 125.45454545454547,-50 153.05454545454546,-4 132.14545454545456,-4" fill="#F4F0EB"/><polygon points="146.36363636363637,-50 167.27272727272728,-50 194.87272727272727,-4 173.96363636363637,-4" fill="#F4F0EB"/><polygon points="188.1818181818182,-50 209.0909090909091,-50 236.6909090909091,-4 215.78181818181818,-4" fill="#F4F0EB"/><polygon points="230.0,-50 250.9090909090909,-50 278.5090909090909,-4 257.6,-4" fill="#F4F0EB"/></g>
+<rect x="-230" y="-50" width="460" height="46" rx="3" fill="url(#barShade)"/>
+<rect x="-230" y="-50" width="460" height="46" rx="3" fill="none" stroke="#000" stroke-opacity=".5"/>
+<!-- clapper stick -->
+<g transform="rotate(-17 -214 -52)">
+<g transform="translate(0 -52)"><g clip-path="url(#barB)" transform="translate(0 52)"><rect x="-230" y="-50" width="460" height="46" fill="#0b0b0e"/><polygon points="-271.8181818181818,-50 -250.9090909090909,-50 -278.5090909090909,-4 -299.41818181818184,-4" fill="#F4F0EB"/><polygon points="-230.0,-50 -209.0909090909091,-50 -236.6909090909091,-4 -257.6,-4" fill="#F4F0EB"/><polygon points="-188.1818181818182,-50 -167.27272727272728,-50 -194.87272727272727,-4 -215.78181818181818,-4" fill="#F4F0EB"/><polygon points="-146.36363636363637,-50 -125.45454545454547,-50 -153.05454545454546,-4 -173.96363636363637,-4" fill="#F4F0EB"/><polygon points="-104.54545454545453,-50 -83.63636363636363,-50 -111.23636363636362,-4 -132.14545454545453,-4" fill="#F4F0EB"/><polygon points="-62.72727272727272,-50 -41.81818181818181,-50 -69.41818181818181,-4 -90.32727272727271,-4" fill="#F4F0EB"/><polygon points="-20.909090909090907,-50 3.552713678800501e-15,-50 -27.599999999999994,-4 -48.5090909090909,-4" fill="#F4F0EB"/><polygon points="20.909090909090935,-50 41.81818181818184,-50 14.218181818181844,-4 -6.690909090909063,-4" fill="#F4F0EB"/><polygon points="62.72727272727275,-50 83.63636363636365,-50 56.03636363636366,-4 35.127272727272754,-4" fill="#F4F0EB"/><polygon points="104.54545454545456,-50 125.45454545454547,-50 97.85454545454547,-4 76.94545454545457,-4" fill="#F4F0EB"/><polygon points="146.36363636363637,-50 167.27272727272728,-50 139.6727272727273,-4 118.76363636363638,-4" fill="#F4F0EB"/><polygon points="188.1818181818182,-50 209.0909090909091,-50 181.4909090909091,-4 160.5818181818182,-4" fill="#F4F0EB"/><polygon points="230.0,-50 250.9090909090909,-50 223.3090909090909,-4 202.4,-4" fill="#F4F0EB"/></g>
+<rect x="-230" y="-2" width="460" height="46" rx="3" fill="url(#barShade)"/>
+<rect x="-230" y="-2" width="460" height="46" rx="3" fill="none" stroke="#000" stroke-opacity=".5"/></g>
+</g>
+<rect x="-232" y="-54" width="44" height="52" rx="4" fill="url(#hinge)"/>
+<circle cx="-214" cy="-48" r="6" fill="#2b2a28"/><circle cx="-214" cy="-48" r="3" fill="#c9c5bc"/>
+<rect x="-232" y="-54" width="44" height="52" rx="4" fill="none" stroke="#000" stroke-opacity=".5"/>
+</g><rect width="800" height="600" fill="url(#vig)"/>
+</svg>

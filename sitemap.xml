@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- The service pages and blog posts use #/ addresses, which search engines treat as part of the home page,
+     so the home page is the one address listed here. See the note in INSTALL.txt about indexing blog posts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://oeuvremedia.org/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://oeuvremedia.org/images/og-cover.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/hs-digital-content.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/hs-events.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/hs-documentaries.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/mazoezi-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/pet-a-tree-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/petals-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/go-to-school.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/team-tumanyane-andrew.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/documentary-set.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/films-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/photo-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/gd-toolbar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://oeuvremedia.org/images/web-justicelink.jpg</image:loc></image:image>
   </url>
 </urlset>
