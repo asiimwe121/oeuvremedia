@@ -25,7 +25,7 @@
     '"services":*[_type=="service"]|order(order asc){title,"slug":slug.current,description,"photo":photo' + IMG + '},' +
     '"hero":*[_type=="heroSlide"]|order(order asc){title,description,tags,briefChoice,"slug":service->slug.current,"photo":photo' + IMG + '},' +
     '"partners":*[_type=="partner"]|order(order asc){name,"logo":logo' + IMG + '},' +
-    '"projects":*[_type=="project"]|order(order asc){title,subtitle,focus,"slug":slug.current,theme,tagline,intro,need,steps,actions,impact,"gallery":gallery[]{alt,caption,"url":asset->url,"w":asset->metadata.dimensions.width,"h":asset->metadata.dimensions.height},"photo":photo' + IMG + '},' +
+    '"projects":*[_type=="project"]|order(order asc){title,subtitle,focus,"slug":slug.current,theme,tagline,intro,need,steps,actions,impact,story,"gallery":gallery[]{alt,caption,"url":asset->url,"w":asset->metadata.dimensions.width,"h":asset->metadata.dimensions.height},"photo":photo' + IMG + '},' +
     '"gbPage":*[_type=="projectsPage"][0],' +
     '"about":*[_type=="aboutPage"][0],' +
     '"mz":*[_type=="mazoeziPage"][0],' +
@@ -478,6 +478,7 @@
     var frag = document.createDocumentFragment(), cfrag = document.createDocumentFragment();
     list.forEach(function (p, i) {
       var slug = slugOf(p), sec = tpl.cloneNode(true), no = (i < 9 ? '0' : '') + (i + 1);
+      OM.stories = OM.stories || {}; OM.stories[slug] = (p.story && p.story.length) ? p.story : null;
       sec.id = 'gb-' + slug; sec.setAttribute('data-slug', slug); sec.className = 'gb-proj' + (i % 2 ? ' gb-flip' : '');
       $('.gb-no', sec).textContent = no;
       var th = $('.gb-theme', sec); th.textContent = p.theme || ''; th.hidden = !has(p.theme);
@@ -4878,6 +4879,48 @@ body:not(.on-svc) #projects { padding-top: 0; }
   .gb-row.gb-picleft .gb-pic { order: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .om-pic-btn img { transition: none; } }
+/* Quote window: numbered steps so it reads in order */
+.qb .qb-in { counter-reset: qbstep; }
+.qb .qb-step:not([hidden]) { counter-increment: qbstep; }
+.qb.qb-one .qb-step > .bf-lab > span:first-child::before, .qb.qb-one .qb-step > legend > span:first-child::before {
+  content: counter(qbstep); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .6rem;
+  border: 1px solid currentColor; font-size: .72rem; letter-spacing: 0; vertical-align: middle; }
+.qb .qb-you { display: grid; gap: 1rem; }
+.qb .qb-you .bf-row { margin: 0; }
+.qb .qb-you-l { margin: 0; }
+.qb:not(.qb-one) .qb-you-l { display: none; }
+.qb.qb-one .qb-step > legend { margin-bottom: .7rem; }
+/* Full stories on the project pages: read like an article, with a photo beside each longer section */
+.om-story { display: grid; gap: clamp(3rem, 7vw, 6rem); }
+.mz-story-sec { padding-block: clamp(3rem, 7vw, 6rem); }
+.om-sec { display: grid; grid-template-columns: minmax(0, 46rem); }
+.om-sec.om-haspic { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+.om-sec.om-haspic.om-picleft { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.om-sec.om-picleft .om-sec-pic { order: -1; }
+.om-sec.om-long { align-items: start; }
+.om-sec.om-long .om-sec-pic { position: sticky; top: calc(var(--hh, 72px) + 24px); }
+.om-sec-pic { margin: 0; }
+.om-sec-pic .om-pic-btn { aspect-ratio: 4 / 3; }
+.om-sec-txt h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 1.1rem; text-wrap: balance; }
+.om-sec-txt h3 { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -.01em; margin: 1.6rem 0 .6rem; }
+.om-sec-txt p { font-size: 1.06rem; line-height: 1.72; margin: 0 0 1rem; max-width: 62ch; }
+.om-sec-txt p:last-child { margin-bottom: 0; }
+.om-sec-txt ul, .om-sec-txt ol { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .55rem; max-width: 62ch; }
+.om-sec-txt li { font-size: 1.03rem; line-height: 1.6; padding-left: .2rem; }
+.om-sec-txt li::marker { color: #007A72; }
+.om-sec-txt blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.2; letter-spacing: -.03em; max-width: 26ch; }
+.om-sec.om-short { grid-template-columns: minmax(0, 52rem); }
+.om-where-slot .mz-sec { padding: 0; background: none; }
+/* while a story is shown, the older short sections and summaries step aside (kept, not deleted) */
+.mz.mz-has-story > .mz-sec:not(.mz-story-sec):not(.mz-partner) { display: none; }
+.mz.mz-has-story .mz-lead, .mz.mz-has-story .mz-mission { display: none; }
+.gb-has-story .gb-intro, .gb-has-story .gb-copy > .gb-need, .gb-has-story .gb-copy > .gb-do, .gb-has-story .gb-copy > .gb-steps, .gb-has-story .gb-copy > .gb-imp { display: none !important; }
+@media (max-width: 760px) {
+  .om-sec.om-haspic, .om-sec.om-haspic.om-picleft { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .om-sec.om-picleft .om-sec-pic { order: 0; }
+  .om-sec.om-long .om-sec-pic { position: static; }
+  .om-sec-txt p, .om-sec-txt li { font-size: 1rem; }
+}
 /* No thick coloured side bars: quotes get type instead */
 .gb-quote { padding-left: 0 !important; border-left: 0 !important; position: relative; font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
 .gb-quote::before { content: "\201C"; position: absolute; left: -.55em; top: -.05em; color: #007A72; }
@@ -5079,7 +5122,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Digital Content</h2>
           <p class="hs-desc">Short video and social content built to hold attention and move people to act. Scripted, shot and edited for Instagram, TikTok, YouTube and more, with a content plan that keeps you posting.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>Social video</li><li>Reels & shorts</li><li>Content calendars</li><li>Editing & captions</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/digital-content" aria-label="Explore Digital Content">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Digital content" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/digital-content" aria-label="Explore Digital Content">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 8" inert aria-hidden="true">
@@ -5088,7 +5131,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Ads</h2>
           <p class="hs-desc">Commercials and campaign spots, cut to fit TV, online and social. Concept, shoot and edit in the lengths and formats each channel needs.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>TV commercials</li><li>Online ads</li><li>Social campaigns</li><li>Cut-downs & versions</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/ads" aria-label="Explore Ads">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Ads" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/ads" aria-label="Explore Ads">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="3 of 8" inert aria-hidden="true">
@@ -5097,7 +5140,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Events Videography</h2>
           <p class="hs-desc">Multi-camera event coverage with drone and gimbal shots, edited to share. Every key moment covered and delivered as a highlight film plus full-length edits.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>Multi-camera</li><li>Drone & gimbal</li><li>Highlight films</li><li>Live-ready edits</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/events" aria-label="Explore Events Videography">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Event videography" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/events" aria-label="Explore Events Videography">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="4 of 8" inert aria-hidden="true">
@@ -5106,7 +5149,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Documentaries</h2>
           <p class="hs-desc">Short and feature documentaries that let real stories speak for themselves. From research and interviews to the final edit, told with care.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>Short documentaries</li><li>Feature length</li><li>Interviews</li><li>Story development</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/documentary-films" aria-label="Explore Documentaries">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Films and documentaries" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/documentary-films" aria-label="Explore Documentaries">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="5 of 8" inert aria-hidden="true">
@@ -5115,7 +5158,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Films</h2>
           <p class="hs-desc">Short and feature films, produced from the first idea to the final cut. Script, casting, shooting and post-production handled under one roof.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>Short films</li><li>Feature films</li><li>Scripting</li><li>Post-production</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/films" aria-label="Explore Films">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Films and documentaries" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/films" aria-label="Explore Films">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="6 of 8" inert aria-hidden="true">
@@ -5124,7 +5167,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Photography</h2>
           <p class="hs-desc">Commercial, event and portrait photography shot to be used across your channels. Clean, edited images ready for your website, print and social media.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>Commercial</li><li>Events</li><li>Portraits</li><li>Edited & delivered</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/photography" aria-label="Explore Photography">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Photography" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/photography" aria-label="Explore Photography">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="7 of 8" inert aria-hidden="true">
@@ -5133,7 +5176,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Website Designing</h2>
           <p class="hs-desc">Websites and platforms that load fast, read well on a phone and are easy to update. Designed first, then built mobile-first and tested on real phones.</p>
           <ul class="hs-tags" aria-label="What we build"><li>Corporate websites</li><li>Landing pages</li><li>Platforms &amp; portals</li><li>Redesigns &amp; maintenance</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/website-designing" aria-label="Explore Website Designing">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Website design" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/website-designing" aria-label="Explore Website Designing">Explore</a></div>
         </div>
       </article>
       <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="8 of 8" inert aria-hidden="true">
@@ -5142,7 +5185,7 @@ p { text-wrap: pretty; }
           <h2 class="hs-title">Graphics Designing</h2>
           <p class="hs-desc">Logos, brand identity and print, from a business card to a billboard. Consistent, print-ready and screen-ready work across everything you publish.</p>
           <ul class="hs-tags" aria-label="What we cover"><li>Logos</li><li>Brand identity</li><li>Print & packaging</li><li>Social graphics</li></ul>
-          <div class="hs-act"><a class="hs-btn" href="#/graphics-designing" aria-label="Explore Graphics Designing">Explore</a><button type="button" class="hs-btn hs-btn-ghost" data-brief="Graphic design" data-quote>Get a price quote</button></div>
+          <div class="hs-act"><a class="hs-btn" href="#/graphics-designing" aria-label="Explore Graphics Designing">Explore</a></div>
         </div>
       </article>
     </div></div>
@@ -5312,7 +5355,7 @@ p { text-wrap: pretty; }
       </div>
       <div class="faq-list">
         <details class="faq-i" open><summary>What do you make?</summary><p>Digital content, ads, event videography, films and documentaries, photography, websites and graphic design. If your idea sits between two of those, say so in your brief and we’ll shape it with you. <a href="#services">See all services</a>.</p></details>
-        <details class="faq-i"><summary>How do I start a project?</summary><p>Use the <a href="#contact" data-brief="" data-quote>price quote form</a>. Pick what you need, add a budget and timeline if you have them, and send it on WhatsApp or by email. An Oeuvre Media producer replies with a plan built around what you asked for.</p></details>
+        <details class="faq-i"><summary>How do I start a project?</summary><p>Use the <a href="#contact">contact form</a>. Tell us what you need, who it is for and when you need it, and send it. An Oeuvre Media producer replies with a plan built around what you asked for.</p></details>
         <details class="faq-i"><summary>How much will it cost?</summary><p>It depends on the length, crew, locations and formats involved. A rough budget in your brief is enough for us to propose something that fits, and “Not sure yet” is a fine answer.</p></details>
         <details class="faq-i"><summary>How long does a project take?</summary><p>It depends on the format and how much needs shooting. Put your date in the brief, whether it’s an event, a launch or a deadline, and we’ll plan backwards from it.</p></details>
         <details class="faq-i"><summary>Where do you work?</summary><p>We work across East Africa, including Kenya and Tanzania. For projects elsewhere, send a brief and we’ll tell you what’s possible.</p></details>
@@ -5410,7 +5453,7 @@ p { text-wrap: pretty; }
             
             <h1 data-cms="t01">Videos made for the feed.</h1>
             <p class="lede" data-cms="t02">Reels, explainers and campaign clips, shot vertical and cut to hold attention.</p>
-            <div class="cta"><button type="button" class="btn" data-brief="Digital content" data-cms="t03">Start a project</button><button type="button" class="btn ghost" data-brief="Digital content" data-cms="t04" data-quote>Get price quote</button></div>
+            <div class="cta"><button type="button" class="btn" data-brief="Digital content" data-cms="t03">Start a project</button></div>
           </div>
         </div>
       </div>
@@ -5486,7 +5529,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t39">How we price it</h3>
         <p data-cms="t40" class="svx-price-text">Every quote is built around your brief, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How many videos you need</li><li>How long each one runs</li><li>Filming on location or in studio</li><li>How many platforms need their own version</li></ul>
-        <div class="cta-row"><button data-cms="t41" type="button" class="btn" data-brief="Digital content" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="digital-content" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Digital content">Contact us</button><button type="button" class="btn ghost svx-add" data-add="digital-content" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -5521,7 +5564,7 @@ p { text-wrap: pretty; }
         <figure class="ax-p ax-p1"><img data-cms-img="i01" src="images/ads-go-digital.jpg" width="1122" height="1402" alt="Ad design: It's time to go digital, with social media icons arranged as a clock face." loading="lazy"></figure>
         <figure class="ax-p ax-p2"><img data-cms-img="i02" src="images/ads-digital-marketer.jpg" width="1200" height="1600" alt="Ad design: a digital marketer's daily fuel, with a woman reaching out of a phone toward a glass of app icons." loading="lazy"></figure>
       </div>
-      <div class="cta-row ax-cta"><button data-cms="t03" type="button" class="btn" data-brief="Ads">Brief us on an ad</button><button data-cms="t04" type="button" class="btn ghost" data-brief="Ads" data-quote>Get price quote</button></div>
+      <div class="cta-row ax-cta"><button data-cms="t03" type="button" class="btn" data-brief="Ads">Brief us on an ad</button></div>
     </div>
   </div>
 
@@ -5580,7 +5623,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t22">How we price it</h3>
         <p data-cms="t23" class="svx-price-text">Every quote is built around your brief, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How many ads and versions you need</li><li>Whether there is a video shoot</li><li>Which channels: TV, online, social or print</li><li>Print sizes and quantities</li></ul>
-        <div class="cta-row"><button data-cms="t24" type="button" class="btn" data-brief="Ads" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="ads" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Ads">Contact us</button><button type="button" class="btn ghost svx-add" data-add="ads" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -5600,7 +5643,7 @@ p { text-wrap: pretty; }
   <section class="ax-sec ax-final">
     <div class="wrap ax-ctab">
       <h2 data-cms="t30" data-cms-mark="i.a" class="wsx-rv">Ready to run your <i class="a">ad?</i></h2>
-      <div class="cta-row wsx-rv"><button data-cms="t31" type="button" class="btn" data-brief="Ads">Start a project</button><button data-cms="t32" type="button" class="btn ghost" data-brief="Ads" data-quote>Get price quote</button></div>
+      <div class="cta-row wsx-rv"><button data-cms="t31" type="button" class="btn" data-brief="Ads">Start a project</button></div>
     </div>
   </section>
 </section>
@@ -5610,7 +5653,7 @@ p { text-wrap: pretty; }
     <div class="wrap ev2-copy">
         <h1 data-cms="t01">Keep the moment, share it again.</h1>
         <p data-cms="t02" class="lede">Multi-camera event films, edited to share.</p>
-      <div class="cta-row"><button data-cms="t03" type="button" class="btn" data-brief="Event videography">Book event coverage</button><button data-cms="t04" type="button" class="btn ghost" data-brief="Event videography" data-quote>Get price quote</button></div>
+      <div class="cta-row"><button data-cms="t03" type="button" class="btn" data-brief="Event videography">Book event coverage</button></div>
     </div>
   </div>
 
@@ -5676,7 +5719,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t32">How we price it</h3>
         <p data-cms="t33" class="svx-price-text">Every quote is built around your event, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How long the event runs</li><li>How many cameras and crew it needs</li><li>Drone coverage</li><li>Where the venue is</li><li>Which edits you need, and how soon</li></ul>
-        <div class="cta-row"><button data-cms="t34" type="button" class="btn" data-brief="Event videography" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="events" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Event videography">Contact us</button><button type="button" class="btn ghost svx-add" data-add="events" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -5710,7 +5753,7 @@ p { text-wrap: pretty; }
         <p data-cms="t39" class="dm-intro">By focusing on the people, communities and institutions driving development, humanitarian and corporate social investment programmes, we combine research, interviews, human-centred photography and video production into cohesive stories and campaigns, turning real-world interventions into compelling visual stories.</p>
       </div>
       <figure class="dm-stack dm-shot" aria-label="Behind the scenes on a film set"><img data-cms-img="i01" src="images/work-doc-crew.jpg" width="1200" height="800" alt="A documentary crew filming a community gathering outdoors" decoding="async" loading="lazy"></figure>
-      <div class="cta-row dm-hcta"><button data-cms="t03" type="button" class="btn" data-brief="Films and documentaries">Tell us the story</button><button data-cms="t04" type="button" class="btn ghost" data-brief="Films and documentaries" data-quote>Get price quote</button></div>
+      <div class="cta-row dm-hcta"><button data-cms="t03" type="button" class="btn" data-brief="Films and documentaries">Tell us the story</button></div>
     </div>
   </div>
 
@@ -5721,7 +5764,7 @@ p { text-wrap: pretty; }
         <h2 data-cms="t06">From research to final delivery</h2>
       </div>
       <ol class="dm-steps dm-steps-5"><li><b data-cms="t07">Research and development</b><span data-cms="t08">Time with the people and the place before the camera comes out.</span></li><li><b data-cms="t09">Pre-production</b><span data-cms="t10">Planning the story, the interviews, the locations and the crew.</span></li><li><b data-cms="t11">Production</b><span data-cms="t12">A small crew, natural light and long, patient interviews.</span></li><li><b data-cms="t13">Post-production</b><span data-cms="t14">Editing, sound and colour, shaped around what matters most.</span></li><li><b data-cms="t40">Deliverables</b><span data-cms="t41">The film, trailer, photos and poster, ready for screenings and online.</span></li></ol>
-      <div class="cta-row dm-cta"><button data-cms="t15" type="button" class="btn" data-brief="Films and documentaries">Start a documentary</button><button data-cms="t16" type="button" class="btn ghost" data-brief="Films and documentaries" data-quote>Get price quote</button></div>
+      <div class="cta-row dm-cta"><button data-cms="t15" type="button" class="btn" data-brief="Films and documentaries">Start a documentary</button></div>
     </div>
   </section>
   <section class="ev-sec dm-areas">
@@ -5767,7 +5810,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t22">How we price it</h3>
         <p data-cms="t23" class="svx-price-text">Every quote is built around the story, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>How many days of filming</li><li>Travel to locations</li><li>Research time before filming</li></ul>
-        <div class="cta-row"><button data-cms="t24" type="button" class="btn" data-brief="Films and documentaries" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="documentary-films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="documentary-films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -5797,7 +5840,7 @@ p { text-wrap: pretty; }
         <p data-cms="t03" class="fl-tag">Tell your story</p>
       </div>
       <figure class="fl-stack fl-shot"><img data-cms-img="i01" src="images/work-film-bts-4.jpg" width="1080" height="720" alt="A camera crew filming two actors in costume on a night set" decoding="async" loading="lazy"></figure>
-      <div class="cta-row fl-actions"><button data-cms="t04" type="button" class="btn" data-brief="Films and documentaries" data-quote>Get price quote</button><button data-cms="t05" type="button" class="btn ghost" data-brief="Films and documentaries">Pitch us a film</button><a data-cms="t06" class="btn ghost" href="#services">See all services</a></div>
+      <div class="cta-row fl-actions"><button data-cms="t05" type="button" class="btn ghost" data-brief="Films and documentaries">Pitch us a film</button><a data-cms="t06" class="btn ghost" href="#services">See all services</a></div>
     </div>
   </div>
     
@@ -5834,7 +5877,7 @@ p { text-wrap: pretty; }
         <div class="fl-cell"><div><svg viewBox="0 0 48 48"><path d="M8 12l32 24M8 36l32-24"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="38" r="4"/></svg><span class="fl-no">04</span><h3 data-cms="t16">Post-production</h3><p data-cms="t17">A tight edit, with sound and colour finished.</p></div></div>
         <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="3"/><path d="M21 15l10 6-10 6zM14 42h20"/></svg><span class="fl-no">05</span><h3 data-cms="t18">Deliverables</h3><p data-cms="t19">The film, trailer, posters and more, ready for its audience.</p></div></div>
       </div>
-      <div class="fl-cta"><div><h3 data-cms="t20">Have a story? Let’s make it.</h3><p data-cms="t21">Tell us the idea and who it is for. We will come back with a plan and a price.</p></div><button data-cms="t22" type="button" class="btn" data-brief="Films and documentaries" data-quote>Get price quote</button></div>
+      <div class="fl-cta"><div><h3 data-cms="t20">Have a story? Let’s make it.</h3><p data-cms="t21">Tell us the idea and who it is for. We will come back with a plan and a price.</p></div><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
     </div>
   </section>
 <!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
@@ -5870,7 +5913,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t28">How we price it</h3>
         <p data-cms="t29" class="svx-price-text">Every quote is built around the film, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>Size of the cast and crew</li><li>Locations</li><li>Number of shoot days</li></ul>
-        <div class="cta-row"><button data-cms="t30" type="button" class="btn" data-brief="Films and documentaries" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -5894,7 +5937,7 @@ p { text-wrap: pretty; }
     <img data-cms-img="i01" class="ph2-bg" src="images/work-photo-canoe.jpg" alt="Two fishermen paddling a canoe on the lake" width="735" height="490" loading="lazy">
     <div class="wrap ph2-copy">
       <h1 data-cms="t01">Light, caught at the right moment.</h1>
-      <div class="cta-row"><button data-cms="t02" type="button" class="btn" data-brief="Photography">Book a shoot</button><button data-cms="t03" type="button" class="btn ghost" data-brief="Photography" data-quote>Get price quote</button></div>
+      <div class="cta-row"><button data-cms="t02" type="button" class="btn" data-brief="Photography">Book a shoot</button></div>
     </div>
   </div>
   <section class="pg-sec ph2-what">
@@ -5953,7 +5996,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t17">How we price it</h3>
         <p data-cms="t18" class="svx-price-text">Every quote is built around the shoot, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How long the shoot runs</li><li>How many locations</li><li>How many edited images you need</li><li>Studio or on location</li></ul>
-        <div class="cta-row"><button data-cms="t19" type="button" class="btn" data-brief="Photography" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="photography" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Photography">Contact us</button><button type="button" class="btn ghost svx-add" data-add="photography" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -5980,7 +6023,7 @@ p { text-wrap: pretty; }
     <div class="wrap">
       <div class="ph2-cta">
         <h3 data-cms="t27">Need photos that look like your brand?</h3>
-        <div class="cta-row"><button data-cms="t28" type="button" class="btn" data-brief="Photography">Book a shoot</button><button data-cms="t29" type="button" class="btn ghost" data-brief="Photography" data-quote>Get price quote</button></div>
+        <div class="cta-row"><button data-cms="t28" type="button" class="btn" data-brief="Photography">Book a shoot</button></div>
       </div>
     </div>
   </section>
@@ -5992,7 +6035,7 @@ p { text-wrap: pretty; }
       <div class="wsx-hcopy">
         <h1><span class="l">Websites that</span> <span class="l">work as <i class="a">hard</i></span> <span class="l">as your brand.</span></h1>
         <div class="wsx-hcta">
-      <div class="cta-row"><button data-cms="t01" type="button" class="btn" data-brief="Website design">Start a web project</button><button data-cms="t02" type="button" class="btn ghost" data-brief="Website design" data-quote>Get price quote</button></div>
+      <div class="cta-row"><button data-cms="t01" type="button" class="btn" data-brief="Website design">Start a web project</button></div>
     </div>
       </div>
       <div class="wsx-stage" role="img" aria-label="Oeuvre Media website shown on a laptop, a tablet and a phone.">
@@ -6144,7 +6187,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t80">How we price it</h3>
         <p data-cms="t81" class="svx-price-text">Every quote is built around your site, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>How many pages</li><li>Features such as logins, maps or dashboards</li><li>Who writes the words and supplies the photos</li><li>Ongoing updates and support</li></ul>
-        <div class="cta-row"><button data-cms="t82" type="button" class="btn" data-brief="Website design" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="website-designing" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Website design">Contact us</button><button type="button" class="btn ghost svx-add" data-add="website-designing" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -6169,7 +6212,7 @@ p { text-wrap: pretty; }
   <section class="wsx-sec wsx-final">
     <div class="wrap wsx-cta">
       <h2 data-cms="t85" data-cms-mark="i.a" class="wsx-rv">Ready for a site that <i class="a">performs?</i></h2>
-      <div class="cta-row wsx-rv"><button data-cms="t86" type="button" class="btn" data-brief="Website design">Start a project</button><button data-cms="t87" type="button" class="btn ghost" data-brief="Website design" data-quote>Get price quote</button></div>
+      <div class="cta-row wsx-rv"><button data-cms="t86" type="button" class="btn" data-brief="Website design">Start a project</button></div>
     </div>
   </section>
 </section>
@@ -6194,7 +6237,7 @@ p { text-wrap: pretty; }
         <p data-cms="t01" class="gx-lede">Logos, brand identity and print, from a business card to a billboard.</p>
         <div class="gx-cta">
           <button data-cms="t02" type="button" class="gx-btn ghost" data-brief="Graphic design">Get a logo</button>
-          <button data-cms="t03" type="button" class="gx-btn" data-brief="Graphic design" data-quote>Get price quote</button>
+          
         </div>
       </div>
       <figure class="gx-poster" id="gx-poster">
@@ -6349,7 +6392,7 @@ p { text-wrap: pretty; }
         <h3 data-cms="t17">How we price it</h3>
         <p data-cms="t18" class="svx-price-text">Every quote is built around your brief, so there is no fixed price list. These are the things that change it:</p>
         <ul class="svx-factors" data-cms-skip><li>A logo on its own or a full identity</li><li>How many pieces you need</li><li>Print sizes, from a business card to a billboard</li></ul>
-        <div class="cta-row"><button data-cms="t19" type="button" class="btn" data-brief="Graphic design" data-quote>Get price quote</button><button type="button" class="btn ghost svx-add" data-add="graphics-designing" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Graphic design">Contact us</button><button type="button" class="btn ghost svx-add" data-add="graphics-designing" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
       </div>
     </div>
   </section>
@@ -9443,11 +9486,14 @@ export { AeroShards };
           <p class="mz-tag" data-mz="tagline">Empowering students through filmmaking for social change.</p>
           <p class="mz-lead" data-mz="lead">Mazoezi is a charity programme by Oeuvre Media that brings filmmaking and film business education into schools. Students learn to write, act, shoot and edit, and use their films to speak about the issues their communities face.</p>
           <p class="mz-mission"><span data-mz="mission_k">Our mission</span><b data-mz="mission">To put film at the heart of young people’s lives and learning.</b></p>
-          <div class="cta-row"><button type="button" class="btn" data-brief="A partnership on a social impact project">Partner on Mazoezi</button><a class="btn ghost" href="#mz-how">See how it works</a></div>
+          <div class="cta-row"><button type="button" class="btn" data-brief="A partnership on a social impact project">Partner on Mazoezi</button><a class="btn ghost" href="#mz-read">Read the full story</a></div>
         </div>
         <figure class="mz-hero-pic"><img id="mz-hero-img" src="images/mazoezi-1.jpg" alt="Students learning to use a film camera in a Mazoezi workshop" loading="lazy" decoding="async" width="1024" height="1535"></figure>
       </div>
     </header>
+    <section class="mz-sec mz-story-sec" id="mz-read">
+      <div class="wrap om-story" id="mz-story"></div>
+    </section>
     <section class="mz-sec mz-bg">
       <div class="wrap mz-split">
         <div><p class="eyebrow" data-mz="bg_k">Background</p><h2 class="mz-h2" data-mz="bg_t">Why film, why schools</h2></div>
@@ -9593,6 +9639,8 @@ export { AeroShards };
 </section>
 
 <!-- Blog (Stage 4). Posts load from Sanity only when someone opens #/blog. Wording comes from "Blog settings". -->
+<!-- Built-in copy of each project's full story (from the owner's documents). Studio's "Full story" replaces it once published. -->
+<script type="application/json" id="om-stories">{"mazoezi": [{"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project overview", "marks": [], "_key": "f8693e8f4074s0"}], "_key": "f8693e8f4074"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "From scriptwriting, acting, graphics designing, to production and marketing, Mazoezi, an innovative charity initiative by Oeuvre Media Company Limited, aims at empowering students through the art of filmmaking and film business education.", "marks": [], "_key": "4172e511d7f1s0"}], "_key": "4172e511d7f1"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project mission", "marks": [], "_key": "5a15964f349fs0"}], "_key": "5a15964f349f"}, {"_type": "block", "style": "blockquote", "markDefs": [], "children": [{"_type": "span", "text": "To put film at the heart of young people’s lives and learning.", "marks": [], "_key": "bb86b4a1ed1as0"}], "_key": "bb86b4a1ed1a"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Background", "marks": [], "_key": "dc4ebb33bd7as0"}], "_key": "dc4ebb33bd7a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "In Uganda and Africa at large, the film industry remains an untapped avenue for youth empowerment despite its ability to generate employment, foster cultural preservation, and spark social change. The Mazoezi Project aims to bridge this gap by integrating filmmaking into students’ educational journeys.", "marks": [], "_key": "c7df629f28c8s0"}], "_key": "c7df629f28c8"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Overall purpose", "marks": [], "_key": "5c97027cf974s0"}], "_key": "5c97027cf974"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Recognizing the transformative potential of storytelling, Mazoezi harnesses the creative energy of young minds, equipping them with the skills to express their perspectives, address community challenges, and build sustainable careers in the creative industry. By telling their stories, they inspire action and create a ripple effect of positive change within their schools and communities.", "marks": [], "_key": "2dcc9031a8fcs0"}], "_key": "2dcc9031a8fc"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Case study", "marks": [], "_key": "9b7886764874s0"}], "_key": "9b7886764874"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Teens and young adults are a key demographic for transformative change in society. 13- to 24-year-olds make up a larger proportion of film audiences than any other age group in Uganda and Africa at large and, they make up to 75% of the nation’s population.", "marks": [], "_key": "9fdbe5420cces0"}], "_key": "9fdbe5420cce"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We investigated these young people’s decision-making processes for leisure time activities and we discovered that, adolescence is such a key period for habit formation and perceptions. This is the age bracket during which young people are just beginning to make independent decisions and form habits and attitudes, and connecting with this group provides a key growth opportunity.", "marks": [], "_key": "8212e0ed0722s0"}], "_key": "8212e0ed0722"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Additionally, we explored the areas with which film has an advantage over, and discovered that teens and young adults are more influenced by their peers than it would be with older people.", "marks": [], "_key": "7057c86a660as0"}], "_key": "7057c86a660a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Young people are most influenced by their friends’ opinions and the most important factor for young people when deciding what to do with their free time is how much fun the activity is, if they can do it with friends, getting permission from parents, and the cost of doing it.", "marks": [], "_key": "2a5e0f1bad3fs0"}], "_key": "2a5e0f1bad3f"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "It is also to note that young people will choose to be involved with a non-curriculum activity by the influence of their peers.", "marks": [], "_key": "cc69a2bea701s0"}], "_key": "cc69a2bea701"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Therefore, picking at least one or two students in a class and making them an ambassador of; let’s say Climate change or menstrual health, shapes perceptions quickly, effectively and cheap.", "marks": [], "_key": "4fbf084d4d92s0"}], "_key": "4fbf084d4d92"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project work plan", "marks": [], "_key": "34d270d5bc41s0"}], "_key": "34d270d5bc41"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Annually, Mazoezi engages over 2,000 (two thousand) 13–24-year-olds and reaches up to 100 secondary, tertiary and university schools. Equivalently, 100 short films are made, and nearly a 5,000,000-audience reach.", "marks": [], "_key": "590b575b8e5bs0"}], "_key": "590b575b8e5b"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Extracurricular Film Clubs are formed in schools, each consisting of 15 members thoroughly selected from non-candidate classes.", "marks": [], "_key": "5cd2a75b8b89s0"}], "_key": "5cd2a75b8b89"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The project bisects Uganda into 13 zones and each zone consisting of 3 districts and providing 7 schools, amongst which they include; Four secondary schools, Two tertiary Institutions and One University. These in total mount to at least 91 schools. And, in each of the school, 15 students are selected, giving us a total sum of 1365 students trained at the end of each year.", "marks": [], "_key": "3c8660a5f1dbs0"}], "_key": "3c8660a5f1db"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Each club in every school is trained with skills of screenwriting, acting and film production and its members are assisted to produce a 15 minutes-long short film at the end of the training integrating themes impactful to society.", "marks": [], "_key": "19db57084c96s0"}], "_key": "19db57084c96"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Thereafter, we organize regional screenings and exhibitions of the short films on both local TV stations, digital media and the participant schools.", "marks": [], "_key": "a09d310a71b2s0"}], "_key": "a09d310a71b2"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project timeline / The process", "marks": [], "_key": "fe9031efba2ds0"}], "_key": "fe9031efba2d"}, {"_type": "block", "style": "h3", "markDefs": [], "children": [{"_type": "span", "text": "Term 1: 1–4 weeks", "marks": [], "_key": "8fe8a5096c50s0"}], "_key": "8fe8a5096c50"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are introduced to the project objectives.", "marks": [], "_key": "10f89b268bc5s0"}], "listItem": "bullet", "level": 1, "_key": "10f89b268bc5"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "A film club students association is opened and members are identified.", "marks": [], "_key": "6f4ef0d72659s0"}], "listItem": "bullet", "level": 1, "_key": "6f4ef0d72659"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are trained in storytelling and screenwriting", "marks": [], "_key": "1895b03024c7s0"}], "listItem": "bullet", "level": 1, "_key": "1895b03024c7"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are given an exercise to write their own scripts", "marks": [], "_key": "ea807c08796es0"}], "listItem": "bullet", "level": 1, "_key": "ea807c08796e"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are oriented in social change activities by an expert/ volunteer from an organization.", "marks": [], "_key": "bb7c004582cbs0"}], "listItem": "bullet", "level": 1, "_key": "bb7c004582cb"}, {"_type": "block", "style": "h3", "markDefs": [], "children": [{"_type": "span", "text": "Term 2: 1–4 weeks", "marks": [], "_key": "2ef9194bab38s0"}], "_key": "2ef9194bab38"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The Club is introduced to acting and auditioning is done.", "marks": [], "_key": "1b4ad037e2c4s0"}], "listItem": "bullet", "level": 1, "_key": "1b4ad037e2c4"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Rehearsals of the script they wrote are conducted", "marks": [], "_key": "9ad4ebad3361s0"}], "listItem": "bullet", "level": 1, "_key": "9ad4ebad3361"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Shooting of the script wrote by the student", "marks": [], "_key": "4884681f3906s0"}], "listItem": "bullet", "level": 1, "_key": "4884681f3906"}, {"_type": "block", "style": "h3", "markDefs": [], "children": [{"_type": "span", "text": "Term 3: 1–10 weeks", "marks": [], "_key": "311c758aa030s0"}], "_key": "311c758aa030"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The footage is handled by our experts and edited to a short film.", "marks": [], "_key": "83764519618as0"}], "listItem": "bullet", "level": 1, "_key": "83764519618a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Graphics designing and social media campaigns", "marks": [], "_key": "edc906808edbs0"}], "listItem": "bullet", "level": 1, "_key": "edc906808edb"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Radio and TV tours", "marks": [], "_key": "661aa8e18068s0"}], "listItem": "bullet", "level": 1, "_key": "661aa8e18068"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Exhibiting of the finished film at the closing day of the school to the school community, parents and all stakeholders.", "marks": [], "_key": "a85a089ffc96s0"}], "listItem": "bullet", "level": 1, "_key": "a85a089ffc96"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Screening of the film in surrounding communities and our social media platforms, mainly YouTube and our website.", "marks": [], "_key": "df2a5166771bs0"}], "listItem": "bullet", "level": 1, "_key": "df2a5166771b"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Circulating the film all over the country through our cross-culture campaign model.", "marks": [], "_key": "d294b0fdc1cbs0"}], "listItem": "bullet", "level": 1, "_key": "d294b0fdc1cb"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "How do we do it!", "marks": [], "_key": "3b0cbef5f930s0"}], "_key": "3b0cbef5f930"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "In the spirit of Partnerships for the Sustainable development goals, the Mazoezi program leverages partners’ objectives and goals, resources, networks, knowledge, and expertise, to identify key needs to advance Film Development in the country’s schools and regional contexts.", "marks": [], "_key": "9288260f98b1s0"}], "_key": "9288260f98b1"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Partnership opportunities", "marks": [], "_key": "33a011b6e3d0s0"}], "_key": "33a011b6e3d0"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We invite your company/ organisation to join us in this transformative journey. Contribute to the funding of workshops, the shooting of students’ short films, educational materials, and student social change programs.", "marks": [], "_key": "157ac0999ecas0"}], "_key": "157ac0999eca"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "There are no minimums to donations, and every shilling counts. So even if you don’t have the amount needed for an investment unit, you can still contribute any amount you can. – Even a single cent makes a difference.", "marks": [], "_key": "021b9d15b4bes0"}], "_key": "021b9d15b4be"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Conclusion", "marks": [], "_key": "e09f6beb7709s0"}], "_key": "e09f6beb7709"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Oeuvre Media Company is committed to making a difference in the lives of young Ugandans. We believe that with your partnership, we can create a brighter future for our students and contribute to the overall development of our society.", "marks": [], "_key": "2a32e1a1c5d8s0"}], "_key": "2a32e1a1c5d8"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Reach out for a discussion.", "marks": [], "_key": "7ab6da29bcaas0"}], "_key": "7ab6da29bcaa"}], "petals": [{"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Real change does not always require grand gestures—sometimes it starts with a single meal.", "marks": [], "_key": "506acf545062s0"}], "_key": "506acf545062"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We built Petals around a simple, tangible truth: the cost of one everyday lunch in Uganda, equals to three packets of sanitary pads—enough to support one secondary school student for an entire 90-day term. When our team, each gives up just one plate of food, they give a student three full months of uninterrupted confidence in the classroom.", "marks": [], "_key": "4425218b1772s0"}], "_key": "4425218b1772"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Every student deserves to show up to class with confidence, focus, and dignity. Yet across secondary schools in Uganda, lack of access to basic menstrual hygiene products forces many girls to miss critical days of learning every term.", "marks": [], "_key": "daab23d519b1s0"}], "_key": "daab23d519b1"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "What we do", "marks": [], "_key": "dc34fc5032e4s0"}], "_key": "dc34fc5032e4"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We deliver three packets of quality sanitary pads per student at the start of each 90-day school term.", "marks": [], "_key": "6eab35fed121s0"}], "_key": "6eab35fed121"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Petals run alongside Mazoezi, our hands-on secondary school filmmaking training program. We believe Mazoezi participants already carry the spark of a star amongst their peers; Petals ensures that none of these students is held back by something as fundamental as period care. With dignity secured, students can step in front of—and behind—the camera ready to stand out, collaborate, and tell their stories.", "marks": [], "_key": "14983ce0c833s0"}], "_key": "14983ce0c833"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Be part of the movement", "marks": [], "_key": "22cdc91ebf45s0"}], "_key": "22cdc91ebf45"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Pledge a single plate of lunch to keep one secondary school student supplied with sanitary pads for an entire 90-day term.", "marks": [], "_key": "e4417a143db3s0"}], "_key": "e4417a143db3"}], "pet-a-tree": [{"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Pet a Tree is an annual environmental conservation initiative integrated into Mazoezi, a student-focused film training project. Under the program, every participating school student receives a tree sapling, names it, and commits to nurturing it as a living companion (“pet”) throughout the school year. The program transforms abstract environmental education into an intimate, and lasting commitment to conservation. When a student plants and names a tree, it ceases to be just another sapling—it becomes family, guarded and nurtured until it thrives.", "marks": [], "_key": "ddbb80e8e370s0"}], "_key": "ddbb80e8e370"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Program objective", "marks": [], "_key": "77de309f293ds0"}], "_key": "77de309f293d"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Too often, trees are planted and forgotten—trampled on school compounds or eaten by stray animals in the community. Pet a Tree changes that. By pairing every sapling with a student who plants it, names it, and raises it like their own child, we turn anonymous seedlings into fiercely protected living legacies.", "marks": [], "_key": "7bb2bed132d4s0"}], "_key": "7bb2bed132d4"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Pet a Tree bridges technical film training with civic and ecological responsibility—giving students both a living stake in their local environment and the camera skills to document, reflect on, and advocate for it.", "marks": [], "_key": "785a142535dfs0"}], "_key": "785a142535df"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Peer-to-Peer Influence:", "marks": ["strong"], "_key": "5303242af874s0"}, {"_type": "span", "text": " As standout young filmmakers, Mazoezi participants lead by example—proving that caring for the climate is what true leaders do, and inspiring classmates to follow their lead.", "marks": [], "_key": "5303242af874s1"}], "_key": "5303242af874"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Sponsor a Tree. Empower a Classroom Role Model.", "marks": [], "_key": "5f6fba7e85e8s0"}], "_key": "5f6fba7e85e8"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Anywhere in the world, you can put a living tree into the hands of a young changemaker.", "marks": [], "_key": "78e71d09d24as0"}], "_key": "78e71d09d24a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "In the Mazoezi film training project, our student participants are already recognized as stars and creative leaders among their peers. When you donate a tree, it isn’t left unattended in a field—it is adopted, named, and fiercely protected by a student role model who sets the standard for their entire school.", "marks": [], "_key": "fc8a75349625s0"}], "_key": "fc8a75349625"}], "go-to-school": [{"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Under the Mazoezi secondary school filmmaking training project, The Shoes and Bikes program ensures that talent is never held back by distance or lack of basic essentials, and removes barriers that often push promising students toward dropping out.", "marks": [], "_key": "692d35eddc29s0"}], "_key": "692d35eddc29"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "When students are called upon to be role models—expected to shine as stars in their schools, they deserve to walk and ride with confidence. — Not walking miles to get to school or often in worn-out shoes.", "marks": [], "_key": "e8542914300bs0"}], "_key": "e8542914300b"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The program provides durable bicycles for long commutes and sharp school shoes for dignity—keeping them in class, restoring their confidence, and empowering them to shine as inspiring leaders among their peers.", "marks": [], "_key": "b53c64c69ec4s0"}], "_key": "b53c64c69ec4"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "How it works", "marks": [], "_key": "757d88bf3f21s0"}], "_key": "757d88bf3f21"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The Shoes and Bikes program is designed to elevate how Mazoezi participating students are perceived by their peers. When students step into school, looking sharp and arriving on time, they carry themselves differently—and their classmates notice.", "marks": [], "_key": "d67456612581s0"}], "_key": "d67456612581"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Bicycles for Distance:", "marks": ["strong"], "_key": "87da4769fdf9s0"}, {"_type": "span", "text": " We provide durable bicycles to both girls and boys in the Mazoezi program who travel long distances to and from school, turning exhausting daily commutes into fast, reliable journeys.", "marks": [], "_key": "87da4769fdf9s1"}], "listItem": "bullet", "level": 1, "_key": "87da4769fdf9"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Shoes for Dignity:", "marks": ["strong"], "_key": "c8f73fc45922s0"}, {"_type": "span", "text": " We equip participants who have torn or missing footwear with sharp, sturdy school shoes—ensuring every student steps onto campus and behind the camera looking neat, smart, and proud.", "marks": [], "_key": "c8f73fc45922s1"}], "listItem": "bullet", "level": 1, "_key": "c8f73fc45922"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "The impact", "marks": [], "_key": "2a19ddb53a96s0"}], "_key": "2a19ddb53a96"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "More than just transport and footwear, The Shoes and Bikes is an investment in student dignity, attendance, and leadership. By removing physical barriers and elevating how our trainees show up each day, we help Mazoezi participants become smart, confident, and inspiring figures across their school communities.", "marks": [], "_key": "1f9adb68c34es0"}], "_key": "1f9adb68c34e"}]}</script>
 <script>
 /* A photo from a project's gallery placed between paragraphs. Tapping it opens that project's photos full screen. */
 window.OMpic = function (tile, cls) {
@@ -9603,8 +9651,59 @@ window.OMpic = function (tile, cls) {
   b.addEventListener('click', function () { tile.click(); });
   return f;
 };
-/* Project write-ups (Petals, Pet a Tree, Shoes and Bikes): photo 1 of the gallery is the top photo; photos 2, 3 and 4 go beside
-   "Why it matters", "What we do" and "How it runs". They follow the gallery order set in Studio. */
+/* Full stories. Each project's write-up comes from its "Full story" in Studio (or the copy built into this page until then),
+   shown in the same order as the owner's documents. The story is split at each heading; a section with enough words gets
+   one photo beside it, in gallery order (photo 1 is the top photo). Sides alternate. Short one-line sections stand alone. */
+OM.stories = OM.stories || {};
+window.OMstoryFor = function (slug) {
+  var own = OM.stories[slug]; if (own && own.length) return own;
+  try { var all = JSON.parse(document.getElementById('om-stories').textContent); return all[slug] || null; } catch (e) { return null; }
+};
+window.OMstory = function (blocks, tiles, start, flip) {
+  function spanText(b) { return (b.children || []).map(function (c) { return c.text || ''; }).join(''); }
+  function inline(el, b) {
+    (b.children || []).forEach(function (c) {
+      var t = document.createTextNode(c.text || ''), m = c.marks || [], node = t;
+      if (m.indexOf('em') > -1) { var e = document.createElement('em'); e.appendChild(node); node = e; }
+      if (m.indexOf('strong') > -1) { var st = document.createElement('strong'); st.appendChild(node); node = st; }
+      el.appendChild(node);
+    });
+    return el;
+  }
+  var secs = [], cur = null;
+  (blocks || []).forEach(function (b) {
+    if (!b || b._type !== 'block' || !spanText(b).trim()) return;
+    if (b.style === 'h2' || !cur) { cur = { head: b.style === 'h2' ? b : null, body: [] }; secs.push(cur); if (b.style === 'h2') return; }
+    cur.body.push(b);
+  });
+  var frag = document.createDocumentFragment(), n = start || 1, side = flip ? 1 : 0, rows = [];
+  secs.forEach(function (sc) {
+    var row = document.createElement('section'), txt = document.createElement('div'), len = 0, list = null, listType = '';
+    row.className = 'om-sec'; txt.className = 'om-sec-txt';
+    if (sc.head) { var h = inline(document.createElement('h2'), sc.head); txt.appendChild(h); row.setAttribute('data-head', spanText(sc.head).toLowerCase()); }
+    sc.body.forEach(function (b) {
+      len += spanText(b).length;
+      if (b.listItem) {
+        var lt = b.listItem === 'number' ? 'ol' : 'ul';
+        if (!list || listType !== lt) { list = document.createElement(lt); listType = lt; txt.appendChild(list); }
+        list.appendChild(inline(document.createElement('li'), b)); return;
+      }
+      list = null;
+      var tag = b.style === 'h3' ? 'h3' : b.style === 'blockquote' ? 'blockquote' : 'p';
+      txt.appendChild(inline(document.createElement(tag), b));
+    });
+    row.appendChild(txt);
+    var t = tiles && tiles[n];
+    if (len >= 200 && t && t.querySelector('img')) {
+      row.appendChild(OMpic(t, 'om-sec-pic')); row.classList.add('om-haspic');
+      if (side % 2 === 1) row.classList.add('om-picleft');
+      if (len > 900) row.classList.add('om-long');
+      n++; side++;
+    } else if (len < 200) row.classList.add('om-short');
+    frag.appendChild(row); rows.push(row);
+  });
+  return { frag: frag, rows: rows };
+};
 (function () {
   var box = document.getElementById('gb-projects'); if (!box) return;
   var busy = false;
@@ -9612,7 +9711,8 @@ window.OMpic = function (tile, cls) {
     if (busy) return; busy = true;
     [].forEach.call(box.querySelectorAll('.gb-proj'), function (art) {
       var tiles = art.querySelectorAll('.gb-media .gb-tile'), copy = art.querySelector('.gb-copy'); if (!copy) return;
-      var key = [].map.call(tiles, function (t) { var i = t.querySelector('img'); return i ? i.getAttribute('src') : ''; }).join('|');
+      var slug = art.getAttribute('data-slug'), story = OMstoryFor(slug);
+      var key = [].map.call(tiles, function (t) { var i = t.querySelector('img'); return i ? i.getAttribute('src') : ''; }).join('|') + '#' + (story ? JSON.stringify(story).length : 0);
       if (art.getAttribute('data-pics') === key) return;
       art.setAttribute('data-pics', key);
       [].forEach.call(art.querySelectorAll('.gb-pic'), function (f) { f.remove(); });
@@ -9620,7 +9720,17 @@ window.OMpic = function (tile, cls) {
       if (!rows) { rows = document.createElement('div'); rows.className = 'wrap gb-rows'; grid.parentNode.insertBefore(rows, grid.nextSibling); }
       var blocks = ['.gb-need', '.gb-do', '.gb-steps', '.gb-imp'].map(function (sel) { return art.querySelector(sel); }).filter(Boolean);
       rows.textContent = '';
-      var n = 1, side = art.classList.contains('gb-flip') ? 1 : 0; /* start opposite the photo grid at the top */
+      var flip = art.classList.contains('gb-flip'); /* start opposite the photo at the top */
+      if (story) {
+        /* The full story replaces the short summary parts */
+        art.classList.add('gb-has-story');
+        blocks.forEach(function (blk) { copy.appendChild(blk); });
+        rows.classList.add('om-story');
+        rows.appendChild(OMstory(story, tiles, 1, flip).frag);
+        return;
+      }
+      art.classList.remove('gb-has-story'); rows.classList.remove('om-story');
+      var n = 1, side = flip ? 1 : 0;
       blocks.forEach(function (blk) {
         var row = document.createElement('div'); row.className = 'gb-row'; row.appendChild(blk); rows.appendChild(row);
         if (blk.hidden || !tiles[n] || !tiles[n].querySelector('img')) return;
@@ -9648,19 +9758,22 @@ window.OMpic = function (tile, cls) {
     spread(tiles);
     var first = tiles[0].querySelector('img'); if (first && hero) { hero.src = first.currentSrc || first.src; if (first.alt) hero.alt = first.alt; }
   }
-  /* One photo beside each reading section, in gallery order: photo 1 is the banner, photos 2 to 6 go into the sections,
-     and the rest stay in "Mazoezi in action". Reorder the gallery in Studio to choose which photo goes where. */
-  var SLOTS = ['.mz-bg', '.mz-purpose', '.mz-peers', '.mz-who', '.mz-show'];
+  /* The full Mazoezi story (Studio: Projects > Mazoezi > Full story), in the document's order, with photos beside it.
+     The regions list follows the work plan. The older short sections stay hidden while a story exists. */
   function spread(tiles) {
-    [].forEach.call(sec.querySelectorAll('.mz-pic'), function (f) { f.remove(); });
-    var k = 0;
-    SLOTS.forEach(function (sel) {
-      var t = tiles[k + 1], box = sec.querySelector(sel); if (!t || !box || !t.querySelector('img')) return;
-      var grid = box.querySelector('.mz-split') || box.querySelector('.wrap'), col = grid.querySelector(':scope > .mz-txtcol');
-      if (!col) { col = document.createElement('div'); col.className = 'mz-txtcol'; while (grid.firstChild) col.appendChild(grid.firstChild); grid.appendChild(col); }
-      grid.classList.add('mz-haspic'); grid.classList.toggle('mz-picleft', k % 2 === 1);
-      grid.appendChild(OMpic(t, 'mz-pic')); k++;
-    });
+    var story = OMstoryFor('mazoezi'), host = document.getElementById('mz-story'), where = sec.querySelector('.mz-where');
+    if (!host) return;
+    var mz = document.getElementById('mz');
+    host.textContent = '';
+    mz.classList.toggle('mz-has-story', !!story);
+    if (!story) return;
+    var r = OMstory(story, tiles, 1, true);
+    host.appendChild(r.frag);
+    var plan = r.rows.filter(function (row) { return /work plan/.test(row.getAttribute('data-head') || ''); })[0];
+    if (plan && where) {
+      var holder = document.createElement('div'); holder.className = 'om-where-slot'; plan.parentNode.insertBefore(holder, plan.nextSibling);
+      holder.appendChild(where);
+    }
   }
   new MutationObserver(fill).observe(sec, { attributes: true, attributeFilter: ['data-show'] });
   new MutationObserver(fill).observe(document.getElementById('gb-projects'), { childList: true });
@@ -9841,29 +9954,36 @@ window.OMpic = function (tile, cls) {
   <div class="qb-in">
     <div class="qb-head">
       <div>
-        <p class="qb-kicker"><i></i>Price quote</p>
+        <p class="qb-kicker"><i></i><span id="qb-kick">Price quote</span></p>
         <h3 class="qb-title" id="qb-title">Tell us what you need in <em>30 seconds.</em></h3>
       </div>
       <button type="button" class="qb-x" id="qb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-    <p class="qb-sub">Pick what applies. Your message opens in WhatsApp, ready to send.</p>
-    <fieldset class="bf-group" data-key="needs" data-multi="1">
+    <p class="qb-sub" id="qb-sub">Pick what applies. Your message opens in WhatsApp, ready to send.</p>
+    <fieldset class="bf-group qb-step" data-key="kind" data-multi="1" hidden>
+      <legend class="bf-lab"><span id="qb-kind-l">What kind?</span><em>Pick any</em></legend>
+      <div class="bf-chips" id="qb-kinds"></div>
+    </fieldset>
+    <fieldset class="bf-group qb-step" data-key="needs" data-multi="1">
       <legend class="bf-lab"><span>What do you need?</span><em>Pick any</em></legend>
       <div class="bf-chips"><button type="button" class="bf-chip" data-v="Digital content" aria-pressed="false">Digital content</button><button type="button" class="bf-chip" data-v="Ads" aria-pressed="false">Ads</button><button type="button" class="bf-chip" data-v="Event videography" aria-pressed="false">Event videography</button><button type="button" class="bf-chip" data-v="Films" aria-pressed="false">Films</button><button type="button" class="bf-chip" data-v="Documentaries" aria-pressed="false">Documentaries</button><button type="button" class="bf-chip" data-v="Photography" aria-pressed="false">Photography</button><button type="button" class="bf-chip" data-v="Website design" aria-pressed="false">Website design</button><button type="button" class="bf-chip" data-v="Graphic design" aria-pressed="false">Graphic design</button><button type="button" class="bf-chip" data-v="Social impact partnership" aria-pressed="false">Social impact partnership</button></div>
     </fieldset>
-    <fieldset class="bf-group" data-key="budget">
+    <fieldset class="bf-group qb-step" data-key="budget">
       <legend class="bf-lab"><span>Budget (UGX)</span><em>Rough is fine</em></legend>
       <div class="bf-chips"><button type="button" class="bf-chip" data-v="Under 1M" aria-pressed="false">Under 1M</button><button type="button" class="bf-chip" data-v="1M to 5M" aria-pressed="false">1M to 5M</button><button type="button" class="bf-chip" data-v="5M to 20M" aria-pressed="false">5M to 20M</button><button type="button" class="bf-chip" data-v="20M+" aria-pressed="false">20M+</button><button type="button" class="bf-chip" data-v="Not sure yet" aria-pressed="false">Not sure yet</button></div>
     </fieldset>
-    <fieldset class="bf-group" data-key="timeline">
-      <legend class="bf-lab"><span>Timeline</span></legend>
+    <fieldset class="bf-group qb-step" data-key="timeline">
+      <legend class="bf-lab"><span>When do you need it?</span></legend>
       <div class="bf-chips"><button type="button" class="bf-chip" data-v="This week" aria-pressed="false">This week</button><button type="button" class="bf-chip" data-v="Within a month" aria-pressed="false">Within a month</button><button type="button" class="bf-chip" data-v="1 to 3 months" aria-pressed="false">1 to 3 months</button><button type="button" class="bf-chip" data-v="Flexible" aria-pressed="false">Flexible</button></div>
     </fieldset>
+    <div class="qb-step qb-you">
+    <p class="bf-lab qb-you-l"><span>About you</span></p>
     <div class="bf-row">
       <label class="bf-field"><span class="bf-lab"><span>Your name</span><em>Optional</em></span><input id="qb-name" type="text" autocomplete="name" placeholder="e.g. Sarah"></label>
       <label class="bf-field"><span class="bf-lab"><span>Business or organisation</span><em>Optional</em></span><input id="qb-org" type="text" autocomplete="organization" placeholder="e.g. Bright Futures Foundation"></label>
     </div>
     <label class="bf-field"><span class="bf-lab"><span>Anything else?</span><em>Optional</em></span><textarea id="qb-note" rows="3" placeholder="The idea, the event date, links to things you like…"></textarea></label>
+    </div>
     <div class="bf-actions">
       <a class="bf-send" id="qb-wa" href="https://wa.me/256760215006" target="_blank" rel="noopener">Send brief on WhatsApp<span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="bf-alt" id="qb-mail" href="mailto:support@oeuvremedia.org">Or send it by email</a>
@@ -9896,7 +10016,6 @@ window.OMpic = function (tile, cls) {
       <label class="cf-f"><span>Your message</span><textarea name="message" placeholder="Tell us a little about the project, who it is for and when you need it."></textarea></label>
       <button type="submit" class="cf-send">Send message <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="cf-note" id="cf-note" role="status" aria-live="polite"></p>
-      <p class="cf-alt">Prefer the full brief with budget and timeline? Use the <a href="#contact" id="cf-brief" data-brief="" data-quote>price quote form</a>.</p>
     </form>
   </div>
 </dialog>
@@ -11758,27 +11877,61 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   var sel = { needs: [], budget: '', timeline: '' };
   var lastFocus = null;
 
+  /* On a service page the window is about that one service: its own options (the tags on its home banner slide,
+     editable in Studio), then budget, timing and contact details. Elsewhere it lists every service. */
+  var NAMES = { 'digital-content': 'Digital content', 'ads': 'Ads', 'events': 'Event videography', 'documentary-films': 'Documentaries',
+    'films': 'Films', 'photography': 'Photography', 'website-designing': 'Website design', 'graphics-designing': 'Graphic design' };
+  var service = '';
+  function slugFor(label) {
+    var r = (location.hash || '').replace(/^#\/?/, '').split(/[?#]/)[0];
+    if (NAMES[r]) return r;
+    for (var k in NAMES) if (NAMES[k] === label) return k;
+    if (label === 'Films and documentaries') return 'films';
+    return '';
+  }
+  function kindsFor(slug) {
+    var a = document.querySelector('.hs-slide:not([data-copy]) .hs-btn[href="#/' + slug + '"]'), sl = a && a.closest('.hs-slide');
+    return sl ? [].map.call(sl.querySelectorAll('.hs-tags li'), function (li) { return li.textContent.trim(); }).filter(Boolean) : [];
+  }
+  function chip(v) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bf-chip'; b.setAttribute('data-v', v); b.setAttribute('aria-pressed', 'false'); b.textContent = v; return b; }
   function text() {
     var who = [name.value.trim(), org.value.trim()].filter(Boolean).join(', ');
     var body = [];
-    if (sel.needs.length) body.push('\u2022 Needs: ' + sel.needs.join(', '));
+    if (service) { if (sel.kind.length) body.push('\u2022 Type: ' + sel.kind.join(', ')); }
+    else if (sel.needs.length) body.push('\u2022 Needs: ' + sel.needs.join(', '));
     if (sel.budget) body.push('\u2022 Budget (UGX): ' + sel.budget);
     if (sel.timeline) body.push('\u2022 Timeline: ' + sel.timeline);
     if (who) body.push('\u2022 From: ' + who);
     if (note.value.trim()) body.push('\u2022 Notes: ' + note.value.trim());
-    return { who: who, text: ['Hi Oeuvre Media, I\u2019d like to start a project.'].concat(body.length ? [''] : [], body).join('\n') };
+    var head = service ? 'Hi Oeuvre Media, I\u2019d like a price quote for ' + service + '.' : 'Hi Oeuvre Media, I\u2019d like to start a project.';
+    return { who: who, text: [head].concat(body.length ? [''] : [], body).join('\n') };
   }
   function render() {
     var t = text();
     wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t.text);
-    mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('New project brief' + (t.who ? ' from ' + t.who : '')) + '&body=' + encodeURIComponent(t.text.replace(/\n/g, '\r\n'));
+    mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent((service ? 'Price quote: ' + service : 'New project brief') + (t.who ? ' from ' + t.who : '')) + '&body=' + encodeURIComponent(t.text.replace(/\n/g, '\r\n'));
   }
   function setChips(key, vals) {
     var g = dlg.querySelector('.bf-group[data-key="' + key + '"]');
     [].forEach.call(g.querySelectorAll('.bf-chip'), function (c) { c.setAttribute('aria-pressed', String(vals.indexOf(c.getAttribute('data-v')) > -1)); });
   }
   function open(label) {
-    sel = { needs: (MAP[label] || [label]).slice(), budget: '', timeline: '' };
+    var slug = slugFor(label || ''), kinds = slug ? kindsFor(slug) : [];
+    service = slug ? NAMES[slug] : '';
+    sel = { kind: [], needs: service ? [] : (label ? (MAP[label] || [label]).slice() : []), budget: '', timeline: '' };
+    var kg = dlg.querySelector('.bf-group[data-key="kind"]'), box = document.getElementById('qb-kinds');
+    box.textContent = ''; kinds.forEach(function (k) { box.appendChild(chip(k)); });
+    kg.hidden = !(service && kinds.length);
+    dlg.querySelector('.bf-group[data-key="needs"]').hidden = !!service;
+    document.getElementById('qb-kind-l').textContent = 'What kind of ' + (service ? service.toLowerCase() : 'work') + '?';
+    document.getElementById('qb-kick').textContent = service ? 'Price quote \u00b7 ' + service : 'Price quote';
+    var title = document.getElementById('qb-title');
+    title.textContent = service ? 'Get a price for ' : 'Tell us what you need in ';
+    var em = document.createElement('em'); em.textContent = service ? service.toLowerCase() + '.' : '30 seconds.'; title.appendChild(em);
+    document.getElementById('qb-sub').textContent = service ? 'Four quick steps. Your request opens in WhatsApp, ready to send.' : 'Pick what applies. Your message opens in WhatsApp, ready to send.';
+    var tn = [].filter.call(wa.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
+    if (tn) tn.textContent = service ? 'Send on WhatsApp' : 'Send brief on WhatsApp';
+    dlg.classList.toggle('qb-one', !!service);
     setChips('needs', sel.needs); setChips('budget', []); setChips('timeline', []);
     name.value = ''; org.value = ''; note.value = '';
     render();
