@@ -4938,6 +4938,16 @@ section.svx-work[data-svx="work"] { display: none !important; }
 .om-sec.om-short .om-sec-txt blockquote, .om-sec.om-short .om-sec-txt p { max-width: none; }
 .om-sec.om-short .om-sec-txt blockquote { font-size: clamp(1.5rem, 3vw, 2.3rem); }
 @media (max-width: 760px) { .om-sec.om-short .om-sec-txt { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }
+/* Contact form: choose how to send */
+.cf-via[hidden], .cf-send[hidden] { display: none !important; }
+.cf-via { display: grid; gap: .75rem; }
+.cf-via-q { margin: 0; font-weight: 700; }
+.cf-via-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.cf-via-b { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 56px; padding: .9rem 1rem; font-weight: 700; text-decoration: none; border: 2px solid #111; color: #111; background: #fff; }
+.cf-via-b.cf-via-wa { background: #111; color: #fff; }
+.cf-via-b:hover, .cf-via-b:focus-visible { background: #0BA89B; border-color: #0BA89B; color: #fff; outline: 0; }
+.cf-via-back { justify-self: start; background: none; border: 0; padding: .5rem 0; min-height: 44px; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; color: inherit; }
+@media (max-width: 520px) { .cf-via-row { grid-template-columns: 1fr; } }
 /* No thick coloured side bars: quotes get type instead */
 .gb-quote { padding-left: 0 !important; border-left: 0 !important; position: relative; font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
 .gb-quote::before { content: "\201C"; position: absolute; left: -.55em; top: -.05em; color: #007A72; }
@@ -10026,16 +10036,24 @@ window.OMstory = function (blocks, tiles, start, flip) {
     <form class="cf-form" id="cf-form" novalidate>
       <div class="cf-row">
         <label class="cf-f"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="cf-f"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="cf-f"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
       </div>
       <div class="cf-row">
-        <label class="cf-f"><span>Phone (optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+        <label class="cf-f"><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
         <label class="cf-f"><span>Service</span><select name="service" id="cf-service">
           <option>General enquiry</option><option>Digital content</option><option>Ads</option><option>Event videography</option><option>Films and documentaries</option><option>Photography</option><option>Website design</option><option>Graphic design</option><option>Social impact partnership</option>
         </select></label>
       </div>
       <label class="cf-f"><span>Your message</span><textarea name="message" placeholder="Tell us a little about the project, who it is for and when you need it."></textarea></label>
       <button type="submit" class="cf-send">Send message <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="cf-via" id="cf-via" hidden>
+        <p class="cf-via-q">How would you like to send it?</p>
+        <div class="cf-via-row">
+          <a class="cf-via-b cf-via-wa" id="cf-via-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+          <a class="cf-via-b cf-via-mail" id="cf-via-mail" href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        </div>
+        <button type="button" class="cf-via-back" id="cf-via-back">Back to the form</button>
+      </div>
       <p class="cf-note" id="cf-note" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -12014,13 +12032,32 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   sel.addEventListener('change', function () { pill.textContent = sel.value; });
   window.addEventListener('hashchange', function () { if (dlg.open) close(); });
   var cfb = document.getElementById('cf-brief'); if (cfb) cfb.addEventListener('click', function () { close(); });
+  /* "Send message" asks how to send it: WhatsApp or email. Both open with the message already written. */
+  var via = document.getElementById('cf-via'), viaWa = document.getElementById('cf-via-wa'), viaMail = document.getElementById('cf-via-mail'), sendBtn = form.querySelector('.cf-send');
+  function showVia(on) { via.hidden = !on; sendBtn.hidden = on; if (on) viaWa.focus(); }
+  document.getElementById('cf-via-back').addEventListener('click', function () { showVia(false); sendBtn.focus(); });
+  form.addEventListener('input', function () { if (!via.hidden) showVia(false); });
+  dlg.addEventListener('close', function () { showVia(false); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { note.style.color = '#B3261E'; note.textContent = 'Please add your name and a valid email so we can reply.'; return; }
-    var lines = ['Name: ' + name, 'Email: ' + email, f.phone.value.trim() ? 'Phone: ' + f.phone.value.trim() : '', 'Service: ' + f.service.value, '', f.message.value.trim() || '(no message)'].filter(function (l, i) { return l !== '' || i === 4; });
-    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Enquiry: ' + f.service.value) + '&body=' + encodeURIComponent(lines.join('\n'));
-    note.style.color = '#0A7A70'; note.textContent = 'Opening your email app with the message ready to send.';
+    var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+    note.style.color = '#B3261E';
+    if (!name) { note.textContent = 'Please add your name.'; f.name.focus(); return; }
+    if (!email && !phone) { note.textContent = 'Please add an email or a phone number so we can reply.'; f.email.focus(); return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'That email does not look right. Please check it.'; f.email.focus(); return; }
+    note.textContent = '';
+    var msg = f.message.value.trim();
+    var lines = ['Name: ' + name, email ? 'Email: ' + email : '', phone ? 'Phone: ' + phone : '', 'Service: ' + f.service.value, '', msg || '(no message)'].filter(function (x, i) { return x !== '' || i === 4; });
+    var waText = ['Hi Oeuvre Media, this is ' + name + '.', 'Service: ' + f.service.value].concat(msg ? ['', msg] : []).concat(email ? ['', 'Email: ' + email] : []).join('\n');
+    viaWa.href = 'https://wa.me/' + OM.wa + '?text=' + encodeURIComponent(waText);
+    viaMail.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Enquiry: ' + f.service.value) + '&body=' + encodeURIComponent(lines.join('\n'));
+    showVia(true);
+  });
+  [viaWa, viaMail].forEach(function (a) {
+    a.addEventListener('click', function () {
+      note.style.color = '#0A7A70';
+      note.textContent = a === viaWa ? 'Opening WhatsApp with your message ready to send.' : 'Opening your email app with your message ready to send.';
+    });
   });
   window.openContact = open;
 })();
