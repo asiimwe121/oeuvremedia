@@ -4939,7 +4939,7 @@ section.svx-work[data-svx="work"] { display: none !important; }
 .om-sec.om-short .om-sec-txt blockquote { font-size: clamp(1.5rem, 3vw, 2.3rem); }
 @media (max-width: 760px) { .om-sec.om-short .om-sec-txt { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }
 /* Contact form: choose how to send */
-.cf-via[hidden], .cf-send[hidden] { display: none !important; }
+.cf-pill[hidden], .cf-via[hidden], .cf-send[hidden] { display: none !important; }
 .cf-via { display: grid; gap: .75rem; }
 .cf-via-q { margin: 0; font-weight: 700; }
 .cf-via-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -10027,11 +10027,7 @@ window.OMstory = function (blocks, tiles, start, flip) {
     <div class="cf-side">
       <p class="cf-kick">Contact us</p>
       <h3 class="cf-title" id="cf-title">Let&rsquo;s make something worth watching.</h3>
-      <span class="cf-pill" id="cf-pill">General enquiry</span>
-      <ul class="cf-info">
-        <li>Email <a href="mailto:support@oeuvremedia.org">support@oeuvremedia.org</a></li>
-        <li>WhatsApp <a href="https://wa.me/256760215006" target="_blank" rel="noopener">+256 760 215 006</a></li>
-      </ul>
+      <span class="cf-pill" id="cf-pill" hidden>General enquiry</span>
     </div>
     <form class="cf-form" id="cf-form" novalidate>
       <div class="cf-row">
