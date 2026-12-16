@@ -4921,6 +4921,23 @@ body:not(.on-svc) #projects { padding-top: 0; }
   .om-sec.om-long .om-sec-pic { position: static; }
   .om-sec-txt p, .om-sec-txt li { font-size: 1rem; }
 }
+/* "Recent …" work sections on the service pages are switched off (owner's choice), even when Studio has work items */
+section.svx-work[data-svx="work"] { display: none !important; }
+/* Mazoezi and project stories: tighter, less empty space */
+@media (min-width: 761px) {
+  .mz-hero-pic { aspect-ratio: 4 / 3; }
+  .mz-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.mz-hero-copy .cta-row { margin-top: 1.5rem; }
+.om-story { gap: clamp(2.25rem, 4.5vw, 3.75rem); }
+.mz-story-sec { padding-block: clamp(2.25rem, 5vw, 4rem); }
+.om-sec.om-haspic:not(.om-long) .om-sec-pic .om-pic-btn { aspect-ratio: 3 / 2; }
+.om-sec.om-short { grid-template-columns: minmax(0, 1fr); padding-block: clamp(.5rem, 2vw, 1.5rem); border-block: 1px solid rgba(8,9,10,.1); }
+.om-sec.om-short .om-sec-txt { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: baseline; }
+.om-sec.om-short .om-sec-txt h2 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.om-sec.om-short .om-sec-txt blockquote, .om-sec.om-short .om-sec-txt p { max-width: none; }
+.om-sec.om-short .om-sec-txt blockquote { font-size: clamp(1.5rem, 3vw, 2.3rem); }
+@media (max-width: 760px) { .om-sec.om-short .om-sec-txt { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }
 /* No thick coloured side bars: quotes get type instead */
 .gb-quote { padding-left: 0 !important; border-left: 0 !important; position: relative; font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
 .gb-quote::before { content: "\201C"; position: absolute; left: -.55em; top: -.05em; color: #007A72; }
@@ -9486,7 +9503,7 @@ export { AeroShards };
           <p class="mz-tag" data-mz="tagline">Empowering students through filmmaking for social change.</p>
           <p class="mz-lead" data-mz="lead">Mazoezi is a charity programme by Oeuvre Media that brings filmmaking and film business education into schools. Students learn to write, act, shoot and edit, and use their films to speak about the issues their communities face.</p>
           <p class="mz-mission"><span data-mz="mission_k">Our mission</span><b data-mz="mission">To put film at the heart of young people’s lives and learning.</b></p>
-          <div class="cta-row"><button type="button" class="btn" data-brief="A partnership on a social impact project">Partner on Mazoezi</button><a class="btn ghost" href="#mz-read">Read the full story</a></div>
+          <div class="cta-row"><button type="button" class="btn" data-brief="A partnership on a social impact project">Partner on Mazoezi</button></div>
         </div>
         <figure class="mz-hero-pic"><img id="mz-hero-img" src="images/mazoezi-1.jpg" alt="Students learning to use a film camera in a Mazoezi workshop" loading="lazy" decoding="async" width="1024" height="1535"></figure>
       </div>
