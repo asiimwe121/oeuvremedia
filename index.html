@@ -432,11 +432,13 @@
   function work(d) {
     var list = d.work, grid = $('#hm-work-grid'); if (!grid || !list) return;
     var tpl = $('.hm-wk', grid);
+    list = list.filter(function (w) { return w && window.OMyt && OMyt(w.link); });
     if (!list.length) { var sec = $('#work'); if (sec) sec.hidden = true; return; } /* Sanity reached, but no work added yet */
     if (!tpl) return;
     var frag = document.createDocumentFragment();
     list.forEach(function (w) {
       if (!w || !has(w.title)) return;
+      if (!(window.OMyt && OMyt(w.link))) return; /* the home page shows videos only */
       var li = tpl.cloneNode(true), a = $('a', li), im = $('img', li), slug = (w.svc && w.svc.slug) || '';
       li.setAttribute('data-svc', slug);
       var href = has(w.link) ? w.link.trim() : (slug ? '#/' + slug : '#services'), ext = /^https?:/i.test(href);
@@ -4958,7 +4960,7 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 .tm .tm-info p.tm-bio { margin-top: .6rem; font-family: var(--font-ui, sans-serif) !important; font-size: .84rem !important; line-height: 1.5; color: rgba(255,255,255,.78) !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 400; }
 .tm-info .tm-bio[hidden] { display: none; }
 /* Ads, Films and Documentaries follow the owner's documents (Dec 2026). Parts the documents don't mention are hidden, not deleted. */
-#page-ads > .ax-sec:not(.ax-final), #page-ads .svx-aud, #page-ads .svx-get, #page-ads .svx-faq, #page-ads .svx-related { display: none !important; }
+/* Ads: the earlier sections are shown again alongside the document text (Dec 17) */
 .ax-final .ax-final-p { max-width: 52ch; margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.6; }
 .ax-final .ax-final-tag { margin: 1.4rem 0 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -.02em; max-width: 34ch; }
 #page-films [data-cms="t01"], #page-films [data-cms="t03"], #page-films .fl-tag, #page-films .fl-about-body, #page-films .fl-pills, #page-films #fl-cap, #page-films .fl-pace,
@@ -5049,6 +5051,55 @@ h1 em, h2 em, h3 em, h1 i, h2 i, h3 i { font-family: inherit; font-style: normal
 @media (prefers-reduced-motion: reduce) { .hm-wk-play { transition: none; } }
 /* Mazoezi: the regions and districts list is switched off (owner's choice) */
 .mz-where { display: none !important; }
+/* More full-photo banners like Events: Mazoezi, the project pages and Digital content. The photo fills the banner, the words sit on top. */
+.mz-hero { position: relative; isolation: isolate; padding-block: 0 !important; }
+.mz-hero-grid { display: flex !important; align-items: center; min-height: min(86svh, 760px); padding-block: clamp(3rem, 8vw, 5.5rem); }
+.mz-hero-pic { position: absolute !important; inset: 0 !important; z-index: -2; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; max-width: none !important; margin: 0 !important; order: 0 !important; }
+.mz-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(5,5,5,.74) 0%, rgba(5,5,5,.44) 45%, rgba(5,5,5,.08) 80%); }
+.mz-hero-copy { max-width: 40rem; text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+#gb-projects .gb-proj > .gb-proj-grid { position: relative; isolation: isolate; display: flex !important; align-items: center; min-height: min(80svh, 700px); padding-block: clamp(3rem, 8vw, 5.5rem); color: #FFFFFF; }
+#gb-projects .gb-proj > .gb-proj-grid > .gb-media { position: absolute !important; top: 0; bottom: 0; left: calc(50% - 50vw) !important; width: 100vw !important; height: 100% !important; aspect-ratio: auto !important; z-index: -2; margin: 0 !important; }
+#gb-projects .gb-proj > .gb-proj-grid > .gb-media .gb-tile { position: absolute; inset: 0; }
+#gb-projects .gb-proj > .gb-proj-grid > .gb-media .gb-tile img { width: 100%; height: 100%; object-fit: cover; }
+#gb-projects .gb-proj > .gb-proj-grid::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(5,5,5,.74) 0%, rgba(5,5,5,.44) 45%, rgba(5,5,5,.08) 80%); }
+#gb-projects .gb-proj > .gb-proj-grid > .gb-copy { max-width: 40rem; text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+#gb-projects .gb-proj > .gb-proj-grid .gb-t, #gb-projects .gb-proj > .gb-proj-grid .gb-sub, #gb-projects .gb-proj > .gb-proj-grid .gb-quote { color: #FFFFFF !important; }
+#gb-projects .gb-proj > .gb-proj-grid .gb-theme { color: #FFFFFF; border-color: rgba(255,255,255,.5); background: rgba(0,0,0,.25); }
+#gb-projects .gb-proj > .gb-proj-grid .gb-tile .gb-expand, #gb-projects .gb-proj > .gb-proj-grid .gb-tile::after { display: none !important; }
+#page-digital-content .dc-hero { padding: 0 !important; }
+#page-digital-content .dc-hero > .wrap { max-width: none !important; padding: 0 !important; }
+#page-digital-content .dc-banner { min-height: min(86svh, 760px) !important; }
+#page-digital-content .dc-banner::after { display: none; }
+#page-digital-content .dc-bg { inset: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; -webkit-mask-image: none !important; mask-image: none !important; }
+#page-digital-content .dc-banner::before { background: linear-gradient(90deg, rgba(5,5,5,.74) 0%, rgba(5,5,5,.44) 45%, rgba(5,5,5,.08) 80%) !important; }
+#page-digital-content .dc-copy { margin-left: max(clamp(20px, 4vw, 64px), calc((100vw - 1240px) / 2)); padding-inline: 0 !important; }
+@media (max-width: 760px) {
+  .mz-hero-grid, #gb-projects .gb-proj > .gb-proj-grid { min-height: 82svh; align-items: flex-end; padding-block: 2rem 2.25rem; }
+  .mz-hero::after, #gb-projects .gb-proj > .gb-proj-grid::after, #page-digital-content .dc-banner::before { background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.1) 80%) !important; }
+  #page-digital-content .dc-banner { min-height: 82svh !important; }
+  #page-digital-content .dc-copy { margin-left: 0; padding: 1.5rem 16px 2.25rem !important; }
+}
+/* Home work section shows videos only: no filter buttons needed */
+#hm-filters { display: none !important; }
+/* Core values balanced: four short values in a row, the long Collaboration value as a full-width row below */
+@media (min-width: 901px) {
+  .ab-vlist { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-auto-flow: row !important; }
+  .ab-vlist li:nth-child(5):last-child { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; padding-right: 0 !important; padding-left: 0 !important; border-left: 0 !important; }
+  .ab-vlist li:nth-child(5):last-child .ab-vn { grid-column: 1; }
+  .ab-vlist li:nth-child(5):last-child b { grid-column: 1; }
+  .ab-vlist li:nth-child(5):last-child .ab-vt { grid-column: 2 / -1; grid-row: 1 / span 2; max-width: 52rem; padding-left: 1.4rem; border-left: 1px solid rgba(0,0,0,.12); }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .ab-vlist li:nth-child(5):last-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+}
+/* Deliverables packages: use the full width, equal-height cards, one accent colour */
+:is(#page-documentary-films, #page-films) .svx-get-grid:has(.svx-pk-card) { grid-template-columns: minmax(0, 1fr) !important; }
+:is(#page-documentary-films, #page-films) .svx-get-grid:has(.svx-pk-card) > :not([data-svx="deliverables"]) { display: none !important; }
+.svx-pk-grid { align-items: stretch !important; gap: clamp(.8rem, 2vw, 1.4rem) !important; }
+.svx-pk-card { padding: clamp(1.3rem, 2.6vw, 2rem) !important; }
+.svx-pk-card:nth-child(n) { border-top-color: #1FE0D0 !important; }
+.svx-pk-card h3 { font-size: clamp(1.15rem, 1.6vw, 1.35rem) !important; }
+.svx-pk-card li { font-size: 1rem; }
 /* No thick coloured side bars: quotes get type instead */
 .gb-quote { padding-left: 0 !important; border-left: 0 !important; position: relative; font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
 .gb-quote::before { content: "\201C"; position: absolute; left: -.55em; top: -.05em; color: #007A72; }
@@ -5373,31 +5424,10 @@ p { text-wrap: pretty; }
     <div class="wrap">
       <div class="hm-head hm-head-row">
         <div><p class="eyebrow" data-h="workEyebrow">Selected work</p><h2 id="hm-work-title" data-h="workTitle">Work that is out in the world.</h2></div>
-        <p class="hm-lede" data-h="workText">Open a project to see it live.</p>
+        <p class="hm-lede" data-h="workText">Press play to watch.</p>
       </div>
       <div class="hm-filters" id="hm-filters" role="group" aria-label="Filter work by service"></div>
       <ul class="hm-work-grid" id="hm-work-grid">
-        <li class="hm-wk" data-svc="website-designing">
-          <a class="hm-wk-link" href="https://justicelinkug.org/" target="_blank" rel="noopener">
-            <span class="hm-wk-fig"><img src="images/web-justicelink-card.jpg" width="1568" height="717" alt="JusticeLink on a computer and a phone: case menu, emergency help and a live map of nearby services." loading="lazy" decoding="async"></span>
-            <span class="hm-wk-meta"><span class="hm-wk-cat">Web system</span><span class="hm-wk-t">JusticeLink</span><span class="hm-wk-c">A web system that connects citizens with lawyers, legal aid and emergency help.</span></span>
-            <span class="hm-wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a>
-        </li>
-        <li class="hm-wk" data-svc="website-designing">
-          <a class="hm-wk-link" href="https://rawtechnologyug.com/" target="_blank" rel="noopener">
-            <span class="hm-wk-fig"><img src="images/web-raw-technology-v2.jpg" width="1280" height="585" alt="The RAW Technology website with an animated GPS scene." loading="lazy" decoding="async"></span>
-            <span class="hm-wk-meta"><span class="hm-wk-cat">Website Designing</span><span class="hm-wk-t">RAW Technology</span><span class="hm-wk-c">Company website for a GPS tracking and fleet management business, with animated product scenes.</span></span>
-            <span class="hm-wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a>
-        </li>
-        <li class="hm-wk" data-svc="website-designing">
-          <a class="hm-wk-link" href="https://oeuvremedia.org/" target="_blank" rel="noopener">
-            <span class="hm-wk-fig"><img src="images/web-oeuvre-media-v2.jpg" width="1568" height="717" alt="The Oeuvre Media home page." loading="lazy" decoding="async"></span>
-            <span class="hm-wk-meta"><span class="hm-wk-cat">Website Designing</span><span class="hm-wk-t">Oeuvre Media</span><span class="hm-wk-c">This website: services, projects, team and a project brief that opens in WhatsApp.</span></span>
-            <span class="hm-wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a>
-        </li>
         <li class="hm-wk hm-wk-video" data-svc="films">
           <a class="hm-wk-link" href="https://youtu.be/AG1gOAQo7m0" data-yt="AG1gOAQo7m0" aria-label="Play video: Two Grooms Trailer">
             <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/AG1gOAQo7m0/hqdefault.jpg" width="480" height="360" alt="Two Grooms Trailer" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
