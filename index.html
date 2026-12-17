@@ -29,7 +29,7 @@
     '"gbPage":*[_type=="projectsPage"][0],' +
     '"about":*[_type=="aboutPage"][0],' +
     '"mz":*[_type=="mazoeziPage"][0],' +
-    '"team":*[_type=="teamMember"]|order(order asc){name,role,"photo":photo' + IMG + '},' +
+    '"team":*[_type=="teamMember"]|order(order asc){name,role,bio,"photo":photo' + IMG + '},' +
     '"faqs":*[_type=="faq"]|order(order asc){question,answer},' +
     '"postCount":count(*[_type=="post" && defined(slug.current)]),' +
     '"pages":*[_type=="servicePage"]{"slug":slug.current,pageTitle,pageDescription,texts[]{key,value},images[]{key,"alt":image.alt,"url":image.asset->url,"w":image.asset->metadata.dimensions.width,"h":image.asset->metadata.dimensions.height},' +
@@ -236,7 +236,7 @@
       var c = (old[i] || old[0]).cloneNode(true), im = $('img', c);
       setImg(im, p.photo, 900, p.title);
       if (im) { im.removeAttribute('width'); im.removeAttribute('height'); if (has(p.focus)) im.style.objectPosition = p.focus; }
-      put($('.pj-t', c), p.title); put($('.pj-s', c), p.subtitle);
+      put($('.pj-t', c), p.title); put($('.pj-s', c), p.subtitle); put($('.pj-k', c), p.theme);
       var b = $('.pj-link', c); if (b && has(p.title)) { b.setAttribute('aria-label', 'Read about ' + p.title); b.setAttribute('href', '#/give-back/' + slugOf(p)); }
       frag.appendChild(c);
     });
@@ -257,6 +257,8 @@
         ph.classList.remove('tm-nophoto'); setImg(pim, m.photo, 716, 'Portrait of ' + (m.name || ''));
       } else { if (pim) pim.remove(); ph.classList.add('tm-nophoto'); }
       put($('.tm-info h3', c), m.name); put($('.tm-info p', c), m.role);
+      var bio = $('.tm-bio', c); if (!bio) { bio = document.createElement('p'); bio.className = 'tm-bio'; $('.tm-info', c).appendChild(bio); }
+      bio.textContent = m.bio || ''; bio.hidden = !has(m.bio);
       frag.appendChild(c);
       var b = document.createElement('button'); b.type = 'button';
       b.className = 'tm-dot' + (i === 0 ? ' on' : ''); b.setAttribute('aria-label', 'Go to team member ' + (i + 1));
@@ -440,7 +442,20 @@
       var href = has(w.link) ? w.link.trim() : (slug ? '#/' + slug : '#services'), ext = /^https?:/i.test(href);
       a.setAttribute('href', href);
       if (ext) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
-      if (w.photo && w.photo.url) setImg(im, w.photo, 900, w.title); else if (im) im.parentNode.removeChild(im);
+      /* A YouTube link turns the card into a video: thumbnail, play button, and it plays on the page */
+      var yt = window.OMyt ? OMyt(href) : '', fig = $('.hm-wk-fig', li), pb = $('.hm-wk-play', li), go = $('.hm-wk-go', li);
+      li.classList.toggle('hm-wk-video', !!yt);
+      if (yt) {
+        a.setAttribute('data-yt', yt); a.removeAttribute('target'); a.removeAttribute('rel'); a.setAttribute('aria-label', 'Play video: ' + w.title);
+        if (go) go.remove();
+        if (!pb && fig) { pb = document.createElement('span'); pb.className = 'hm-wk-play'; pb.setAttribute('aria-hidden', 'true'); pb.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'; fig.appendChild(pb); }
+        if (!im && fig) { im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; fig.insertBefore(im, fig.firstChild); }
+        if (!(w.photo && w.photo.url) && im) { im.src = 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg'; im.alt = w.title; im.removeAttribute('srcset'); }
+      } else {
+        a.removeAttribute('data-yt'); if (pb) pb.remove();
+        if (!go) { go = document.createElement('span'); go.className = 'hm-wk-go'; go.setAttribute('aria-hidden', 'true'); go.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'; a.appendChild(go); }
+      }
+      if (w.photo && w.photo.url) setImg(im, w.photo, 900, w.title); else if (im && !yt) im.parentNode.removeChild(im);
       $('.hm-wk-cat', li).textContent = has(w.kind) ? w.kind : ((w.svc && w.svc.title) || '');
       $('.hm-wk-t', li).textContent = w.title;
       $('.hm-wk-c', li).textContent = [w.client, w.summary].filter(has).join(' · ');
@@ -4830,17 +4845,6 @@ body:not(.on-svc) #projects { padding-top: 0; }
   .gx-ticks button { font: 500 11px/1.2 var(--font-ui, sans-serif) !important; letter-spacing: 0 !important; text-transform: none !important; }
   body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
-/* Photography banner on desktop: no blurred copy behind. Words on the left, the photo sharp and whole on the right */
-@media (min-width: 901px) {
-  .ph2-hero { align-items: center; min-height: clamp(520px, 72vh, 700px); }
-  .ph2-hero .ph2-blur { display: none; }
-  .ph2-hero::before { display: none; }
-  .ph2-hero .ph2-bg { top: 50%; left: auto; right: max(clamp(20px, 4vw, 64px), calc((100vw - 1240px) / 2)); transform: translateY(-50%);
-    width: min(50vw, 720px); height: auto; aspect-ratio: 3 / 2; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
-  .ph2-copy h1 { max-width: 11ch; text-shadow: none; }
-  .ph2-copy > * { max-width: 44%; }
-  .ph2-copy .cta-row { max-width: none; }
-}
 /* Home banner: no buttons on the slides (owner's choice). The links stay in the page for the photo loader but are not shown */
 .hero.hs .hs-act { display: none !important; }
 @media (max-width: 760px) { .hero.hs .hs-desc { -webkit-line-clamp: 3; } }
@@ -4922,7 +4926,7 @@ body:not(.on-svc) #projects { padding-top: 0; }
   .om-sec-txt p, .om-sec-txt li { font-size: 1rem; }
 }
 /* "Recent …" work sections on the service pages are switched off (owner's choice), even when Studio has work items */
-section.svx-work[data-svx="work"] { display: none !important; }
+section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-films section) { display: none !important; }
 /* Mazoezi and project stories: tighter, less empty space */
 @media (min-width: 761px) {
   .mz-hero-pic { aspect-ratio: 4 / 3; }
@@ -4948,6 +4952,101 @@ section.svx-work[data-svx="work"] { display: none !important; }
 .cf-via-b:hover, .cf-via-b:focus-visible { background: #0BA89B; border-color: #0BA89B; color: #fff; outline: 0; }
 .cf-via-back { justify-self: start; background: none; border: 0; padding: .5rem 0; min-height: 44px; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; color: inherit; }
 @media (max-width: 520px) { .cf-via-row { grid-template-columns: 1fr; } }
+/* Who we are: wording from the company profile */
+.ab-ovh { font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.02em; margin: 0 0 1rem; }
+.tm-lead { max-width: 62ch; margin: .9rem 0 0; font-size: 1.05rem; line-height: 1.6; }
+.tm .tm-info p.tm-bio { margin-top: .6rem; font-family: var(--font-ui, sans-serif) !important; font-size: .84rem !important; line-height: 1.5; color: rgba(255,255,255,.78) !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 400; }
+.tm-info .tm-bio[hidden] { display: none; }
+/* Ads, Films and Documentaries follow the owner's documents (Dec 2026). Parts the documents don't mention are hidden, not deleted. */
+#page-ads > .ax-sec:not(.ax-final), #page-ads .svx-aud, #page-ads .svx-get, #page-ads .svx-faq, #page-ads .svx-related { display: none !important; }
+.ax-final .ax-final-p { max-width: 52ch; margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.6; }
+.ax-final .ax-final-tag { margin: 1.4rem 0 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -.02em; max-width: 34ch; }
+#page-films [data-cms="t01"], #page-films [data-cms="t03"], #page-films .fl-tag, #page-films .fl-about-body, #page-films .fl-pills, #page-films #fl-cap, #page-films .fl-pace,
+#page-films .fl-cell p, #page-films .fl-cta, #page-films .svx-aud, #page-films .svx-faq, #page-films .svx-related, #page-films .svx-why-list,
+#page-films .svx-get .svx-list, #page-films .svx-fmt-in, #page-films .svx-price, #page-films a[data-cms="t06"] { display: none !important; }
+#page-films .fl-intro h2 { font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.2; max-width: 30ch; letter-spacing: -.02em; }
+#page-films .svx-why-grid { grid-template-columns: minmax(0, 1fr) !important; }
+.fl-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem); align-items: center; color: rgba(255,255,255,.86); }
+#page-films .fl-why p { margin: 0; font-size: 1.12rem !important; color: rgba(255,255,255,.86) !important; line-height: 1.7; max-width: 56ch; }
+.fl-why .fl-why-lead { grid-column: 1 / -1; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: #fff; max-width: 70ch; }
+.fl-why-pic { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #1a1d20; }
+.fl-why-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fl-why .cta-row { grid-column: 1 / -1; }
+.fl-genres { overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem) 0; background: #08090A; }
+.fl-g-track { display: flex; gap: 14px; width: max-content; animation: flg 60s linear infinite; }
+.fl-g-tile { position: relative; margin: 0; width: clamp(220px, 30vw, 380px); aspect-ratio: 4 / 3; overflow: hidden; flex: none; }
+.fl-g-tile img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.72); }
+.fl-g-tile figcaption { position: absolute; left: 1rem; bottom: .8rem; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -.03em; color: #fff; }
+@keyframes flg { to { transform: translateX(-50%); } }
+.fl-genres:hover .fl-g-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fl-g-track { animation: none; } .fl-genres { overflow-x: auto; } }
+#page-documentary-films .dm-hkick, #page-documentary-films .dm-steps span, #page-documentary-films .svx-aud, #page-documentary-films .svx-faq, #page-documentary-films .svx-related,
+#page-documentary-films .svx-get .svx-list, #page-documentary-films .svx-fmt-in, #page-documentary-films .svx-price { display: none !important; }
+.dm-pintro { max-width: 62ch; margin: .8rem 0 0; font-size: 1.05rem; line-height: 1.6; }
+.dm-focus-grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
+.dm-focus-pic { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #ddd; }
+.dm-focus-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dm-focus-t { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; letter-spacing: -.02em; }
+#page-documentary-films .svx-get, #page-films .svx-get { padding-top: 0; }
+@media (max-width: 760px) {
+  .fl-why { grid-template-columns: minmax(0, 1fr); }
+  .dm-focus-grid { grid-template-columns: 1fr 1fr; }
+  .dm-focus-t { grid-column: 1 / -1; order: -1; }
+}
+/* Full-photo banners (Documentaries, Films, Photography): the photo fills the banner, sharp, with the words on top */
+#page-documentary-films .dm-hero::before, .fl-stage::before { display: none !important; }
+#page-documentary-films .dm-hero, .fl-stage { min-height: min(86svh, 760px) !important; padding-block: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+#page-documentary-films .dm-hero::after, .fl-stage::after { background: linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.42) 45%, rgba(5,5,5,.08) 80%) !important; }
+#page-documentary-films .dm-stack, .fl-hgrid .fl-stack { position: absolute !important; inset: 0 !important; z-index: -2 !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; aspect-ratio: auto !important; box-shadow: none !important; }
+#page-documentary-films .dm-grid, .fl-hgrid { display: block !important; padding-block: clamp(3rem, 8vw, 5.5rem) !important; }
+#page-documentary-films .dm-copy, .fl-hgrid .fl-lock { display: block !important; max-width: 40rem; }
+#page-documentary-films .dm-hero h1, .fl-hgrid .fl-title { max-width: 14ch !important; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
+#page-documentary-films .dm-intro { max-width: 46ch; color: #fff; margin-top: 1rem; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+#page-documentary-films .dm-hcta, .fl-hgrid .fl-actions { margin-top: 1.75rem !important; justify-content: flex-start !important; }
+#page-documentary-films .dm-hero .cta-row .btn, .fl-hgrid .fl-actions .btn { flex: 0 0 auto !important; width: auto !important; padding: .9rem 1.5rem !important; font-size: .82rem !important; }
+.ph2-hero { align-items: center !important; min-height: min(86svh, 760px) !important; }
+.ph2-hero .ph2-blur { display: none !important; }
+.ph2-hero .ph2-bg { position: absolute !important; inset: 0 !important; left: 0 !important; transform: none !important; width: 100% !important; height: 100% !important; max-width: none !important; aspect-ratio: auto !important; object-fit: cover !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.ph2-hero::before { display: block !important; background: linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.42) 45%, rgba(5,5,5,.08) 80%) !important; }
+.ph2-copy > * { max-width: 40rem; }
+@media (max-width: 760px) {
+  #page-documentary-films .dm-hero, .fl-stage, .ph2-hero { min-height: 82svh !important; align-items: flex-end !important; }
+  #page-documentary-films .dm-hero::after, .fl-stage::after, .ph2-hero::before { background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.1) 80%) !important; }
+  #page-documentary-films .dm-grid, .fl-hgrid { padding-block: 2rem 2.25rem !important; }
+}
+/* One font style across the site: headings in the brand font (Unbounded), everything else in Instrument Sans.
+   No slanted serif words inside headings and no typewriter-style labels. */
+:root, body, .gx { --font-mono: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif !important; --gx-m: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif !important; }
+.om-it, #page-ads .a, #page-website-designing .a { font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; letter-spacing: inherit !important; }
+h1 em, h2 em, h3 em, h1 i, h2 i, h3 i { font-family: inherit; font-style: normal; font-weight: inherit; }
+/* Home: "Projects that give back" cards look like the "Work that is out in the world" cards */
+#projects .pj-link { display: flex; flex-direction: column; height: 100%; aspect-ratio: auto; overflow: visible; background: #FFFFFF; color: #08090A; border: 1px solid rgba(0,0,0,.1); transition: border-color .25s, box-shadow .25s; }
+#projects .pj-link::after { display: none; }
+#projects .pj-fig { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #D5DBDE; }
+#projects .pj-fig img { position: absolute; inset: 0 !important; top: 0 !important; width: 100%; height: 100% !important; object-fit: cover; translate: none !important; }
+#projects .pj-txt { position: static; display: grid; gap: .5rem; padding: 1.4rem 1.5rem 1.6rem; }
+#projects .pj-k { font: 600 .78rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #007A72; }
+#projects .pj-t { font: 600 clamp(1.3rem, 1.9vw, 1.6rem)/1.2 var(--font-display); letter-spacing: -.02em; color: #08090A; }
+#projects .pj-s { font-size: 1rem; line-height: 1.6; color: #45494C; }
+#projects .pj-go { top: .8rem; right: .8rem; bottom: auto; width: 48px; height: 48px; background: #1FE0D0; color: #08090A; }
+#projects .pj-link:hover, #projects .pj-link:focus-visible { border-color: rgba(0,0,0,.22); box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); }
+#projects .pj-link:hover .pj-go { background: #FFFFFF; transform: translate(2px, -2px); }
+#projects .pj-link:hover .pj-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* Video cards in "Work that is out in the world" and the in-page video player */
+.hm-wk-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #1FE0D0; color: #08090A; box-shadow: 0 10px 30px -8px rgba(0,0,0,.55); transition: transform .25s ease, background-color .25s; }
+.hm-wk-play svg { margin-left: 3px; }
+.hm-wk-video .hm-wk-link:hover .hm-wk-play, .hm-wk-video .hm-wk-link:focus-visible .hm-wk-play { transform: scale(1.08); background: #FFFFFF; }
+#hm-work-grid .hm-wk-video .hm-wk-fig { aspect-ratio: 16 / 9; background: #0C0C0C; }
+#hm-work-grid .hm-wk-video .hm-wk-fig img { object-position: 50% 50%; }
+#hm-work-grid .hm-wk-video .hm-wk-c:empty { display: none; }
+.ytp { padding: 0; border: 0; background: transparent; width: min(1100px, 94vw); max-width: none; max-height: none; overflow: visible; }
+.ytp::backdrop { background: rgba(0,0,0,.86); }
+.ytp-in { position: relative; }
+.ytp-frame { aspect-ratio: 16 / 9; background: #000; }
+.ytp-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ytp-x { position: absolute; right: 0; top: -56px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #FFFFFF; color: #08090A; cursor: pointer; }
+.ytp-x:focus-visible { outline: 3px solid #1FE0D0; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .hm-wk-play { transition: none; } }
 /* No thick coloured side bars: quotes get type instead */
 .gb-quote { padding-left: 0 !important; border-left: 0 !important; position: relative; font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
 .gb-quote::before { content: "\201C"; position: absolute; left: -.55em; top: -.05em; color: #007A72; }
@@ -5297,6 +5396,24 @@ p { text-wrap: pretty; }
             <span class="hm-wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
         </li>
+        <li class="hm-wk hm-wk-video" data-svc="films">
+          <a class="hm-wk-link" href="https://youtu.be/AG1gOAQo7m0" data-yt="AG1gOAQo7m0" aria-label="Play video: Two Grooms Trailer">
+            <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/AG1gOAQo7m0/hqdefault.jpg" width="480" height="360" alt="Two Grooms Trailer" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="hm-wk-meta"><span class="hm-wk-cat">Film</span><span class="hm-wk-t">Two Grooms Trailer</span><span class="hm-wk-c"></span></span>
+          </a>
+        </li>
+        <li class="hm-wk hm-wk-video" data-svc="films">
+          <a class="hm-wk-link" href="https://youtu.be/Onb9_6W-ZSA" data-yt="Onb9_6W-ZSA" aria-label="Play video: PWD">
+            <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/Onb9_6W-ZSA/hqdefault.jpg" width="480" height="360" alt="PWD" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="hm-wk-meta"><span class="hm-wk-cat">Video</span><span class="hm-wk-t">PWD</span><span class="hm-wk-c"></span></span>
+          </a>
+        </li>
+        <li class="hm-wk hm-wk-video" data-svc="films">
+          <a class="hm-wk-link" href="https://youtu.be/X6r4_jbe7bk" data-yt="X6r4_jbe7bk" aria-label="Play video: Beneath Beauty TEASER">
+            <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/X6r4_jbe7bk/hqdefault.jpg" width="480" height="360" alt="Beneath Beauty TEASER" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="hm-wk-meta"><span class="hm-wk-cat">Film</span><span class="hm-wk-t">Beneath Beauty TEASER</span><span class="hm-wk-c"></span></span>
+          </a>
+        </li>
       </ul>
       <div class="hm-more-row"><button type="button" class="btn ghost" id="hm-more" hidden>Show more work</button></div>
     </div>
@@ -5331,30 +5448,30 @@ p { text-wrap: pretty; }
       <div class="pj-grid" id="project-carousel" aria-roledescription="carousel" aria-label="Projects">
         <article class="pj-card">
           <a class="pj-link" href="#/give-back/mazoezi" aria-label="Read about Mazoezi">
-            <img src="images/mazoezi-1.jpg" alt="A young cameraman filming a classroom of students during a film workshop" style="object-position:center 25%" loading="lazy" decoding="async" width="1024" height="1535">
-            <span class="pj-txt"><span class="pj-t">Mazoezi</span><span class="pj-s">Film making in schools</span></span>
-            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pj-fig"><img src="images/mazoezi-1.jpg" alt="A young cameraman filming a classroom of students during a film workshop" style="object-position:center 25%" loading="lazy" decoding="async" width="1024" height="1535"></span>
+            <span class="pj-txt"><span class="pj-k">Education · Film</span><span class="pj-t">Mazoezi</span><span class="pj-s">Film making in schools</span></span>
+            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
         </article>
         <article class="pj-card">
           <a class="pj-link" href="#/give-back/pet-a-tree" aria-label="Read about Pet a Tree">
-            <img src="images/pet-a-tree-1.jpg" alt="Students and community members listening to a speaker beside a freshly dug planting hole, tree seedlings in hand" style="object-position:48% center" loading="lazy" decoding="async" width="1280" height="853">
-            <span class="pj-txt"><span class="pj-t">Pet a Tree</span><span class="pj-s">A tree for every student</span></span>
-            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pj-fig"><img src="images/pet-a-tree-1.jpg" alt="Students and community members listening to a speaker beside a freshly dug planting hole, tree seedlings in hand" style="object-position:48% center" loading="lazy" decoding="async" width="1280" height="853"></span>
+            <span class="pj-txt"><span class="pj-k">Environment</span><span class="pj-t">Pet a Tree</span><span class="pj-s">A tree for every student</span></span>
+            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
         </article>
         <article class="pj-card">
           <a class="pj-link" href="#/give-back/petals" aria-label="Read about Petals">
-            <img src="images/petals-1.jpg" alt="Schoolgirls in blue uniforms smiling and holding up reusable cloth sanitary pads and pink containers at a Petals session" style="object-position:center 30%" loading="lazy" decoding="async" width="1200" height="800">
-            <span class="pj-txt"><span class="pj-t">Petals</span><span class="pj-s">Sanitary pads for a full school term</span></span>
-            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pj-fig"><img src="images/petals-1.jpg" alt="Schoolgirls in blue uniforms smiling and holding up reusable cloth sanitary pads and pink containers at a Petals session" style="object-position:center 30%" loading="lazy" decoding="async" width="1200" height="800"></span>
+            <span class="pj-txt"><span class="pj-k">Health</span><span class="pj-t">Petals</span><span class="pj-s">Sanitary pads for a full school term</span></span>
+            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
         </article>
         <article class="pj-card">
           <a class="pj-link" href="#/give-back/go-to-school" aria-label="Read about Shoes and Bikes">
-            <img src="images/go-to-school.jpg" alt="Pupils in school uniform and yellow helmets riding bicycles across a school compound" style="object-position:center 35%" loading="lazy" decoding="async" width="1600" height="899">
-            <span class="pj-txt"><span class="pj-t">Shoes and Bikes</span><span class="pj-s">Bicycles and school shoes for students</span></span>
-            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pj-fig"><img src="images/go-to-school.jpg" alt="Pupils in school uniform and yellow helmets riding bicycles across a school compound" style="object-position:center 35%" loading="lazy" decoding="async" width="1600" height="899"></span>
+            <span class="pj-txt"><span class="pj-k">Education</span><span class="pj-t">Shoes and Bikes</span><span class="pj-s">Bicycles and school shoes for students</span></span>
+            <span class="pj-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
         </article>
       </div>
@@ -5584,8 +5701,8 @@ p { text-wrap: pretty; }
   <div class="ax-hero">
     <div class="wrap ax-hgrid">
       <div class="ax-copy">
-        <h1 data-cms="t01" data-cms-mark="i.a">Ads that <i class="a">stop</i> the scroll.</h1>
-        <p data-cms="t02" class="ax-sub">Social, video and print ads for brands and organisations.</p>
+        <h1 data-cms="t01" data-cms-mark="i.a">Adverts</h1>
+        <p data-cms="t02" class="ax-sub">“With us, be ahead”</p>
       </div>
       <div class="ax-stack" aria-label="Sample ad designs">
         <figure class="ax-p ax-p1"><img data-cms-img="i01" src="images/ads-go-digital.jpg" width="1122" height="1402" alt="Ad design: It's time to go digital, with social media icons arranged as a clock face." loading="lazy"></figure>
@@ -5619,12 +5736,7 @@ p { text-wrap: pretty; }
 
 <!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
 <div class="svx" data-svx-page="ads">
-  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t17" class="eyebrow">Sample work</p><h2 data-cms="t18">Recent ads.</h2></div>
-      <ul class="svx-work-grid" data-cms-skip></ul>
-    </div>
-  </section>
+  
   <!-- Who it's for, In pictures and Why work with us. Edited in Sanity (Service page wording). -->
   <section class="svx-sec svx-light svx-aud" data-svx="audiences">
     <div class="wrap">
@@ -5634,8 +5746,14 @@ p { text-wrap: pretty; }
   </section>
   <section class="svx-sec svx-dark svx-why" data-svx="reasons">
     <div class="wrap svx-why-grid">
-      <div class="svx-head svx-rv"><p data-cms="t37" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t38">Why work with us.</h2><p data-cms="t42" class="svx-why-text">Combining marketing and filmmaking expertise, Oeuvre Media produces promotional videos that captivate audiences, inspire action and, most importantly, drive results for businesses and brands.</p></div>
-      <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>Latest camera and capture technology</h3><p>Our cinematographers work with current cinema cameras, lenses, lighting and stabilisation. Gear is chosen to match the brief, platform and delivery requirements, not a one-size-fits-all kit.</p></li><li><span class="svx-why-n">02</span><h3>Trained, experienced crews</h3><p>Experienced local videographers, photographers and drone operators who know their markets, backed by consistent technical and creative standards.</p></li><li><span class="svx-why-n">03</span><h3>In-house editing</h3><p>No delays or inflated post-production costs. Our in-house editors keep your content fast, flexible and affordable, from editing and colour grading to motion graphics and versions.</p></li><li><span class="svx-why-n">04</span><h3>Localisation support</h3><p>Adapt your content for different markets with localised edits, language versions and region-specific formatting, ready for distribution anywhere.</p></li></ol>
+      <div class="svx-head svx-rv"><p data-cms="t37" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t38">Why work with us.</h2><p data-cms="t42" class="svx-why-text">Combining Marketing And Filmmaking Expertise, Oeuvre Media Company produces compelling promotional videos that captivate audiences, inspire action and more importantly, drive results for businesses and brands.</p></div>
+      <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>Latest Camera &amp; Capture Technology</h3><p>Our cinematographers work with current cinema cameras, lenses, lighting, and stabilization. Gear is selected to match the brief, platform, and delivery requirements, not a one-size-fits-all kit.</p></li><li><span class="svx-why-n">02</span><h3>Highly Trained and experienced Crews</h3><p>We have assembled Experienced local videographers, photographers, and drone operators who know their markets, backed by consistent technical and creative standards worldwide.</p></li><li><span class="svx-why-n">03</span><h3>In-House Editing</h3><p>No delays or inflated post-production costs. Our in-house editors keep your content fast, flexible, and affordable, from editing and color grading to motion graphics and versioning.</p></li><li><span class="svx-why-n">04</span><h3>Localization Support</h3><p>Adapt your content for different markets with localized edits, language versions, and region-specific formatting—ready for global distribution.</p></li></ol>
+    </div>
+  </section>
+  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
+    <div class="wrap">
+      <div class="svx-head svx-rv"><p data-cms="t17" class="eyebrow">Sample work</p><h2 data-cms="t18">Companies we have served.</h2></div>
+      <ul class="svx-work-grid" data-cms-skip></ul>
     </div>
   </section>
   <section class="svx-sec svx-light svx-get">
@@ -5669,8 +5787,10 @@ p { text-wrap: pretty; }
 </div>
   <section class="ax-sec ax-final">
     <div class="wrap ax-ctab">
-      <h2 data-cms="t30" data-cms-mark="i.a" class="wsx-rv">Ready to run your <i class="a">ad?</i></h2>
-      <div class="cta-row wsx-rv"><button data-cms="t31" type="button" class="btn" data-brief="Ads">Start a project</button></div>
+      <h2 data-cms="t30" data-cms-mark="i.a" class="wsx-rv">Connect With Our Production Team</h2>
+      <p data-cms="t47" class="ax-final-p wsx-rv">Share a few details about your event. A Media Producer will review your request and follow up shortly to discuss next steps.</p>
+      <div class="cta-row wsx-rv"><button data-cms="t31" type="button" class="btn" data-brief="Ads">Contact us</button></div>
+      <p data-cms="t48" class="ax-final-tag wsx-rv">We take your brand out in the world with high quality performing content.</p>
     </div>
   </section>
 </section>
@@ -5776,42 +5896,68 @@ p { text-wrap: pretty; }
     <div class="wrap dm-grid">
       <div class="dm-copy">
         <p data-cms="t01" class="dm-hkick">Documentaries</p>
-        <h1 data-cms="t02">Let the people tell it.</h1>
-        <p data-cms="t39" class="dm-intro">By focusing on the people, communities and institutions driving development, humanitarian and corporate social investment programmes, we combine research, interviews, human-centred photography and video production into cohesive stories and campaigns, turning real-world interventions into compelling visual stories.</p>
+        <h1 data-cms="t02">Documentary Films</h1>
+        <p data-cms="t39" class="dm-intro">We combine research, interviews, human-centered photography and video production to develop cohesive narratives and campaigns, capturing real world stories and interventions into compelling visual stories.</p>
       </div>
       <figure class="dm-stack dm-shot" aria-label="Behind the scenes on a film set"><img data-cms-img="i01" src="images/work-doc-crew.jpg" width="1200" height="800" alt="A documentary crew filming a community gathering outdoors" decoding="async" loading="lazy"></figure>
-      <div class="cta-row dm-hcta"><button data-cms="t03" type="button" class="btn" data-brief="Films and documentaries">Tell us the story</button></div>
+      <div class="cta-row dm-hcta"><button data-cms="t03" type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
     </div>
   </div>
 
-  <section class="ev-sec dm-edit">
-    <div class="wrap">
-      <div class="dm-head">
-        <p data-cms="t05" class="dm-eyebrow">Our process</p>
-        <h2 data-cms="t06">From research to final delivery</h2>
-      </div>
-      <ol class="dm-steps dm-steps-5"><li><b data-cms="t07">Research and development</b><span data-cms="t08">Time with the people and the place before the camera comes out.</span></li><li><b data-cms="t09">Pre-production</b><span data-cms="t10">Planning the story, the interviews, the locations and the crew.</span></li><li><b data-cms="t11">Production</b><span data-cms="t12">A small crew, natural light and long, patient interviews.</span></li><li><b data-cms="t13">Post-production</b><span data-cms="t14">Editing, sound and colour, shaped around what matters most.</span></li><li><b data-cms="t40">Deliverables</b><span data-cms="t41">The film, trailer, photos and poster, ready for screenings and online.</span></li></ol>
-      <div class="cta-row dm-cta"><button data-cms="t15" type="button" class="btn" data-brief="Films and documentaries">Start a documentary</button></div>
+  <section class="ev-sec dm-focus">
+    <div class="wrap dm-focus-grid">
+      <figure class="dm-focus-pic"><img data-cms-img="i10" src="images/work-doc-women.jpg" alt="Women gathered for a community conversation" loading="lazy" decoding="async"></figure>
+      <p data-cms="t61" class="dm-focus-t">We focus on the people, communities, and institutions driving development, humanitarian, and corporate social investment programmes.</p>
+      <figure class="dm-focus-pic"><img data-cms-img="i11" src="images/work-doc-village-night.jpg" alt="A village gathering filmed at night" loading="lazy" decoding="async"></figure>
     </div>
   </section>
+  
   <section class="ev-sec dm-areas">
     <div class="wrap">
       <div class="dm-head">
         <p data-cms="t42" class="dm-eyebrow">What we document</p>
-        <h2 data-cms="t43">Areas we cover</h2>
+        <h2 data-cms="t43">Areas of Documentaries</h2>
       </div>
-      <ol class="dm-arealist"><li><span class="dm-an">01</span><span data-cms="t44">Child protection and advocacy</span></li><li><span class="dm-an">02</span><span data-cms="t45">Land justice and alternative dispute resolution</span></li><li><span class="dm-an">03</span><span data-cms="t46">Refugee response and community resilience</span></li><li><span class="dm-an">04</span><span data-cms="t47">Peacebuilding and community transformation</span></li><li><span class="dm-an">05</span><span data-cms="t48">Food security and agriculture</span></li><li><span class="dm-an">06</span><span data-cms="t49">Cultural preservation</span></li><li><span class="dm-an">07</span><span data-cms="t50">Livestock</span></li><li><span class="dm-an">08</span><span data-cms="t51">Corporate social investment</span></li><li><span class="dm-an">09</span><span data-cms="t52">Community development</span></li><li><span class="dm-an">10</span><span data-cms="t53">Disease control</span></li></ol>
+      <ol class="dm-arealist"><li><span class="dm-an">01</span><span data-cms="t44">Child protection and Advocacy</span></li><li><span class="dm-an">02</span><span data-cms="t45">Land Justice and Alternative Dispute Resolution.</span></li><li><span class="dm-an">03</span><span data-cms="t46">Refugee Response and Community Resilience</span></li><li><span class="dm-an">04</span><span data-cms="t47">Peacebuilding and Community Transformation</span></li><li><span class="dm-an">05</span><span data-cms="t48">Food Security and Agriculture</span></li><li><span class="dm-an">06</span><span data-cms="t49">Cultural Preservation</span></li><li><span class="dm-an">07</span><span data-cms="t50">Livestock</span></li><li><span class="dm-an">08</span><span data-cms="t51">Corporate Social Investment</span></li><li><span class="dm-an">09</span><span data-cms="t52">Community Development</span></li><li><span class="dm-an">10</span><span data-cms="t53">Disease Control</span></li></ol>
+    </div>
+  </section>
+  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
+    <div class="wrap">
+      <div class="svx-head svx-rv"><p data-cms="t17" class="eyebrow">Sample work</p><h2 data-cms="t18">Select projects.</h2></div>
+      <ul class="svx-work-grid" data-cms-skip></ul>
+    </div>
+  </section>
+  <section class="ev-sec dm-edit">
+    <div class="wrap">
+      <div class="dm-head">
+        <p data-cms="t05" class="dm-eyebrow">Our process</p>
+        <h2 data-cms="t06">Our process</h2>
+        <p data-cms="t60" class="dm-pintro">From concept, development to post-production, we meticulously oversee every aspect of the filmmaking process to ensure excellence and authenticity in our work.</p>
+      </div>
+      <ol class="dm-steps dm-steps-5"><li><b data-cms="t07">Research and Development</b><span data-cms="t08">Time with the people and the place before the camera comes out.</span></li><li><b data-cms="t09">Preproduction</b><span data-cms="t10">Planning the story, the interviews, the locations and the crew.</span></li><li><b data-cms="t11">Production</b><span data-cms="t12">A small crew, natural light and long, patient interviews.</span></li><li><b data-cms="t13">Post Production</b><span data-cms="t14">Editing, sound and colour, shaped around what matters most.</span></li><li><b data-cms="t40">Deliverables</b><span data-cms="t41">The film, trailer, photos and poster, ready for screenings and online.</span></li></ol>
+      <div class="cta-row dm-cta"><button data-cms="t15" type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
+    </div>
+  </section>
+  <section class="svx-sec svx-light svx-get">
+    <div class="wrap svx-get-grid">
+      <div class="svx-rv" data-svx="deliverables">
+        <p data-cms="t19" class="eyebrow">What you get</p>
+        <h2 data-cms="t20">Deliverables</h2>
+        <ul class="svx-list" data-cms-skip><li>Research and story development</li><li>Interviews filmed by a small crew</li><li>A short or feature-length edit</li><li>Files ready for screenings, festivals and online</li></ul><div class="svx-pk" data-svx="packages"><ul class="svx-pk-grid" data-cms-skip><li class="svx-pk-card"><h3>Short Documentary Film</h3><ul><li>5-30mins Video</li><li>100 selected pictures</li><li>15-45sec Trailer</li><li>Graphics designed poster</li></ul></li><li class="svx-pk-card"><h3>A Feature Documentary Film</h3><ul><li>45-90mins Video</li><li>100+ Selected pictures</li><li>15-90sec Trailer</li><li>2 different Graphics designed poster</li><li>BTS compiled Video (10-30mins)</li></ul></li></ul></div><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>The full film</h3><p>A master file for screenings, events and broadcast.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Trailer and short cut</h3><p>A short version for social media and your website.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Subtitle files</h3><p>So the film can travel beyond one language.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Stills from the shoot</h3><p>Photos for reports, press and social posts.</p></li></ul></div>
+      </div>
+      <div class="svx-price svx-rv" data-svx="pricing">
+        <p data-cms="t21" class="eyebrow">Pricing</p>
+        <h3 data-cms="t22">How we price it</h3>
+        <p data-cms="t23" class="svx-price-text">Every quote is built around the story, so there is no fixed price list. These are the things that change it:</p>
+        <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>How many days of filming</li><li>Travel to locations</li><li>Research time before filming</li></ul>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="documentary-films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+      </div>
     </div>
   </section>
 
 <!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
 <div class="svx" data-svx-page="documentary-films">
-  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t17" class="eyebrow">Sample work</p><h2 data-cms="t18">Recent documentaries.</h2></div>
-      <ul class="svx-work-grid" data-cms-skip></ul>
-    </div>
-  </section>
+  
   <!-- Who it's for, In pictures and Why work with us. Edited in Sanity (Service page wording). -->
   <section class="svx-sec svx-light svx-aud" data-svx="audiences">
     <div class="wrap">
@@ -5825,22 +5971,7 @@ p { text-wrap: pretty; }
       <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>One team, start to finish</h3><p>The people who plan your project are the ones who make it, so nothing gets lost along the way.</p></li><li><span class="svx-why-n">02</span><h3>Made for phones first</h3><p>Most people will see your work on a phone, often on slow data. We plan, frame and export for that.</p></li><li><span class="svx-why-n">03</span><h3>Clear quotes</h3><p>Every quote is built around your project, and you see what changes the price before you agree to anything.</p></li><li><span class="svx-why-n">04</span><h3>Planned around your date</h3><p>Tell us your deadline or event day and we plan backwards from it.</p></li></ol>
     </div>
   </section>
-  <section class="svx-sec svx-light svx-get">
-    <div class="wrap svx-get-grid">
-      <div class="svx-rv" data-svx="deliverables">
-        <p data-cms="t19" class="eyebrow">What you get</p>
-        <h2 data-cms="t20">What a documentary includes.</h2>
-        <ul class="svx-list" data-cms-skip><li>Research and story development</li><li>Interviews filmed by a small crew</li><li>A short or feature-length edit</li><li>Files ready for screenings, festivals and online</li></ul><div class="svx-pk" data-svx="packages"><ul class="svx-pk-grid" data-cms-skip><li class="svx-pk-card"><h3>Short documentary</h3><ul><li>A 5 to 30 minute film</li><li>100 selected photos</li><li>A 15 to 45 second trailer</li><li>A designed poster</li></ul></li><li class="svx-pk-card"><h3>Feature documentary</h3><ul><li>A 45 to 90 minute film</li><li>100+ selected photos</li><li>A 15 to 90 second trailer</li><li>2 designed posters</li><li>A behind-the-scenes film (10 to 30 minutes)</li></ul></li></ul></div><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>The full film</h3><p>A master file for screenings, events and broadcast.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Trailer and short cut</h3><p>A short version for social media and your website.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Subtitle files</h3><p>So the film can travel beyond one language.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Stills from the shoot</h3><p>Photos for reports, press and social posts.</p></li></ul></div>
-      </div>
-      <div class="svx-price svx-rv" data-svx="pricing">
-        <p data-cms="t21" class="eyebrow">Pricing</p>
-        <h3 data-cms="t22">How we price it</h3>
-        <p data-cms="t23" class="svx-price-text">Every quote is built around the story, so there is no fixed price list. These are the things that change it:</p>
-        <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>How many days of filming</li><li>Travel to locations</li><li>Research time before filming</li></ul>
-        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="documentary-films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
-      </div>
-    </div>
-  </section>
+  
   <section class="svx-sec svx-light svx-faq" data-svx="faqs">
     <div class="wrap svx-faq-grid">
       <div class="svx-head svx-rv"><p data-cms="t25" class="eyebrow">Questions</p><h2 data-cms="t26">Before you book.</h2><p data-cms="t27" class="svx-faq-intro">Anything else, ask us on WhatsApp or by email.</p><a class="faq-wa" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
@@ -5862,22 +5993,22 @@ p { text-wrap: pretty; }
     <div class="wrap fl-hgrid">
       <div class="fl-lock">
         <p data-cms="t01" class="fl-kicker">Films</p>
-        <h1 data-cms="t02" class="fl-title">Every film starts with one idea.</h1>
+        <h1 data-cms="t02" class="fl-title">Film</h1>
         <span class="fl-rule" aria-hidden="true"></span>
         <p data-cms="t03" class="fl-tag">Tell your story</p>
       </div>
       <figure class="fl-stack fl-shot"><img data-cms-img="i01" src="images/work-film-bts-4.jpg" width="1080" height="720" alt="A camera crew filming two actors in costume on a night set" decoding="async" loading="lazy"></figure>
-      <div class="cta-row fl-actions"><button data-cms="t05" type="button" class="btn ghost" data-brief="Films and documentaries">Pitch us a film</button><a data-cms="t06" class="btn ghost" href="#services">See all services</a></div>
+      <div class="cta-row fl-actions"><button data-cms="t05" type="button" class="btn" data-brief="Films and documentaries">Contact us</button><a data-cms="t06" class="btn ghost" href="#services">See all services</a></div>
     </div>
   </div>
     
   </div>
-  <section class="fl-about"><div class="wrap fl-about-in"><p class="fl-about-lead" data-cms="t46">We produce socially engaged fiction films, rooted in authentic human experiences and told as credible, character-driven stories for the screen.</p><p class="fl-about-body" data-cms="t45">By blending deep research and intentional screenwriting with evocative cinematography and production, we translate the lived experiences of people, communities and institutions into compelling narrative cinema.</p></div></section>
+  <section class="fl-about"><div class="wrap fl-about-in"><p class="fl-about-lead" data-cms="t46">By blending deep research, and intentional screenwriting with evocative cinematography and production, we produce compelling narrative films rooted in authentic human experiences.</p><p class="fl-about-body" data-cms="t45">By blending deep research and intentional screenwriting with evocative cinematography and production, we translate the lived experiences of people, communities and institutions into compelling narrative cinema.</p></div></section>
   <div class="fl-hero fl-hero-2"><div class="fl-feature" style="--ft-bg:url(images/work-film-bts-1.jpg)">
       <img data-cms-img="i02" class="fl-bg" src="images/work-film-bts-1.jpg" alt="A crew member setting up a light on a dark set" width="1200" height="795" loading="lazy" decoding="async">
       <div class="wrap fl-ctrl">
       <div>
-        <div class="fl-intro"><h2 data-cms="t07">Every genre has its own pace.</h2></div>
+        <div class="fl-intro"><h2 data-cms="t07">Whether it’s captivating dramas, exhilarating thrillers, heartwarming comedies, or thought-provoking fictions, we thrive on the diversity of stories we tell.</h2></div>
         <div class="fl-pills" id="fl-gen" role="group" aria-label="Genre">
           <button type="button" aria-pressed="true">Drama</button><button type="button" aria-pressed="false">Thriller</button><button type="button" aria-pressed="false">Comedy</button>
         </div>
@@ -5887,6 +6018,9 @@ p { text-wrap: pretty; }
       </div>
     </div></div>
   
+  <section class="fl-genres" aria-label="Genres we make: drama, thriller, comedy and fiction">
+    <div class="fl-g-track"><figure class="fl-g-tile"><img src="images/work-film-bts-1.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-night.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-sunset.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-bts-3.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-studio.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-bts-6.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile"><img src="images/films-set-chair.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-bts-4.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-1.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-night.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-sunset.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-3.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-studio.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-6.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/films-set-chair.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-4.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure></div>
+  </section>
   <section class="fl-sec">
     <div class="wrap">
       <div class="fl-head">
@@ -5896,15 +6030,31 @@ p { text-wrap: pretty; }
           <button type="button" class="fl-btn" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
-      <p data-cms="t09" class="lede">Short films and features follow the same five steps. A feature is developed and produced in-house, over a longer arc.</p>
+      <p data-cms="t09" class="lede">From concept, development to post-production, we meticulously oversee every aspect of the filmmaking process to ensure excellence and authenticity in our work.</p>
       <div class="fl-reel">
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg><span class="fl-no">01</span><h3 data-cms="t10">Research and development</h3><p data-cms="t11">Deep research and intentional screenwriting, rooted in real lives.</p></div></div>
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/></svg><span class="fl-no">02</span><h3 data-cms="t12">Pre-production</h3><p data-cms="t13">Casting, locations, schedule and a crew that knows the plan.</p></div></div>
+        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg><span class="fl-no">01</span><h3 data-cms="t10">Research and Development</h3><p data-cms="t11">Deep research and intentional screenwriting, rooted in real lives.</p></div></div>
+        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/></svg><span class="fl-no">02</span><h3 data-cms="t12">Preproduction</h3><p data-cms="t13">Casting, locations, schedule and a crew that knows the plan.</p></div></div>
         <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="6" y="14" width="26" height="20" rx="3"/><path d="M32 22l10-6v16l-10-6"/></svg><span class="fl-no">03</span><h3 data-cms="t14">Production</h3><p data-cms="t15">Evocative cinematography that brings the script to the screen.</p></div></div>
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><path d="M8 12l32 24M8 36l32-24"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="38" r="4"/></svg><span class="fl-no">04</span><h3 data-cms="t16">Post-production</h3><p data-cms="t17">A tight edit, with sound and colour finished.</p></div></div>
+        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><path d="M8 12l32 24M8 36l32-24"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="38" r="4"/></svg><span class="fl-no">04</span><h3 data-cms="t16">Post Production</h3><p data-cms="t17">A tight edit, with sound and colour finished.</p></div></div>
         <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="3"/><path d="M21 15l10 6-10 6zM14 42h20"/></svg><span class="fl-no">05</span><h3 data-cms="t18">Deliverables</h3><p data-cms="t19">The film, trailer, posters and more, ready for its audience.</p></div></div>
       </div>
       <div class="fl-cta"><div><h3 data-cms="t20">Have a story? Let’s make it.</h3><p data-cms="t21">Tell us the idea and who it is for. We will come back with a plan and a price.</p></div><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
+    </div>
+  </section>
+  <section class="svx-sec svx-light svx-get">
+    <div class="wrap svx-get-grid">
+      <div class="svx-rv" data-svx="deliverables">
+        <p data-cms="t25" class="eyebrow">What you get</p>
+        <h2 data-cms="t26">Deliverables</h2>
+        <ul class="svx-list" data-cms-skip><li>Script development</li><li>Casting, locations and crew</li><li>The shoot</li><li>An edit with sound and colour finished</li><li>A film ready to screen</li></ul><div class="svx-pk" data-svx="packages"><ul class="svx-pk-grid" data-cms-skip><li class="svx-pk-card"><h3>Short Film</h3><ul><li>0-30mins movie</li><li>30 selected branded pictures</li><li>15-45sec Trailer</li><li>Graphics designed poster</li></ul></li><li class="svx-pk-card"><h3>Feature Film</h3><ul><li>45-90mins movie</li><li>30+ Selected branded pictures</li><li>15-90sec Trailer</li><li>2 different Graphics designed poster</li><li>5 Character individual posters</li><li>BTS compiled Video (10-30mins)</li><li>Social Media Campaign for 3 months</li><li>Pre-recorded Interviews for 6 main crew and cast</li></ul></li></ul></div><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Final cut</h3><p>A master file for screenings and festivals.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Trailer and teaser</h3><p>To build interest before the release.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Poster stills</h3><p>Frames and set photos for posters and press.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Online versions</h3><p>Files sized for YouTube, social media and streaming.</p></li></ul></div>
+      </div>
+      <div class="svx-price svx-rv" data-svx="pricing">
+        <p data-cms="t27" class="eyebrow">Pricing</p>
+        <h3 data-cms="t28">How we price it</h3>
+        <p data-cms="t29" class="svx-price-text">Every quote is built around the film, so there is no fixed price list. These are the things that change it:</p>
+        <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>Size of the cast and crew</li><li>Locations</li><li>Number of shoot days</li></ul>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+      </div>
     </div>
   </section>
 <!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
@@ -5924,26 +6074,19 @@ p { text-wrap: pretty; }
   </section>
   <section class="svx-sec svx-dark svx-why" data-svx="reasons">
     <div class="wrap svx-why-grid">
-      <div class="svx-head svx-rv"><p data-cms="t40" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t41">Why work with us.</h2></div>
+      <div class="svx-head svx-rv"><p data-cms="t40" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t41">Why work with us</h2></div>
+            <div class="fl-why svx-rv">
+        <p class="fl-why-lead" data-cms="t47">Collaboration lies at the heart of our approach. We actively seek out partnerships with talented directors, actors, and crew members who share our vision and dedication to storytelling excellence. Together, we strive to elevate the art of cinema and make a meaningful impact on audiences worldwide.</p>
+        <figure class="fl-why-pic"><img data-cms-img="i10" src="images/work-film-bts-2.jpg" alt="A film crew at work on set" loading="lazy" decoding="async"></figure>
+        <p data-cms="t48">At Oeuvre Media Company Limited, we believe in the power of storytelling to inspire, entertain, and provoke thought.</p>
+        <figure class="fl-why-pic"><img data-cms-img="i11" src="images/work-film-bts-5.jpg" alt="Behind the scenes on a film set" loading="lazy" decoding="async"></figure>
+        <p data-cms="t49">Join us on our journey as we continue to create unforgettable cinematic experiences that resonate long after the credits roll.</p>
+        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
+      </div>
       <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>One team, start to finish</h3><p>The people who plan your project are the ones who make it, so nothing gets lost along the way.</p></li><li><span class="svx-why-n">02</span><h3>Made for phones first</h3><p>Most people will see your work on a phone, often on slow data. We plan, frame and export for that.</p></li><li><span class="svx-why-n">03</span><h3>Clear quotes</h3><p>Every quote is built around your project, and you see what changes the price before you agree to anything.</p></li><li><span class="svx-why-n">04</span><h3>Planned around your date</h3><p>Tell us your deadline or event day and we plan backwards from it.</p></li></ol>
     </div>
   </section>
-  <section class="svx-sec svx-light svx-get">
-    <div class="wrap svx-get-grid">
-      <div class="svx-rv" data-svx="deliverables">
-        <p data-cms="t25" class="eyebrow">What you get</p>
-        <h2 data-cms="t26">What a film project includes.</h2>
-        <ul class="svx-list" data-cms-skip><li>Script development</li><li>Casting, locations and crew</li><li>The shoot</li><li>An edit with sound and colour finished</li><li>A film ready to screen</li></ul><div class="svx-pk" data-svx="packages"><ul class="svx-pk-grid" data-cms-skip><li class="svx-pk-card"><h3>Short film</h3><ul><li>A film of up to 30 minutes</li><li>30 selected branded photos</li><li>A 15 to 45 second trailer</li><li>A designed poster</li></ul></li><li class="svx-pk-card"><h3>Feature film</h3><ul><li>A 45 to 90 minute film</li><li>30+ selected branded photos</li><li>A 15 to 90 second trailer</li><li>2 designed posters</li><li>5 individual character posters</li><li>A behind-the-scenes film (10 to 30 minutes)</li><li>A 3-month social media campaign</li><li>Pre-recorded interviews with 6 main cast and crew</li></ul></li></ul></div><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Final cut</h3><p>A master file for screenings and festivals.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Trailer and teaser</h3><p>To build interest before the release.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Poster stills</h3><p>Frames and set photos for posters and press.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Online versions</h3><p>Files sized for YouTube, social media and streaming.</p></li></ul></div>
-      </div>
-      <div class="svx-price svx-rv" data-svx="pricing">
-        <p data-cms="t27" class="eyebrow">Pricing</p>
-        <h3 data-cms="t28">How we price it</h3>
-        <p data-cms="t29" class="svx-price-text">Every quote is built around the film, so there is no fixed price list. These are the things that change it:</p>
-        <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>Size of the cast and crew</li><li>Locations</li><li>Number of shoot days</li></ul>
-        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
-      </div>
-    </div>
-  </section>
+  
   <section class="svx-sec svx-light svx-faq" data-svx="faqs">
     <div class="wrap svx-faq-grid">
       <div class="svx-head svx-rv"><p data-cms="t31" class="eyebrow">Questions</p><h2 data-cms="t32">Before you book.</h2><p data-cms="t33" class="svx-faq-intro">Anything else, ask us on WhatsApp or by email.</p><a class="faq-wa" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
@@ -9666,6 +9809,36 @@ export { AeroShards };
 </section>
 
 <!-- Blog (Stage 4). Posts load from Sanity only when someone opens #/blog. Wording comes from "Blog settings". -->
+
+<!-- Video player: YouTube videos play here without leaving the page -->
+<dialog class="ytp" id="ytp" aria-label="Video player">
+  <div class="ytp-in">
+    <button type="button" class="ytp-x" id="ytp-x" aria-label="Close video"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="ytp-frame" id="ytp-frame"></div>
+  </div>
+</dialog>
+<script>
+window.OMyt = function (url) {
+  var m = String(url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? m[1] : '';
+};
+(function () {
+  var dlg = document.getElementById('ytp'), box = document.getElementById('ytp-frame'), back = null;
+  function close() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function () { box.textContent = ''; if (back) back.focus(); });
+  document.getElementById('ytp-x').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-yt]'); if (!a) return;
+    e.preventDefault(); back = a;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.getAttribute('aria-label') || 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    box.textContent = ''; box.appendChild(f);
+    dlg.showModal();
+  });
+})();
+</script>
 <!-- Built-in copy of each project's full story (from the owner's documents). Studio's "Full story" replaces it once published. -->
 <script type="application/json" id="om-stories">{"mazoezi": [{"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project overview", "marks": [], "_key": "f8693e8f4074s0"}], "_key": "f8693e8f4074"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "From scriptwriting, acting, graphics designing, to production and marketing, Mazoezi, an innovative charity initiative by Oeuvre Media Company Limited, aims at empowering students through the art of filmmaking and film business education.", "marks": [], "_key": "4172e511d7f1s0"}], "_key": "4172e511d7f1"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project mission", "marks": [], "_key": "5a15964f349fs0"}], "_key": "5a15964f349f"}, {"_type": "block", "style": "blockquote", "markDefs": [], "children": [{"_type": "span", "text": "To put film at the heart of young people’s lives and learning.", "marks": [], "_key": "bb86b4a1ed1as0"}], "_key": "bb86b4a1ed1a"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Background", "marks": [], "_key": "dc4ebb33bd7as0"}], "_key": "dc4ebb33bd7a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "In Uganda and Africa at large, the film industry remains an untapped avenue for youth empowerment despite its ability to generate employment, foster cultural preservation, and spark social change. The Mazoezi Project aims to bridge this gap by integrating filmmaking into students’ educational journeys.", "marks": [], "_key": "c7df629f28c8s0"}], "_key": "c7df629f28c8"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Overall purpose", "marks": [], "_key": "5c97027cf974s0"}], "_key": "5c97027cf974"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Recognizing the transformative potential of storytelling, Mazoezi harnesses the creative energy of young minds, equipping them with the skills to express their perspectives, address community challenges, and build sustainable careers in the creative industry. By telling their stories, they inspire action and create a ripple effect of positive change within their schools and communities.", "marks": [], "_key": "2dcc9031a8fcs0"}], "_key": "2dcc9031a8fc"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Case study", "marks": [], "_key": "9b7886764874s0"}], "_key": "9b7886764874"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Teens and young adults are a key demographic for transformative change in society. 13- to 24-year-olds make up a larger proportion of film audiences than any other age group in Uganda and Africa at large and, they make up to 75% of the nation’s population.", "marks": [], "_key": "9fdbe5420cces0"}], "_key": "9fdbe5420cce"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We investigated these young people’s decision-making processes for leisure time activities and we discovered that, adolescence is such a key period for habit formation and perceptions. This is the age bracket during which young people are just beginning to make independent decisions and form habits and attitudes, and connecting with this group provides a key growth opportunity.", "marks": [], "_key": "8212e0ed0722s0"}], "_key": "8212e0ed0722"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Additionally, we explored the areas with which film has an advantage over, and discovered that teens and young adults are more influenced by their peers than it would be with older people.", "marks": [], "_key": "7057c86a660as0"}], "_key": "7057c86a660a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Young people are most influenced by their friends’ opinions and the most important factor for young people when deciding what to do with their free time is how much fun the activity is, if they can do it with friends, getting permission from parents, and the cost of doing it.", "marks": [], "_key": "2a5e0f1bad3fs0"}], "_key": "2a5e0f1bad3f"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "It is also to note that young people will choose to be involved with a non-curriculum activity by the influence of their peers.", "marks": [], "_key": "cc69a2bea701s0"}], "_key": "cc69a2bea701"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Therefore, picking at least one or two students in a class and making them an ambassador of; let’s say Climate change or menstrual health, shapes perceptions quickly, effectively and cheap.", "marks": [], "_key": "4fbf084d4d92s0"}], "_key": "4fbf084d4d92"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project work plan", "marks": [], "_key": "34d270d5bc41s0"}], "_key": "34d270d5bc41"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Annually, Mazoezi engages over 2,000 (two thousand) 13–24-year-olds and reaches up to 100 secondary, tertiary and university schools. Equivalently, 100 short films are made, and nearly a 5,000,000-audience reach.", "marks": [], "_key": "590b575b8e5bs0"}], "_key": "590b575b8e5b"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Extracurricular Film Clubs are formed in schools, each consisting of 15 members thoroughly selected from non-candidate classes.", "marks": [], "_key": "5cd2a75b8b89s0"}], "_key": "5cd2a75b8b89"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The project bisects Uganda into 13 zones and each zone consisting of 3 districts and providing 7 schools, amongst which they include; Four secondary schools, Two tertiary Institutions and One University. These in total mount to at least 91 schools. And, in each of the school, 15 students are selected, giving us a total sum of 1365 students trained at the end of each year.", "marks": [], "_key": "3c8660a5f1dbs0"}], "_key": "3c8660a5f1db"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Each club in every school is trained with skills of screenwriting, acting and film production and its members are assisted to produce a 15 minutes-long short film at the end of the training integrating themes impactful to society.", "marks": [], "_key": "19db57084c96s0"}], "_key": "19db57084c96"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Thereafter, we organize regional screenings and exhibitions of the short films on both local TV stations, digital media and the participant schools.", "marks": [], "_key": "a09d310a71b2s0"}], "_key": "a09d310a71b2"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Project timeline / The process", "marks": [], "_key": "fe9031efba2ds0"}], "_key": "fe9031efba2d"}, {"_type": "block", "style": "h3", "markDefs": [], "children": [{"_type": "span", "text": "Term 1: 1–4 weeks", "marks": [], "_key": "8fe8a5096c50s0"}], "_key": "8fe8a5096c50"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are introduced to the project objectives.", "marks": [], "_key": "10f89b268bc5s0"}], "listItem": "bullet", "level": 1, "_key": "10f89b268bc5"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "A film club students association is opened and members are identified.", "marks": [], "_key": "6f4ef0d72659s0"}], "listItem": "bullet", "level": 1, "_key": "6f4ef0d72659"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are trained in storytelling and screenwriting", "marks": [], "_key": "1895b03024c7s0"}], "listItem": "bullet", "level": 1, "_key": "1895b03024c7"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are given an exercise to write their own scripts", "marks": [], "_key": "ea807c08796es0"}], "listItem": "bullet", "level": 1, "_key": "ea807c08796e"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Students are oriented in social change activities by an expert/ volunteer from an organization.", "marks": [], "_key": "bb7c004582cbs0"}], "listItem": "bullet", "level": 1, "_key": "bb7c004582cb"}, {"_type": "block", "style": "h3", "markDefs": [], "children": [{"_type": "span", "text": "Term 2: 1–4 weeks", "marks": [], "_key": "2ef9194bab38s0"}], "_key": "2ef9194bab38"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The Club is introduced to acting and auditioning is done.", "marks": [], "_key": "1b4ad037e2c4s0"}], "listItem": "bullet", "level": 1, "_key": "1b4ad037e2c4"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Rehearsals of the script they wrote are conducted", "marks": [], "_key": "9ad4ebad3361s0"}], "listItem": "bullet", "level": 1, "_key": "9ad4ebad3361"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Shooting of the script wrote by the student", "marks": [], "_key": "4884681f3906s0"}], "listItem": "bullet", "level": 1, "_key": "4884681f3906"}, {"_type": "block", "style": "h3", "markDefs": [], "children": [{"_type": "span", "text": "Term 3: 1–10 weeks", "marks": [], "_key": "311c758aa030s0"}], "_key": "311c758aa030"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The footage is handled by our experts and edited to a short film.", "marks": [], "_key": "83764519618as0"}], "listItem": "bullet", "level": 1, "_key": "83764519618a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Graphics designing and social media campaigns", "marks": [], "_key": "edc906808edbs0"}], "listItem": "bullet", "level": 1, "_key": "edc906808edb"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Radio and TV tours", "marks": [], "_key": "661aa8e18068s0"}], "listItem": "bullet", "level": 1, "_key": "661aa8e18068"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Exhibiting of the finished film at the closing day of the school to the school community, parents and all stakeholders.", "marks": [], "_key": "a85a089ffc96s0"}], "listItem": "bullet", "level": 1, "_key": "a85a089ffc96"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Screening of the film in surrounding communities and our social media platforms, mainly YouTube and our website.", "marks": [], "_key": "df2a5166771bs0"}], "listItem": "bullet", "level": 1, "_key": "df2a5166771b"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Circulating the film all over the country through our cross-culture campaign model.", "marks": [], "_key": "d294b0fdc1cbs0"}], "listItem": "bullet", "level": 1, "_key": "d294b0fdc1cb"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "How do we do it!", "marks": [], "_key": "3b0cbef5f930s0"}], "_key": "3b0cbef5f930"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "In the spirit of Partnerships for the Sustainable development goals, the Mazoezi program leverages partners’ objectives and goals, resources, networks, knowledge, and expertise, to identify key needs to advance Film Development in the country’s schools and regional contexts.", "marks": [], "_key": "9288260f98b1s0"}], "_key": "9288260f98b1"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Partnership opportunities", "marks": [], "_key": "33a011b6e3d0s0"}], "_key": "33a011b6e3d0"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We invite your company/ organisation to join us in this transformative journey. Contribute to the funding of workshops, the shooting of students’ short films, educational materials, and student social change programs.", "marks": [], "_key": "157ac0999ecas0"}], "_key": "157ac0999eca"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "There are no minimums to donations, and every shilling counts. So even if you don’t have the amount needed for an investment unit, you can still contribute any amount you can. – Even a single cent makes a difference.", "marks": [], "_key": "021b9d15b4bes0"}], "_key": "021b9d15b4be"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Conclusion", "marks": [], "_key": "e09f6beb7709s0"}], "_key": "e09f6beb7709"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Oeuvre Media Company is committed to making a difference in the lives of young Ugandans. We believe that with your partnership, we can create a brighter future for our students and contribute to the overall development of our society.", "marks": [], "_key": "2a32e1a1c5d8s0"}], "_key": "2a32e1a1c5d8"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Reach out for a discussion.", "marks": [], "_key": "7ab6da29bcaas0"}], "_key": "7ab6da29bcaa"}], "petals": [{"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Real change does not always require grand gestures—sometimes it starts with a single meal.", "marks": [], "_key": "506acf545062s0"}], "_key": "506acf545062"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We built Petals around a simple, tangible truth: the cost of one everyday lunch in Uganda, equals to three packets of sanitary pads—enough to support one secondary school student for an entire 90-day term. When our team, each gives up just one plate of food, they give a student three full months of uninterrupted confidence in the classroom.", "marks": [], "_key": "4425218b1772s0"}], "_key": "4425218b1772"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Every student deserves to show up to class with confidence, focus, and dignity. Yet across secondary schools in Uganda, lack of access to basic menstrual hygiene products forces many girls to miss critical days of learning every term.", "marks": [], "_key": "daab23d519b1s0"}], "_key": "daab23d519b1"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "What we do", "marks": [], "_key": "dc34fc5032e4s0"}], "_key": "dc34fc5032e4"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "We deliver three packets of quality sanitary pads per student at the start of each 90-day school term.", "marks": [], "_key": "6eab35fed121s0"}], "_key": "6eab35fed121"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Petals run alongside Mazoezi, our hands-on secondary school filmmaking training program. We believe Mazoezi participants already carry the spark of a star amongst their peers; Petals ensures that none of these students is held back by something as fundamental as period care. With dignity secured, students can step in front of—and behind—the camera ready to stand out, collaborate, and tell their stories.", "marks": [], "_key": "14983ce0c833s0"}], "_key": "14983ce0c833"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Be part of the movement", "marks": [], "_key": "22cdc91ebf45s0"}], "_key": "22cdc91ebf45"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Pledge a single plate of lunch to keep one secondary school student supplied with sanitary pads for an entire 90-day term.", "marks": [], "_key": "e4417a143db3s0"}], "_key": "e4417a143db3"}], "pet-a-tree": [{"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Pet a Tree is an annual environmental conservation initiative integrated into Mazoezi, a student-focused film training project. Under the program, every participating school student receives a tree sapling, names it, and commits to nurturing it as a living companion (“pet”) throughout the school year. The program transforms abstract environmental education into an intimate, and lasting commitment to conservation. When a student plants and names a tree, it ceases to be just another sapling—it becomes family, guarded and nurtured until it thrives.", "marks": [], "_key": "ddbb80e8e370s0"}], "_key": "ddbb80e8e370"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Program objective", "marks": [], "_key": "77de309f293ds0"}], "_key": "77de309f293d"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Too often, trees are planted and forgotten—trampled on school compounds or eaten by stray animals in the community. Pet a Tree changes that. By pairing every sapling with a student who plants it, names it, and raises it like their own child, we turn anonymous seedlings into fiercely protected living legacies.", "marks": [], "_key": "7bb2bed132d4s0"}], "_key": "7bb2bed132d4"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Pet a Tree bridges technical film training with civic and ecological responsibility—giving students both a living stake in their local environment and the camera skills to document, reflect on, and advocate for it.", "marks": [], "_key": "785a142535dfs0"}], "_key": "785a142535df"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Peer-to-Peer Influence:", "marks": ["strong"], "_key": "5303242af874s0"}, {"_type": "span", "text": " As standout young filmmakers, Mazoezi participants lead by example—proving that caring for the climate is what true leaders do, and inspiring classmates to follow their lead.", "marks": [], "_key": "5303242af874s1"}], "_key": "5303242af874"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "Sponsor a Tree. Empower a Classroom Role Model.", "marks": [], "_key": "5f6fba7e85e8s0"}], "_key": "5f6fba7e85e8"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Anywhere in the world, you can put a living tree into the hands of a young changemaker.", "marks": [], "_key": "78e71d09d24as0"}], "_key": "78e71d09d24a"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "In the Mazoezi film training project, our student participants are already recognized as stars and creative leaders among their peers. When you donate a tree, it isn’t left unattended in a field—it is adopted, named, and fiercely protected by a student role model who sets the standard for their entire school.", "marks": [], "_key": "fc8a75349625s0"}], "_key": "fc8a75349625"}], "go-to-school": [{"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Under the Mazoezi secondary school filmmaking training project, The Shoes and Bikes program ensures that talent is never held back by distance or lack of basic essentials, and removes barriers that often push promising students toward dropping out.", "marks": [], "_key": "692d35eddc29s0"}], "_key": "692d35eddc29"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "When students are called upon to be role models—expected to shine as stars in their schools, they deserve to walk and ride with confidence. — Not walking miles to get to school or often in worn-out shoes.", "marks": [], "_key": "e8542914300bs0"}], "_key": "e8542914300b"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The program provides durable bicycles for long commutes and sharp school shoes for dignity—keeping them in class, restoring their confidence, and empowering them to shine as inspiring leaders among their peers.", "marks": [], "_key": "b53c64c69ec4s0"}], "_key": "b53c64c69ec4"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "How it works", "marks": [], "_key": "757d88bf3f21s0"}], "_key": "757d88bf3f21"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "The Shoes and Bikes program is designed to elevate how Mazoezi participating students are perceived by their peers. When students step into school, looking sharp and arriving on time, they carry themselves differently—and their classmates notice.", "marks": [], "_key": "d67456612581s0"}], "_key": "d67456612581"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Bicycles for Distance:", "marks": ["strong"], "_key": "87da4769fdf9s0"}, {"_type": "span", "text": " We provide durable bicycles to both girls and boys in the Mazoezi program who travel long distances to and from school, turning exhausting daily commutes into fast, reliable journeys.", "marks": [], "_key": "87da4769fdf9s1"}], "listItem": "bullet", "level": 1, "_key": "87da4769fdf9"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "Shoes for Dignity:", "marks": ["strong"], "_key": "c8f73fc45922s0"}, {"_type": "span", "text": " We equip participants who have torn or missing footwear with sharp, sturdy school shoes—ensuring every student steps onto campus and behind the camera looking neat, smart, and proud.", "marks": [], "_key": "c8f73fc45922s1"}], "listItem": "bullet", "level": 1, "_key": "c8f73fc45922"}, {"_type": "block", "style": "h2", "markDefs": [], "children": [{"_type": "span", "text": "The impact", "marks": [], "_key": "2a19ddb53a96s0"}], "_key": "2a19ddb53a96"}, {"_type": "block", "style": "normal", "markDefs": [], "children": [{"_type": "span", "text": "More than just transport and footwear, The Shoes and Bikes is an investment in student dignity, attendance, and leadership. By removing physical barriers and elevating how our trainees show up each day, we help Mazoezi participants become smart, confident, and inspiring figures across their school communities.", "marks": [], "_key": "1f9adb68c34es0"}], "_key": "1f9adb68c34e"}]}</script>
 <script>
@@ -9815,23 +9988,23 @@ window.OMstory = function (blocks, tiles, start, flip) {
         <p class="eyebrow" id="ab-eyebrow">Who we are</p>
         <h1 class="ab-tag" id="ab-tag">With us, <span>be ahead.</span></h1>
       </div>
-      <div class="ab-intro" id="ab-intro"><p>Founded in 2022, Oeuvre Media is an audiovisual production company made up of creative and business professionals dedicated to crafting compelling stories that inspire, entertain and provoke thought.</p><p>We deliver high-quality, innovative multimedia work, including film production, digital content creation, branding and marketing campaigns, and social impact programmes.</p></div>
+      <div><h2 class="ab-ovh">Company Overview</h2><div class="ab-intro" id="ab-intro"><p>A dynamic and forward-thinking audiovisual production company, assembled from creative and business professionals dedicated to crafting compelling narratives that inspire, entertain, and provoke thoughts.</p><p>We specialize in delivering high-quality, innovative, and impactful multimedia solutions, including thought-provoking documentary films, fiction film production, digital content creation, branding, and marketing campaigns, and social impact programs.</p><p>Founded in 2022, Oeuvre Media Company is incorporated with URSB, with registered number 80034407816879, with our offices and principal place of business located at Entebbe Business Centre, Eng. Odongo Road, Mirza Road, Entebbe, Uganda.</p></div></div>
     </div>
   </header>
   <section class="ab-vm" id="ab-vm" aria-label="Vision and mission">
     <div class="wrap ab-vm-grid">
-      <article class="ab-card" id="ab-vision"><p class="ab-k">Our vision</p><p class="ab-v">To be a globally recognised media powerhouse that leverages creativity and technology to shape perspectives and drive positive change.</p></article>
-      <article class="ab-card ab-card-alt" id="ab-mission"><p class="ab-k">Our mission</p><p class="ab-v">To bring communities together through film, and to create world-class multimedia content that empowers brands, entertains audiences and fosters cultural and social transformation.</p></article>
+      <article class="ab-card" id="ab-vision"><p class="ab-k">Vision</p><p class="ab-v">To be a globally recognized media powerhouse that leverages creativity and technology to shape perspectives and drive positive change.</p></article>
+      <article class="ab-card ab-card-alt" id="ab-mission"><p class="ab-k">Mission</p><p class="ab-v">To bring communities together via the medium of film and to create world-class multimedia content that empowers brands, entertains audiences, and fosters cultural and social transformation.</p></article>
     </div>
   </section>
   <section class="ab-values" id="ab-values" aria-labelledby="ab-values-t">
     <div class="wrap">
       <p class="eyebrow">What drives us</p>
       <h2 id="ab-values-t" class="ab-h2">Core values</h2>
-      <ul class="ab-vlist" id="ab-vlist"><li><span class="ab-vn">01</span><b>Creativity</b><span class="ab-vt">Pushing boundaries to craft unique and memorable stories.</span></li><li><span class="ab-vn">02</span><b>Integrity</b><span class="ab-vt">Transparency, ethical practices and respect in all our dealings.</span></li><li><span class="ab-vn">03</span><b>Excellence</b><span class="ab-vt">Outstanding quality in every project.</span></li><li><span class="ab-vn">04</span><b>Innovation</b><span class="ab-vt">Embracing new technology and trends to stay ahead.</span></li><li><span class="ab-vn">05</span><b>Collaboration</b><span class="ab-vt">Partnering with organisations, companies and film professionals who share our dedication to storytelling and social change.</span></li></ul>
+      <ul class="ab-vlist" id="ab-vlist"><li><span class="ab-vn">01</span><b>Creativity</b><span class="ab-vt">Pushing boundaries to craft unique and memorable stories</span></li><li><span class="ab-vn">02</span><b>Integrity</b><span class="ab-vt">We uphold transparency, ethical practices, and respect in all our dealings.</span></li><li><span class="ab-vn">03</span><b>Excellence</b><span class="ab-vt">Delivering outstanding quality in every project</span></li><li><span class="ab-vn">04</span><b>Innovation</b><span class="ab-vt">Embracing cutting-edge technology and trends to stay ahead in the industry</span></li><li><span class="ab-vn">05</span><b>Collaboration</b><span class="ab-vt">Collaboration lies at the heart of our approach. We actively seek out partnerships with organizations, companies and film industry professionals, who share our vision and dedication to storytelling excellence and social change. Together, we strive to elevate the art of cinema and making a meaningful impact on audiences, building strong relationships with clients, partners, and the community.</span></li></ul>
     </div>
   </section>
-  <section class="ab-do" aria-labelledby="ab-do-t">
+  <section class="ab-do" aria-labelledby="ab-do-t" hidden>
     <div class="wrap ab-do-grid">
       <div><p class="eyebrow">What we do</p><h2 id="ab-do-t" class="ab-h2">Our services</h2></div>
       <ul class="ab-svc" id="ab-svc"><li><a href="#/digital-content">Digital content<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/ads">Ads<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/events">Event videography<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/documentary-films">Documentaries<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/films">Films<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/photography">Photography<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/website-designing">Website design<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#/graphics-designing">Graphic design<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
@@ -9842,7 +10015,8 @@ window.OMstory = function (blocks, tiles, start, flip) {
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-h="teamEyebrow">Leadership</p>
-          <h2>The people behind the work</h2>
+          <h2>Our Team</h2>
+          <p class="tm-lead">Our team comprises of passionate and experienced professionals dedicated to delivering creative and technical excellence.</p>
         </div>
       </div>
       <div class="tm" aria-roledescription="carousel" aria-label="Leadership team">
@@ -9850,11 +10024,11 @@ window.OMstory = function (blocks, tiles, start, flip) {
         <div class="tm-track" tabindex="0">
           <article class="tm-card" role="group" aria-roledescription="slide" aria-label="1 of 6">
             <div class="tm-photo"><img src="images/team-tumanyane-andrew.jpg" alt="Portrait of Tumanyane Andrew" width="716" height="896" loading="lazy" decoding="async"></div>
-            <div class="tm-info"><h3>Tumanyane Andrew</h3><p>Chief Executive Officer</p></div>
+            <div class="tm-info"><h3>Tumanyane Andrew</h3><p>Chief Executive Officer</p><p class="tm-bio">An award-winning film director hosting experiences and skills available to the filmmaking business in a contemporary environment, guided by passion, business ethical values, and professional conduct.</p></div>
           </article>
           <article class="tm-card" role="group" aria-roledescription="slide" aria-label="2 of 6">
             <div class="tm-photo"><img src="images/team-namukwaya-sharon-kigongo.jpg" alt="Portrait of Rtn. Namukwaya Sharon Kigongo" width="716" height="896" loading="lazy" decoding="async"></div>
-            <div class="tm-info"><h3>Rtn. Namukwaya Sharon Kigongo</h3><p>Chief Operations Officer</p></div>
+            <div class="tm-info"><h3>Rtn. Namukwaya Sharon Kigongo</h3><p>Chief Operations Officer</p><p class="tm-bio">A highly skilled and experienced filmmaker, and humanitarian with a proven expertise in managing all aspects of film production, with a strong track record of delivering high-quality films on time and within budget.</p></div>
           </article>
           <article class="tm-card" role="group" aria-roledescription="slide" aria-label="3 of 6">
             <div class="tm-photo"><img src="images/team-brenda-mandera.jpg" alt="Portrait of Mandela Brenda" width="716" height="896" loading="lazy" decoding="async"></div>
@@ -9880,8 +10054,8 @@ window.OMstory = function (blocks, tiles, start, flip) {
   </section>
   <section class="ab-gb" id="ab-gb" aria-labelledby="ab-gb-t">
     <div class="wrap ab-gb-grid">
-      <div><p class="eyebrow">Social responsibility</p><h2 id="ab-gb-t" class="ab-h2">Giving back</h2></div>
-      <div><p class="ab-gb-text" id="ab-gb-text">As part of our commitment to giving back, we invest in community-driven initiatives: Mazoezi, which brings filmmaking into schools, and the projects that run alongside it, Pet a Tree, Petals, and Shoes and Bikes.</p><a class="ab-link" href="#projects">See our community projects <span aria-hidden="true">&rarr;</span></a></div>
+      <div><p class="eyebrow">Social responsibility</p><h2 id="ab-gb-t" class="ab-h2">Social Responsibility</h2></div>
+      <div><p class="ab-gb-text" id="ab-gb-text">As part of our commitment to giving back, we invest in community-driven initiatives, such as Mazoezi, Pet a Tree, Petals, and Shoes and Bikes initiative.</p><a class="ab-link" href="#projects">See our community projects <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
   <section class="ab-blog" id="ab-blog" aria-labelledby="ab-blog-t" hidden>
