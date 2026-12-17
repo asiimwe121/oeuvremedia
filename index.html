@@ -4964,7 +4964,7 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 .ax-final .ax-final-p { max-width: 52ch; margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.6; }
 .ax-final .ax-final-tag { margin: 1.4rem 0 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -.02em; max-width: 34ch; }
 #page-films [data-cms="t01"], #page-films [data-cms="t03"], #page-films .fl-tag, #page-films .fl-about-body, #page-films .fl-pills, #page-films #fl-cap, #page-films .fl-pace,
-#page-films .fl-cell p, #page-films .fl-cta, #page-films .svx-aud, #page-films .svx-faq, #page-films .svx-related, #page-films .svx-why-list,
+#page-films .fl-cell p, #page-films .fl-cta, #page-films .svx-aud, #page-films .svx-faq, #page-films .svx-why-list,
 #page-films .svx-get .svx-list, #page-films .svx-fmt-in, #page-films .svx-price, #page-films a[data-cms="t06"] { display: none !important; }
 #page-films .fl-intro h2 { font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.2; max-width: 30ch; letter-spacing: -.02em; }
 #page-films .svx-why-grid { grid-template-columns: minmax(0, 1fr) !important; }
@@ -4982,7 +4982,7 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 @keyframes flg { to { transform: translateX(-50%); } }
 .fl-genres:hover .fl-g-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fl-g-track { animation: none; } .fl-genres { overflow-x: auto; } }
-#page-documentary-films .dm-hkick, #page-documentary-films .dm-steps span, #page-documentary-films .svx-aud, #page-documentary-films .svx-faq, #page-documentary-films .svx-related,
+#page-documentary-films .dm-hkick, #page-documentary-films .dm-steps span, #page-documentary-films .svx-aud, #page-documentary-films .svx-faq,
 #page-documentary-films .svx-get .svx-list, #page-documentary-films .svx-fmt-in, #page-documentary-films .svx-price { display: none !important; }
 .dm-pintro { max-width: 62ch; margin: .8rem 0 0; font-size: 1.05rem; line-height: 1.6; }
 .dm-focus-grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
@@ -5100,6 +5100,8 @@ h1 em, h2 em, h3 em, h1 i, h2 i, h3 i { font-family: inherit; font-style: normal
 .svx-pk-card:nth-child(n) { border-top-color: #1FE0D0 !important; }
 .svx-pk-card h3 { font-size: clamp(1.15rem, 1.6vw, 1.35rem) !important; }
 .svx-pk-card li { font-size: 1rem; }
+/* "Often booked together" stays on every service page */
+.svc-page .svx-related { display: block !important; }
 /* No thick coloured side bars: quotes get type instead */
 .gb-quote { padding-left: 0 !important; border-left: 0 !important; position: relative; font-size: clamp(1.2rem, 2vw, 1.5rem) !important; }
 .gb-quote::before { content: "\201C"; position: absolute; left: -.55em; top: -.05em; color: #007A72; }
