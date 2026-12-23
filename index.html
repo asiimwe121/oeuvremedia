@@ -4847,8 +4847,9 @@ body:not(.on-svc) #projects { padding-top: 0; }
   .gx-ticks button { font: 500 11px/1.2 var(--font-ui, sans-serif) !important; letter-spacing: 0 !important; text-transform: none !important; }
   body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
-/* Home banner: no buttons on the slides (owner's choice). The links stay in the page for the photo loader but are not shown */
-.hero.hs .hs-act { display: none !important; }
+/* Home banner: each slide has an Explore button that opens that service */
+.hero.hs .hs-act { display: flex; margin-top: 1rem; }
+.hero.hs .hs-act .hs-btn { flex: 0 0 auto; width: auto; min-height: 48px; padding: .8rem 2rem; font-size: 1rem; }
 @media (max-width: 760px) { .hero.hs .hs-desc { -webkit-line-clamp: 3; } }
 /* Photos spread through the project pages so the reading is broken up with pictures */
 .mz-pic, .gb-pic { margin: 0; }
