@@ -5392,7 +5392,7 @@ p { text-wrap: pretty; }
   <section class="sec pil-sec" id="services">
     <div class="pil-head">
       <p class="eyebrow">Services</p>
-      <h2>Explore what we make</h2>
+      <h2>We’ve got what you are looking for</h2>
       <p>Film, content, photography and design, built around what your brand or cause needs. Choose a service to see how we work.</p>
     </div>
     <ul class="sc-grid" aria-label="Our services">
@@ -10245,15 +10245,16 @@ window.OMstory = function (blocks, tiles, start, flip) {
     </div>
     <form class="cf-form" id="cf-form" novalidate>
       <div class="cf-row">
-        <label class="cf-f"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="cf-f"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+        <label class="cf-f"><span>Contact person name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="cf-f"><span>Company name (if applicable)</span><input type="text" name="company" autocomplete="organization"></label>
       </div>
       <div class="cf-row">
+        <label class="cf-f"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
         <label class="cf-f"><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
-        <label class="cf-f"><span>Service</span><select name="service" id="cf-service">
+      </div>
+      <label class="cf-f"><span>Service</span><select name="service" id="cf-service">
           <option>General enquiry</option><option>Films and documentaries</option><option>Ads</option><option>Event videography</option><option>Photography</option><option>Digital content</option><option>Graphic design</option><option>Website design</option><option>Social impact partnership</option>
         </select></label>
-      </div>
       <label class="cf-f"><span>Your message</span><textarea name="message" placeholder="Tell us a little about the project, who it is for and when you need it."></textarea></label>
       <button type="submit" class="cf-send">Send message <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="cf-via" id="cf-via" hidden>
@@ -12250,15 +12251,15 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   dlg.addEventListener('close', function () { showVia(false); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+    var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim(), company = f.company.value.trim();
     note.style.color = '#B3261E';
-    if (!name) { note.textContent = 'Please add your name.'; f.name.focus(); return; }
+    if (!name) { note.textContent = 'Please add the contact person’s name.'; f.name.focus(); return; }
     if (!email && !phone) { note.textContent = 'Please add an email or a phone number so we can reply.'; f.email.focus(); return; }
     if (email && !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'That email does not look right. Please check it.'; f.email.focus(); return; }
     note.textContent = '';
     var msg = f.message.value.trim();
-    var lines = ['Name: ' + name, email ? 'Email: ' + email : '', phone ? 'Phone: ' + phone : '', 'Service: ' + f.service.value, '', msg || '(no message)'].filter(function (x, i) { return x !== '' || i === 4; });
-    var waText = ['Hi Oeuvre Media, this is ' + name + '.', 'Service: ' + f.service.value].concat(msg ? ['', msg] : []).concat(email ? ['', 'Email: ' + email] : []).join('\n');
+    var lines = ['Contact person: ' + name, company ? 'Company: ' + company : '', email ? 'Email: ' + email : '', phone ? 'Phone: ' + phone : '', 'Service: ' + f.service.value, '', msg || '(no message)'].filter(function (x, i) { return x !== '' || i === 5; });
+    var waText = ['Hi Oeuvre Media, this is ' + name + (company ? ' from ' + company : '') + '.', 'Service: ' + f.service.value].concat(msg ? ['', msg] : []).concat(email ? ['', 'Email: ' + email] : []).join('\n');
     viaWa.href = 'https://wa.me/' + OM.wa + '?text=' + encodeURIComponent(waText);
     viaMail.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Enquiry: ' + f.service.value) + '&body=' + encodeURIComponent(lines.join('\n'));
     showVia(true);
