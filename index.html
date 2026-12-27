@@ -5021,34 +5021,27 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
   #page-films .fl-stage::after { background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.1) 80%) !important; }
   #page-films .fl-hgrid { padding-block: 2rem 2.25rem !important; }
 }
-/* Home services: one large card at a time, moving up, with progress bars at the side */
-.sv-slider { position: relative; display: flex; gap: .8rem; max-width: 46rem; margin: 0 auto; padding: 0 16px var(--ds-section); }
-#services .sv-slider .sc-grid { display: block; position: relative; flex: 1; min-width: 0; margin: 0; padding: 0; height: clamp(440px, 74svh, 640px); overflow: hidden; border-radius: 2rem; }
-#services .sv-slider .sc { position: absolute; inset: 0; display: block; border: 0; box-shadow: none; opacity: 1 !important; transform: none !important; animation: none !important; translate: 0 var(--sv-y, 0); transition: translate .6s cubic-bezier(.2,.7,.2,1) !important; }
-#services .sv-slider .sc-link { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border: 0; border-radius: 2rem; transform: none; box-shadow: none; }
-#services .sv-slider .sc-link:focus-visible { outline: 3px solid #1FE0D0; outline-offset: -6px; }
-#services .sv-slider .sc-fig { position: absolute; inset: 0; aspect-ratio: auto; }
-#services .sv-slider .sc-fig img { position: absolute; top: 0 !important; width: 100%; height: 100% !important; translate: none !important; animation: none !important; }
-#services .sv-slider .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.66) 30%, rgba(0,0,0,0) 62%); }
-#services .sv-slider .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .8rem 1rem; padding: 1.75rem; }
-#services .sv-slider .sc-t { position: static; grid-column: 1 / -1; font: 600 .8rem/1.3 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.82); }
-#services .sv-slider .sc-d { font: 500 clamp(1.15rem, 2.4vw, 1.6rem)/1.35 var(--font-display); letter-spacing: -.02em; color: #FFFFFF !important; }
-#services .sv-slider .sc-btn { display: grid; place-items: center; width: 56px; height: 56px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; color: #08090A; font-size: 0; }
-#services .sv-slider .sc-btn::before { content: "\2197"; font: 400 1.4rem/1 var(--font-body); }
-#services .sv-slider .sc-link:hover .sc-btn { background: #1FE0D0; color: #08090A; }
+/* Home service cards: each card stands on its own, photo behind the words */
+#services .sc { border: 0; box-shadow: none; }
+#services .sc-link { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 0; border-radius: 1.5rem; }
+#services .sc-link:focus-visible { outline: 3px solid #1FE0D0; outline-offset: 2px; }
+#services .sc-fig { position: absolute; inset: 0; aspect-ratio: auto; }
+#services .sc-fig img { top: 0 !important; height: 100% !important; translate: none !important; }
+#services .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 34%, rgba(0,0,0,0) 68%); }
+#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .7rem; padding: 1.25rem; }
+#services .sc-t { position: static; font: 600 .74rem/1.3 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+#services .sc-d { font: 500 1rem/1.4 var(--font-display); letter-spacing: -.01em; color: #FFFFFF !important; }
+#services .sc-btn { justify-self: end; display: grid; place-items: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; color: #08090A; font-size: 0; }
+#services .sc-btn::before { content: "\2197"; font: 400 1.25rem/1 var(--font-body); }
+#services .sc-link:hover .sc-btn, #services .sc-link:focus-visible .sc-btn { background: #1FE0D0; color: #08090A; }
+@media (max-width: 560px) { #services .sc-d { font-size: 1.15rem; } #services .sc-body { padding: 1.5rem; } }
 /* keep the person or laptop in view when the card crops the photo */
-#services .sv-slider .sc-link[href="#/documentary-films"] .sc-fig img { object-position: 68% 50%; }
-#services .sv-slider .sc-link[href="#/films"] .sc-fig img { object-position: 55% 50%; }
-#services .sv-slider .sc-link[href="#/events"] .sc-fig img { object-position: 38% 50%; }
-#services .sv-slider .sc-link[href="#/photography"] .sc-fig img { object-position: 52% 50%; }
-#services .sv-slider .sc-link[href="#/digital-content"] .sc-fig img { object-position: 66% 50%; }
-#services .sv-slider .sc-link[href="#/website-designing"] .sc-fig img { object-position: 58% 50%; }
-.sv-bars { display: flex; flex-direction: column; gap: .5rem; flex: none; }
-.sv-bar { flex: 1; width: 22px; padding: 0; border: 0; background: linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,.22)) center / 5px 100% no-repeat; cursor: pointer; }
-.sv-bar[aria-current="true"] { background-image: linear-gradient(#1FE0D0, #1FE0D0); }
-.sv-bar:focus-visible { outline: 2px solid #1FE0D0; outline-offset: 2px; }
-@media (max-width: 640px) { .sv-slider { padding-inline: 12px 6px; gap: .3rem; } #services .sv-slider .sc-body { padding: 1.25rem; } }
-@media (prefers-reduced-motion: reduce) { #services .sv-slider .sc { transition: none !important; } }
+#services .sc-link[href="#/documentary-films"] .sc-fig img { object-position: 68% 50%; }
+#services .sc-link[href="#/films"] .sc-fig img { object-position: 55% 50%; }
+#services .sc-link[href="#/events"] .sc-fig img { object-position: 38% 50%; }
+#services .sc-link[href="#/photography"] .sc-fig img { object-position: 52% 50%; }
+#services .sc-link[href="#/digital-content"] .sc-fig img { object-position: 66% 50%; }
+#services .sc-link[href="#/website-designing"] .sc-fig img { object-position: 58% 50%; }
 /* Home guide, shown where the questions used to be */
 .gd { background: #F2F4F5; color: #08090A; padding-block: var(--ds-section); }
 .gd-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
@@ -5451,14 +5444,14 @@ p { text-wrap: pretty; }
       <p>Film, content, photography and design, built around what your brand or cause needs. Choose a service to see how we work.</p>
     </div>
     <ul class="sc-grid" aria-label="Our services">
-      <li class="sc"><a class="sc-link" href="#/documentary-films" aria-label="Explore Documentaries"><span class="sc-fig"><img src="images/card-documentary-films-2.jpg" alt="A camera operator filming an interview with a woman seated in a garden" loading="lazy"><span class="sc-t">Documentaries</span></span><span class="sc-body"><span class="sc-d">Short and feature documentaries that let real stories speak for themselves, from research to the final edit.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/ads" aria-label="Explore Ads"><span class="sc-fig"><img src="images/card-ads.jpg" alt="A camera operator filming a landscape at sunrise" loading="lazy"><span class="sc-t">Ads</span></span><span class="sc-body"><span class="sc-d">Commercials and campaign spots, cut to fit TV, online and social in the lengths and formats each channel needs.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/films" aria-label="Explore Films"><span class="sc-fig"><img src="images/card-films-2.jpg" alt="A film camera on rails recording two actors on a rainy street at night" loading="lazy"><span class="sc-t">Films</span></span><span class="sc-body"><span class="sc-d">Short and feature films produced from the first idea to the final cut, all handled under one roof.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/events" aria-label="Explore Events Videography"><span class="sc-fig"><img src="images/card-events-2.jpg" alt="A videographer with a gimbal camera at an evening wedding reception" loading="lazy"><span class="sc-t">Events Videography</span></span><span class="sc-body"><span class="sc-d">Multi-camera event coverage with drone and gimbal shots, delivered as a highlight film plus full-length edits.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/photography" aria-label="Explore Photography"><span class="sc-fig"><img src="images/card-photography-2.jpg" alt="A photographer taking a studio portrait of a seated woman" loading="lazy"><span class="sc-t">Photography</span></span><span class="sc-body"><span class="sc-d">Commercial, event and portrait photography, edited and ready for your website, print and social media.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/digital-content" aria-label="Explore Digital Content"><span class="sc-fig"><img src="images/card-digital-content-2.jpg" alt="A presenter recording with a camera, phone and microphone in a studio" loading="lazy"><span class="sc-t">Digital Content</span></span><span class="sc-body"><span class="sc-d">Short video and social content built to hold attention and move people to act, with a content plan that keeps you posting.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/graphics-designing" aria-label="Explore Graphics Designing"><span class="sc-fig"><img src="images/service-graphics.jpg" alt="Graphic design brush strokes" loading="lazy" style="object-position:50% 50%"><span class="sc-t">Graphics Designing</span></span><span class="sc-body"><span class="sc-d">Logos, brand identity and print, from a business card to a billboard.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/website-designing" aria-label="Explore Website Designing"><span class="sc-fig"><img src="images/card-website-designing-2.jpg" alt="Hands on a laptop showing a website design, with the mobile version beside it" loading="lazy"><span class="sc-t">Website Designing</span></span><span class="sc-body"><span class="sc-d">Premium, mobile-first websites and platforms that perform as well as they look.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/documentary-films" aria-label="Explore Documentaries"><span class="sc-fig"><img src="images/card-documentary-films-2.jpg" alt="A camera operator filming an interview with a woman seated in a garden" loading="lazy"></span><span class="sc-body"><span class="sc-t">Documentaries</span><span class="sc-d">Short and feature documentaries that let real stories speak for themselves, from research to the final edit.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/ads" aria-label="Explore Ads"><span class="sc-fig"><img src="images/card-ads.jpg" alt="A camera operator filming a landscape at sunrise" loading="lazy"></span><span class="sc-body"><span class="sc-t">Ads</span><span class="sc-d">Commercials and campaign spots, cut to fit TV, online and social in the lengths and formats each channel needs.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/films" aria-label="Explore Films"><span class="sc-fig"><img src="images/card-films-2.jpg" alt="A film camera on rails recording two actors on a rainy street at night" loading="lazy"></span><span class="sc-body"><span class="sc-t">Films</span><span class="sc-d">Short and feature films produced from the first idea to the final cut, all handled under one roof.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/events" aria-label="Explore Events Videography"><span class="sc-fig"><img src="images/card-events-2.jpg" alt="A videographer with a gimbal camera at an evening wedding reception" loading="lazy"></span><span class="sc-body"><span class="sc-t">Events Videography</span><span class="sc-d">Multi-camera event coverage with drone and gimbal shots, delivered as a highlight film plus full-length edits.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/photography" aria-label="Explore Photography"><span class="sc-fig"><img src="images/card-photography-2.jpg" alt="A photographer taking a studio portrait of a seated woman" loading="lazy"></span><span class="sc-body"><span class="sc-t">Photography</span><span class="sc-d">Commercial, event and portrait photography, edited and ready for your website, print and social media.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/digital-content" aria-label="Explore Digital Content"><span class="sc-fig"><img src="images/card-digital-content-2.jpg" alt="A presenter recording with a camera, phone and microphone in a studio" loading="lazy"></span><span class="sc-body"><span class="sc-t">Digital Content</span><span class="sc-d">Short video and social content built to hold attention and move people to act, with a content plan that keeps you posting.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/graphics-designing" aria-label="Explore Graphics Designing"><span class="sc-fig"><img src="images/service-graphics.jpg" alt="Graphic design brush strokes" loading="lazy" style="object-position:50% 50%"></span><span class="sc-body"><span class="sc-t">Graphics Designing</span><span class="sc-d">Logos, brand identity and print, from a business card to a billboard.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/website-designing" aria-label="Explore Website Designing"><span class="sc-fig"><img src="images/card-website-designing-2.jpg" alt="Hands on a laptop showing a website design, with the mobile version beside it" loading="lazy"></span><span class="sc-body"><span class="sc-t">Website Designing</span><span class="sc-d">Premium, mobile-first websites and platforms that perform as well as they look.</span><span class="sc-btn">Learn More</span></span></a></li>
     </ul>
   </section>
 
@@ -13095,56 +13088,6 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   }
   if (window.OM && OM.ready) OM.ready(sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
-})();
-</script>
-<script>
-/* Home services: show one card at a time and move to the next one by sliding up.
-   The bars at the side jump to a card. It waits while someone is pointing at it or using the keyboard. */
-(function () {
-  var list = document.querySelector('#services .sc-grid');
-  if (!list) return;
-  var slider = document.createElement('div'), bars = document.createElement('div');
-  slider.className = 'sv-slider'; bars.className = 'sv-bars';
-  list.parentNode.insertBefore(slider, list); slider.appendChild(list); slider.appendChild(bars);
-  var current = 0, onScreen = false, busy = false;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function cards() { return [].slice.call(list.children); }
-
-  function show(index) {
-    var all = cards();
-    current = (index + all.length) % all.length;
-    all.forEach(function (card, i) {
-      card.style.setProperty('--sv-y', (i - current) * 100 + '%');
-      card.inert = i !== current;
-    });
-    [].forEach.call(bars.children, function (bar, i) { bar.setAttribute('aria-current', String(i === current)); });
-  }
-
-  /* runs again when Sanity swaps in its own cards */
-  function build() {
-    bars.innerHTML = '';
-    cards().forEach(function (card, i) {
-      var name = card.querySelector('.sc-t'), body = card.querySelector('.sc-body');
-      if (name && body) body.insertBefore(name, body.firstChild);
-      var bar = document.createElement('button');
-      bar.type = 'button'; bar.className = 'sv-bar';
-      bar.setAttribute('aria-label', 'Show ' + (name ? name.textContent : 'service ' + (i + 1)));
-      bar.addEventListener('click', function () { show(i); });
-      bars.appendChild(bar);
-    });
-    show(0);
-  }
-
-  slider.addEventListener('pointerenter', function () { busy = true; });
-  slider.addEventListener('pointerleave', function () { busy = false; });
-  slider.addEventListener('focusin', function () { busy = true; });
-  slider.addEventListener('focusout', function () { busy = false; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (seen) { onScreen = seen[0].isIntersecting; }, { threshold: 0.5 }).observe(slider);
-  else onScreen = true;
-  setInterval(function () { if (onScreen && !busy && !calm.matches && !document.hidden) show(current + 1); }, 4500);
-  new MutationObserver(build).observe(list, { childList: true });
-  build();
 })();
 </script>
 <script>
