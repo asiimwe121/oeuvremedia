@@ -4337,7 +4337,7 @@ body:not(.on-svc) #start { display: none; }
 /* Documentaries (and Films) banner on phones: title always fits, whole photo shown, no big empty gaps */
 @media (max-width: 700px) {
   #page-documentary-films .dm-hero { min-height: 0; padding-block: 1.5rem 2rem; }
-  #page-documentary-films .dm-hkick, .fl-hgrid .fl-kicker { font-size: clamp(1.15rem, 6.4vw, 1.9rem); letter-spacing: .08em; overflow-wrap: anywhere; }
+  #page-documentary-films .dm-hkick { font-size: clamp(1.15rem, 6.4vw, 1.9rem); letter-spacing: .08em; overflow-wrap: anywhere; }
   #page-documentary-films .dm-stack { aspect-ratio: 16 / 9; margin-bottom: 1.2rem; }
   #page-documentary-films .dm-hero h1 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
 }
@@ -4964,25 +4964,11 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 /* Ads: the earlier sections are shown again alongside the document text (Dec 17) */
 .ax-final .ax-final-p { max-width: 52ch; margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.6; }
 .ax-final .ax-final-tag { margin: 1.4rem 0 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -.02em; max-width: 34ch; }
-#page-films [data-cms="t01"], #page-films [data-cms="t03"], #page-films .fl-tag, #page-films .fl-about-body, #page-films .fl-pills, #page-films #fl-cap, #page-films .fl-pace,
-#page-films .fl-cell p, #page-films .fl-cta, #page-films .svx-aud, #page-films .svx-faq, #page-films .svx-why-list,
-#page-films .svx-get .svx-list, #page-films .svx-fmt-in, #page-films .svx-price, #page-films a[data-cms="t06"] { display: none !important; }
+#page-films [data-cms="t01"], #page-films .fl-about-body { display: none !important; }
+.fl-why3 { display: grid; border-top: 1px solid rgba(255,255,255,.12); }
+.fl-why3 > div { padding: 1.5rem 0 1.6rem; border-bottom: 1px solid rgba(255,255,255,.12); }
+#page-films .fl-why3 p { color: rgba(255,255,255,.82); line-height: 1.65; max-width: 62ch; }
 #page-films .fl-intro h2 { font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.2; max-width: 30ch; letter-spacing: -.02em; }
-#page-films .svx-why-grid { grid-template-columns: minmax(0, 1fr) !important; }
-.fl-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem); align-items: center; color: rgba(255,255,255,.86); }
-#page-films .fl-why p { margin: 0; font-size: 1.12rem !important; color: rgba(255,255,255,.86) !important; line-height: 1.7; max-width: 56ch; }
-.fl-why .fl-why-lead { grid-column: 1 / -1; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: #fff; max-width: 70ch; }
-.fl-why-pic { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #1a1d20; }
-.fl-why-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fl-why .cta-row { grid-column: 1 / -1; }
-.fl-genres { overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem) 0; background: #08090A; }
-.fl-g-track { display: flex; gap: 14px; width: max-content; animation: flg 60s linear infinite; }
-.fl-g-tile { position: relative; margin: 0; width: clamp(220px, 30vw, 380px); aspect-ratio: 4 / 3; overflow: hidden; flex: none; }
-.fl-g-tile img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.72); }
-.fl-g-tile figcaption { position: absolute; left: 1rem; bottom: .8rem; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -.03em; color: #fff; }
-@keyframes flg { to { transform: translateX(-50%); } }
-.fl-genres:hover .fl-g-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .fl-g-track { animation: none; } .fl-genres { overflow-x: auto; } }
 #page-documentary-films .dm-hkick, #page-documentary-films .dm-steps span, #page-documentary-films .svx-aud, #page-documentary-films .svx-faq,
 #page-documentary-films .svx-get .svx-list, #page-documentary-films .svx-fmt-in, #page-documentary-films .svx-price { display: none !important; }
 .dm-pintro { max-width: 62ch; margin: .8rem 0 0; font-size: 1.05rem; line-height: 1.6; }
@@ -4990,32 +4976,48 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 .dm-focus-pic { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #ddd; }
 .dm-focus-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dm-focus-t { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; letter-spacing: -.02em; }
-#page-documentary-films .svx-get, #page-films .svx-get { padding-top: 0; }
+#page-documentary-films .svx-get { padding-top: 0; }
 @media (max-width: 760px) {
-  .fl-why { grid-template-columns: minmax(0, 1fr); }
   .dm-focus-grid { grid-template-columns: 1fr 1fr; }
   .dm-focus-t { grid-column: 1 / -1; order: -1; }
 }
 /* Full-photo banners (Documentaries, Films, Photography): the photo fills the banner, sharp, with the words on top */
-#page-documentary-films .dm-hero::before, .fl-stage::before { display: none !important; }
-#page-documentary-films .dm-hero, .fl-stage { min-height: min(86svh, 760px) !important; padding-block: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-#page-documentary-films .dm-hero::after, .fl-stage::after { background: linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.42) 45%, rgba(5,5,5,.08) 80%) !important; }
-#page-documentary-films .dm-stack, .fl-hgrid .fl-stack { position: absolute !important; inset: 0 !important; z-index: -2 !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; aspect-ratio: auto !important; box-shadow: none !important; }
-#page-documentary-films .dm-grid, .fl-hgrid { display: block !important; padding-block: clamp(3rem, 8vw, 5.5rem) !important; }
-#page-documentary-films .dm-copy, .fl-hgrid .fl-lock { display: block !important; max-width: 40rem; }
-#page-documentary-films .dm-hero h1, .fl-hgrid .fl-title { max-width: 14ch !important; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
+#page-documentary-films .dm-hero::before { display: none !important; }
+#page-documentary-films .dm-hero { min-height: min(86svh, 760px) !important; padding-block: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+#page-documentary-films .dm-hero::after { background: linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.42) 45%, rgba(5,5,5,.08) 80%) !important; }
+#page-documentary-films .dm-stack { position: absolute !important; inset: 0 !important; z-index: -2 !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; aspect-ratio: auto !important; box-shadow: none !important; }
+#page-documentary-films .dm-grid { display: block !important; padding-block: clamp(3rem, 8vw, 5.5rem) !important; }
+#page-documentary-films .dm-copy { display: block !important; max-width: 40rem; }
+#page-documentary-films .dm-hero h1 { max-width: 14ch !important; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
 #page-documentary-films .dm-intro { max-width: 46ch; color: #fff; margin-top: 1rem; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
-#page-documentary-films .dm-hcta, .fl-hgrid .fl-actions { margin-top: 1.75rem !important; justify-content: flex-start !important; }
-#page-documentary-films .dm-hero .cta-row .btn, .fl-hgrid .fl-actions .btn { flex: 0 0 auto !important; width: auto !important; padding: .9rem 1.5rem !important; font-size: .82rem !important; }
+#page-documentary-films .dm-hcta { margin-top: 1.75rem !important; justify-content: flex-start !important; }
+#page-documentary-films .dm-hero .cta-row .btn { flex: 0 0 auto !important; width: auto !important; padding: .9rem 1.5rem !important; font-size: .82rem !important; }
 .ph2-hero { align-items: center !important; min-height: min(86svh, 760px) !important; }
 .ph2-hero .ph2-blur { display: none !important; }
 .ph2-hero .ph2-bg { position: absolute !important; inset: 0 !important; left: 0 !important; transform: none !important; width: 100% !important; height: 100% !important; max-width: none !important; aspect-ratio: auto !important; object-fit: cover !important; -webkit-mask-image: none !important; mask-image: none !important; }
 .ph2-hero::before { display: block !important; background: linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.42) 45%, rgba(5,5,5,.08) 80%) !important; }
 .ph2-copy > * { max-width: 40rem; }
 @media (max-width: 760px) {
-  #page-documentary-films .dm-hero, .fl-stage, .ph2-hero { min-height: 82svh !important; align-items: flex-end !important; }
-  #page-documentary-films .dm-hero::after, .fl-stage::after, .ph2-hero::before { background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.1) 80%) !important; }
-  #page-documentary-films .dm-grid, .fl-hgrid { padding-block: 2rem 2.25rem !important; }
+  #page-documentary-films .dm-hero, .ph2-hero { min-height: 82svh !important; align-items: flex-end !important; }
+  #page-documentary-films .dm-hero::after, .ph2-hero::before { background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.1) 80%) !important; }
+  #page-documentary-films .dm-grid { padding-block: 2rem 2.25rem !important; }
+}
+/* Film banner: same design as the Documentary Films banner */
+#page-films .fl-stage::before { display: none !important; }
+#page-films .fl-stage { min-height: min(86svh, 760px) !important; padding-block: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+#page-films .fl-stage::after { background: linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.42) 45%, rgba(5,5,5,.08) 80%) !important; }
+#page-films .fl-hgrid .fl-stack { position: absolute !important; inset: 0 !important; z-index: -2 !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; aspect-ratio: auto !important; box-shadow: none !important; }
+#page-films .fl-hgrid { display: block !important; padding-block: clamp(3rem, 8vw, 5.5rem) !important; }
+#page-films .fl-hgrid .fl-lock { display: block !important; max-width: 40rem; }
+#page-films .fl-hgrid .fl-title { max-width: 14ch !important; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
+#page-films .fl-hgrid .fl-actions { margin-top: 1.75rem !important; justify-content: flex-start !important; }
+#page-films .fl-hgrid .fl-actions .btn { flex: 0 0 auto !important; width: auto !important; padding: .9rem 1.5rem !important; font-size: .82rem !important; }
+#page-films .fl-hgrid .fl-rule, #page-films .fl-tag, #page-films a[data-cms="t06"] { display: none !important; }
+#page-films .fl-hgrid .fl-intro-p { max-width: 46ch; margin: 1rem 0 0; color: #fff; font-size: 1.12rem; line-height: 1.6; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+@media (max-width: 760px) {
+  #page-films .fl-stage { min-height: 82svh !important; align-items: flex-end !important; }
+  #page-films .fl-stage::after { background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.1) 80%) !important; }
+  #page-films .fl-hgrid { padding-block: 2rem 2.25rem !important; }
 }
 /* One font style across the site: headings in the brand font (Unbounded), everything else in Instrument Sans.
    No slanted serif words inside headings and no typewriter-style labels. */
@@ -5096,8 +5098,8 @@ h1 em, h2 em, h3 em, h1 i, h2 i, h3 i { font-family: inherit; font-style: normal
   .ab-vlist li:nth-child(5):last-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
 }
 /* Deliverables packages: use the full width, equal-height cards, one accent colour */
-:is(#page-documentary-films, #page-films) .svx-get-grid:has(.svx-pk-card) { grid-template-columns: minmax(0, 1fr) !important; }
-:is(#page-documentary-films, #page-films) .svx-get-grid:has(.svx-pk-card) > :not([data-svx="deliverables"]) { display: none !important; }
+#page-documentary-films .svx-get-grid:has(.svx-pk-card) { grid-template-columns: minmax(0, 1fr) !important; }
+#page-documentary-films .svx-get-grid:has(.svx-pk-card) > :not([data-svx="deliverables"]) { display: none !important; }
 .svx-pk-grid { align-items: stretch !important; gap: clamp(.8rem, 2vw, 1.4rem) !important; }
 .svx-pk-card { padding: clamp(1.3rem, 2.6vw, 2rem) !important; }
 .svx-pk-card:nth-child(n) { border-top-color: #1FE0D0 !important; }
@@ -6033,6 +6035,7 @@ p { text-wrap: pretty; }
         <h1 data-cms="t02" class="fl-title">Film</h1>
         <span class="fl-rule" aria-hidden="true"></span>
         <p data-cms="t03" class="fl-tag">Tell your story</p>
+        <p class="fl-intro-p" data-cms="t46">By blending deep research, and intentional screenwriting with evocative cinematography and production, we produce compelling narrative films rooted in authentic human experiences.</p>
       </div>
       <figure class="fl-stack fl-shot"><img data-cms-img="i01" src="images/work-film-bts-4.jpg" width="1080" height="720" alt="A camera crew filming two actors in costume on a night set" decoding="async" loading="lazy"></figure>
       <div class="cta-row fl-actions"><button data-cms="t05" type="button" class="btn" data-brief="Films and documentaries">Contact us</button><a data-cms="t06" class="btn ghost" href="#services">See all services</a></div>
@@ -6040,7 +6043,6 @@ p { text-wrap: pretty; }
   </div>
     
   </div>
-  <section class="fl-about"><div class="wrap fl-about-in"><p class="fl-about-lead" data-cms="t46">By blending deep research, and intentional screenwriting with evocative cinematography and production, we produce compelling narrative films rooted in authentic human experiences.</p><p class="fl-about-body" data-cms="t45">By blending deep research and intentional screenwriting with evocative cinematography and production, we translate the lived experiences of people, communities and institutions into compelling narrative cinema.</p></div></section>
   <div class="fl-hero fl-hero-2"><div class="fl-feature" style="--ft-bg:url(images/work-film-bts-1.jpg)">
       <img data-cms-img="i02" class="fl-bg" src="images/work-film-bts-1.jpg" alt="A crew member setting up a light on a dark set" width="1200" height="795" loading="lazy" decoding="async">
       <div class="wrap fl-ctrl">
@@ -6055,9 +6057,6 @@ p { text-wrap: pretty; }
       </div>
     </div></div>
   
-  <section class="fl-genres" aria-label="Genres we make: drama, thriller, comedy and fiction">
-    <div class="fl-g-track"><figure class="fl-g-tile"><img src="images/work-film-bts-1.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-night.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-sunset.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-bts-3.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-studio.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-bts-6.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile"><img src="images/films-set-chair.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile"><img src="images/work-film-bts-4.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-1.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-night.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-sunset.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-3.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-studio.jpg" alt="" loading="lazy" decoding="async"><figcaption>Drama</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-6.jpg" alt="" loading="lazy" decoding="async"><figcaption>Thriller</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/films-set-chair.jpg" alt="" loading="lazy" decoding="async"><figcaption>Comedy</figcaption></figure><figure class="fl-g-tile" aria-hidden="true"><img src="images/work-film-bts-4.jpg" alt="" loading="lazy" decoding="async"><figcaption>Fiction</figcaption></figure></div>
-  </section>
   <section class="fl-sec">
     <div class="wrap">
       <div class="fl-head">
@@ -6109,18 +6108,14 @@ p { text-wrap: pretty; }
       <ul class="svx-aud-grid svx-rv" data-cms-skip><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/work-film-night.jpg" alt="A night scene being lit and filmed on an outdoor set" loading="lazy" decoding="async" onerror="this.remove()" width="1600" height="739"></figure><div class="svx-aud-tx"><span class="svx-aud-n">01</span><h3>Writers and storytellers</h3><p>Take a script from the page to the screen with a full crew.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/work-film-studio.jpg" alt="A crew filming a scene on a studio set" loading="lazy" decoding="async" onerror="this.remove()" width="1600" height="739"></figure><div class="svx-aud-tx"><span class="svx-aud-n">02</span><h3>Brands</h3><p>Short branded films people choose to watch.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/mazoezi-2.jpg" alt="Students filming a scene with a camera on a tripod" loading="lazy" decoding="async" onerror="this.remove()" width="1086" height="1448"></figure><div class="svx-aud-tx"><span class="svx-aud-n">03</span><h3>Schools and arts groups</h3><p>Productions that give young talent a real set.</p></div></li></ul>
     </div>
   </section>
-  <section class="svx-sec svx-dark svx-why" data-svx="reasons">
+  <section class="svx-sec svx-dark svx-why">
     <div class="wrap svx-why-grid">
       <div class="svx-head svx-rv"><p data-cms="t40" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t41">Why work with us</h2></div>
-            <div class="fl-why svx-rv">
-        <p class="fl-why-lead" data-cms="t47">Collaboration lies at the heart of our approach. We actively seek out partnerships with talented directors, actors, and crew members who share our vision and dedication to storytelling excellence. Together, we strive to elevate the art of cinema and make a meaningful impact on audiences worldwide.</p>
-        <figure class="fl-why-pic"><img data-cms-img="i10" src="images/work-film-bts-2.jpg" alt="A film crew at work on set" loading="lazy" decoding="async"></figure>
-        <p data-cms="t48">At Oeuvre Media Company Limited, we believe in the power of storytelling to inspire, entertain, and provoke thought.</p>
-        <figure class="fl-why-pic"><img data-cms-img="i11" src="images/work-film-bts-5.jpg" alt="Behind the scenes on a film set" loading="lazy" decoding="async"></figure>
-        <p data-cms="t49">Join us on our journey as we continue to create unforgettable cinematic experiences that resonate long after the credits roll.</p>
-        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
+            <div class="fl-why3 svx-rv">
+        <div><span class="svx-why-n">01</span><p data-cms="t47">Collaboration lies at the heart of our approach. We actively seek out partnerships with talented directors, actors, and crew members who share our vision and dedication to storytelling excellence. Together, we strive to elevate the art of cinema and make a meaningful impact on audiences worldwide.</p></div>
+        <div><span class="svx-why-n">02</span><p data-cms="t48">At Oeuvre Media Company Limited, we believe in the power of storytelling to inspire, entertain, and provoke thought.</p></div>
+        <div><span class="svx-why-n">03</span><p data-cms="t49">Join us on our journey as we continue to create unforgettable cinematic experiences that resonate long after the credits roll.</p></div>
       </div>
-      <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>One team, start to finish</h3><p>The people who plan your project are the ones who make it, so nothing gets lost along the way.</p></li><li><span class="svx-why-n">02</span><h3>Made for phones first</h3><p>Most people will see your work on a phone, often on slow data. We plan, frame and export for that.</p></li><li><span class="svx-why-n">03</span><h3>Clear quotes</h3><p>Every quote is built around your project, and you see what changes the price before you agree to anything.</p></li><li><span class="svx-why-n">04</span><h3>Planned around your date</h3><p>Tell us your deadline or event day and we plan backwards from it.</p></li></ol>
     </div>
   </section>
   
