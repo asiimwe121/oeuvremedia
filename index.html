@@ -5027,16 +5027,19 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 #services .sc-link:focus-visible { outline: 3px solid #1FE0D0; outline-offset: 2px; }
 #services .sc-fig { position: absolute; inset: 0; aspect-ratio: auto; }
 #services .sc-fig img { top: 0 !important; height: 100% !important; translate: none !important; }
-#services .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 34%, rgba(0,0,0,0) 68%); }
-#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .7rem; padding: 1.25rem; }
-#services .sc-t { position: static; font: 600 .74rem/1.3 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.85); }
-#services .sc-d { font: 500 1rem/1.4 var(--font-display); letter-spacing: -.01em; color: #FFFFFF !important; }
-#services .sc-btn { justify-self: end; display: grid; place-items: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; color: #08090A; font-size: 0; }
-#services .sc-btn::before { content: "\2197"; font: 400 1.25rem/1 var(--font-body); }
+#services .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 28%, rgba(0,0,0,0) 56%); }
+#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .75rem 1rem; padding: 1.5rem; }
+#services .sc-t { position: static; grid-column: 1 / -1; font: 400 .74rem/1.3 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.82); }
+#services .sc-d { font: 400 1.15rem/1.4 var(--font-body); letter-spacing: 0; color: #FFFFFF !important; }
+#services .sc-btn { position: relative; line-height: 0; align-self: center; display: grid; place-items: center; width: 52px; height: 52px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; color: #08090A; font-size: 0; }
+#services .sc-btn::after { content: none; }
+#services .sc-btn > * { display: none; }
+#services .sc-btn::before { content: ""; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; }
 #services .sc-link:hover .sc-btn, #services .sc-link:focus-visible .sc-btn { background: #1FE0D0; color: #08090A; }
-@media (max-width: 560px) { #services .sc-d { font-size: 1.15rem; } #services .sc-body { padding: 1.5rem; } }
+@media (max-width: 560px) { #services .sc-d { font-size: 1.3rem; } #services .sc-body { padding: 1.5rem; } }
 /* keep the person or laptop in view when the card crops the photo */
 #services .sc-link[href="#/documentary-films"] .sc-fig img { object-position: 68% 50%; }
+#services .sc-link[href="#/graphics-designing"] .sc-fig img { object-position: 58% 50%; }
 #services .sc-link[href="#/films"] .sc-fig img { object-position: 55% 50%; }
 #services .sc-link[href="#/events"] .sc-fig img { object-position: 38% 50%; }
 #services .sc-link[href="#/photography"] .sc-fig img { object-position: 52% 50%; }
@@ -5049,8 +5052,7 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 .gd-head h2 { margin: 0; font: 600 clamp(1.7rem, 3vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -.03em; color: #08090A; }
 .gd-head p { margin: 0; line-height: 1.6; color: #45494C; }
 .gd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.gd-list li { display: grid; grid-template-columns: clamp(96px, 16vw, 200px) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 1.75rem); align-items: center; padding: .75rem; background: #FFFFFF; border: 1px solid rgba(0,0,0,.1); border-radius: 1.25rem; }
-.gd-list img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; display: block; }
+.gd-list li { padding: 1.4rem 1.5rem; background: #FFFFFF; border: 1px solid rgba(0,0,0,.1); border-radius: 1.25rem; }
 .gd-n { font: 600 .8rem/1 var(--font-body); letter-spacing: .2em; color: #007A72; }
 .gd-list h3 { margin: .45rem 0 .3rem; font: 600 clamp(1.05rem, 1.6vw, 1.3rem)/1.25 var(--font-display); letter-spacing: -.02em; color: #08090A; }
 .gd-list p { margin: 0; font-size: .98rem; line-height: 1.5; color: #45494C; }
@@ -5058,6 +5060,11 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 body.on-svc .gd { display: none; }
 /* the questions stay on the site but only open from the FAQs links */
 #faq.faq:not(.faq-open) { display: none; }
+/* Home videos: cards sit a little higher off the page */
+#hm-work-grid .hm-wk-link { box-shadow: 0 16px 36px -18px rgba(0,0,0,.32), 0 3px 10px -4px rgba(0,0,0,.12); transition: translate .25s, border-color .25s, box-shadow .25s; }
+#hm-work-grid .hm-wk-link:hover, #hm-work-grid .hm-wk-link:focus-visible { translate: 0 -6px; box-shadow: 0 30px 54px -22px rgba(0,0,0,.42), 0 6px 14px -6px rgba(0,0,0,.14); }
+/* Heading above the company logos */
+.partners-band .partners h2.eyebrow { display: block !important; margin: 0 0 1.4rem; padding-inline: 16px; font-family: var(--font-display, inherit); font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; color: #131313; }
 /* One font style across the site: headings in the brand font (Unbounded), everything else in Instrument Sans.
    No slanted serif words inside headings and no typewriter-style labels. */
 :root, body, .gx { --font-mono: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif !important; --gx-m: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif !important; }
@@ -5427,7 +5434,7 @@ p { text-wrap: pretty; }
 
   <div class="partners-band">
     <div class="partners">
-        <p class="eyebrow">Worked with</p>
+        <h2 class="eyebrow">Companies we have worked with</h2>
         <div class="marquee">
           <div class="track-m">
             <ul class="logos"><li><img class="logo" src="images/partner-au-ibar.jpg" alt="AU-IBAR" title="AU-IBAR" width="300" height="268" loading="lazy" decoding="async"><span class="logo-name">AU-IBAR</span></li><li><img class="logo fill" src="images/partner-chamuka-tv.jpg" alt="Chamuka TV" title="Chamuka TV" width="400" height="400" loading="lazy" decoding="async"><span class="logo-name">Chamuka TV</span></li><li class="named"><img class="logo" src="images/partner-maurice-cakes-and-events.jpg" alt="Maurice Cakes and Events" title="Maurice Cakes and Events" width="422" height="420" loading="lazy" decoding="async"></li><li class="named"><img class="logo" src="images/partner-rotary.jpg" alt="Rotary clubs" title="Rotary clubs" width="520" height="194" loading="lazy" decoding="async"></li><li class="named"><img class="logo" src="images/partner-ngos.jpg" alt="NGOs" title="NGOs" width="520" height="275" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-production-companies.jpg" alt="Partner production companies" title="Partner production companies" width="520" height="520" loading="lazy" decoding="async"><span class="logo-name">Partner production companies</span></li></ul>
@@ -5444,14 +5451,14 @@ p { text-wrap: pretty; }
       <p>Film, content, photography and design, built around what your brand or cause needs. Choose a service to see how we work.</p>
     </div>
     <ul class="sc-grid" aria-label="Our services">
-      <li class="sc"><a class="sc-link" href="#/documentary-films" aria-label="Explore Documentaries"><span class="sc-fig"><img src="images/card-documentary-films-2.jpg" alt="A camera operator filming an interview with a woman seated in a garden" loading="lazy"></span><span class="sc-body"><span class="sc-t">Documentaries</span><span class="sc-d">Short and feature documentaries that let real stories speak for themselves, from research to the final edit.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/ads" aria-label="Explore Ads"><span class="sc-fig"><img src="images/card-ads.jpg" alt="A camera operator filming a landscape at sunrise" loading="lazy"></span><span class="sc-body"><span class="sc-t">Ads</span><span class="sc-d">Commercials and campaign spots, cut to fit TV, online and social in the lengths and formats each channel needs.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/films" aria-label="Explore Films"><span class="sc-fig"><img src="images/card-films-2.jpg" alt="A film camera on rails recording two actors on a rainy street at night" loading="lazy"></span><span class="sc-body"><span class="sc-t">Films</span><span class="sc-d">Short and feature films produced from the first idea to the final cut, all handled under one roof.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/events" aria-label="Explore Events Videography"><span class="sc-fig"><img src="images/card-events-2.jpg" alt="A videographer with a gimbal camera at an evening wedding reception" loading="lazy"></span><span class="sc-body"><span class="sc-t">Events Videography</span><span class="sc-d">Multi-camera event coverage with drone and gimbal shots, delivered as a highlight film plus full-length edits.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/photography" aria-label="Explore Photography"><span class="sc-fig"><img src="images/card-photography-2.jpg" alt="A photographer taking a studio portrait of a seated woman" loading="lazy"></span><span class="sc-body"><span class="sc-t">Photography</span><span class="sc-d">Commercial, event and portrait photography, edited and ready for your website, print and social media.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/digital-content" aria-label="Explore Digital Content"><span class="sc-fig"><img src="images/card-digital-content-2.jpg" alt="A presenter recording with a camera, phone and microphone in a studio" loading="lazy"></span><span class="sc-body"><span class="sc-t">Digital Content</span><span class="sc-d">Short video and social content built to hold attention and move people to act, with a content plan that keeps you posting.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/graphics-designing" aria-label="Explore Graphics Designing"><span class="sc-fig"><img src="images/service-graphics.jpg" alt="Graphic design brush strokes" loading="lazy" style="object-position:50% 50%"></span><span class="sc-body"><span class="sc-t">Graphics Designing</span><span class="sc-d">Logos, brand identity and print, from a business card to a billboard.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/website-designing" aria-label="Explore Website Designing"><span class="sc-fig"><img src="images/card-website-designing-2.jpg" alt="Hands on a laptop showing a website design, with the mobile version beside it" loading="lazy"></span><span class="sc-body"><span class="sc-t">Website Designing</span><span class="sc-d">Premium, mobile-first websites and platforms that perform as well as they look.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/documentary-films" aria-label="Explore Documentaries"><span class="sc-fig"><img src="images/card-documentary-films-2.jpg" alt="A camera operator filming an interview with a woman seated in a garden" loading="lazy"></span><span class="sc-body"><span class="sc-t">Documentaries</span><span class="sc-d">Real stories, from research to final edit.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/ads" aria-label="Explore Ads"><span class="sc-fig"><img src="images/card-ads.jpg" alt="A camera operator filming a landscape at sunrise" loading="lazy"></span><span class="sc-body"><span class="sc-t">Ads</span><span class="sc-d">Commercials for TV, online and social.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/films" aria-label="Explore Films"><span class="sc-fig"><img src="images/card-films-2.jpg" alt="A film camera on rails recording two actors on a rainy street at night" loading="lazy"></span><span class="sc-body"><span class="sc-t">Films</span><span class="sc-d">Short and feature films, from idea to final cut.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/events" aria-label="Explore Events Videography"><span class="sc-fig"><img src="images/card-events-2.jpg" alt="A videographer with a gimbal camera at an evening wedding reception" loading="lazy"></span><span class="sc-body"><span class="sc-t">Events Videography</span><span class="sc-d">Event highlight films and full-length edits.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/photography" aria-label="Explore Photography"><span class="sc-fig"><img src="images/card-photography-2.jpg" alt="A photographer taking a studio portrait of a seated woman" loading="lazy"></span><span class="sc-body"><span class="sc-t">Photography</span><span class="sc-d">Commercial, event and portrait photography.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/digital-content" aria-label="Explore Digital Content"><span class="sc-fig"><img src="images/card-digital-content-2.jpg" alt="A presenter recording with a camera, phone and microphone in a studio" loading="lazy"></span><span class="sc-body"><span class="sc-t">Digital Content</span><span class="sc-d">Short video and social content that holds attention.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/graphics-designing" aria-label="Explore Graphics Designing"><span class="sc-fig"><img src="images/card-graphics-designing-2.jpg" alt="A designer holding an embossed card beside brand packaging and colour samples" loading="lazy"></span><span class="sc-body"><span class="sc-t">Graphics Designing</span><span class="sc-d">Logos, brand identity and print design.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/website-designing" aria-label="Explore Website Designing"><span class="sc-fig"><img src="images/card-website-designing-2.jpg" alt="Hands on a laptop showing a website design, with the mobile version beside it" loading="lazy"></span><span class="sc-body"><span class="sc-t">Website Designing</span><span class="sc-d">Mobile-first websites that perform well.</span><span class="sc-btn">Learn More</span></span></a></li>
     </ul>
   </section>
 
@@ -5483,19 +5490,19 @@ p { text-wrap: pretty; }
         <li class="hm-wk hm-wk-video" data-svc="films">
           <a class="hm-wk-link" href="https://youtu.be/AG1gOAQo7m0" data-yt="AG1gOAQo7m0" aria-label="Play video: Two Grooms Trailer">
             <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/AG1gOAQo7m0/hqdefault.jpg" width="480" height="360" alt="Two Grooms Trailer" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="hm-wk-meta"><span class="hm-wk-cat">Film</span><span class="hm-wk-t">Two Grooms Trailer</span><span class="hm-wk-c"></span></span>
+            <span class="hm-wk-meta"><span class="hm-wk-cat">Film</span><span class="hm-wk-t">Two Grooms Trailer</span><span class="hm-wk-c">A first look at our film Two Grooms.</span></span>
           </a>
         </li>
         <li class="hm-wk hm-wk-video" data-svc="films">
           <a class="hm-wk-link" href="https://youtu.be/Onb9_6W-ZSA" data-yt="Onb9_6W-ZSA" aria-label="Play video: PWD">
             <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/Onb9_6W-ZSA/hqdefault.jpg" width="480" height="360" alt="PWD" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="hm-wk-meta"><span class="hm-wk-cat">Video</span><span class="hm-wk-t">PWD</span><span class="hm-wk-c"></span></span>
+            <span class="hm-wk-meta"><span class="hm-wk-cat">Video</span><span class="hm-wk-t">PWD</span><span class="hm-wk-c">A video on the lives of persons with disabilities.</span></span>
           </a>
         </li>
         <li class="hm-wk hm-wk-video" data-svc="films">
           <a class="hm-wk-link" href="https://youtu.be/X6r4_jbe7bk" data-yt="X6r4_jbe7bk" aria-label="Play video: Beneath Beauty TEASER">
             <span class="hm-wk-fig"><img src="https://i.ytimg.com/vi/X6r4_jbe7bk/hqdefault.jpg" width="480" height="360" alt="Beneath Beauty TEASER" loading="lazy" decoding="async"><span class="hm-wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="hm-wk-meta"><span class="hm-wk-cat">Film</span><span class="hm-wk-t">Beneath Beauty TEASER</span><span class="hm-wk-c"></span></span>
+            <span class="hm-wk-meta"><span class="hm-wk-cat">Film</span><span class="hm-wk-t">Beneath Beauty TEASER</span><span class="hm-wk-c">Teaser for a drama about a man accused of murdering his wife.</span></span>
           </a>
         </li>
       </ul>
@@ -5582,11 +5589,11 @@ p { text-wrap: pretty; }
         <button type="button" class="btn" data-brief="Films and documentaries">Contact us</button>
       </div>
       <ol class="gd-list">
-        <li><img src="images/card-documentary-films-2.jpg" alt="" loading="lazy" decoding="async"><div><span class="gd-n">01</span><h3>Your goal</h3><p>What should people do or feel after watching?</p></div></li>
-        <li><img src="images/card-photography-2.jpg" alt="" loading="lazy" decoding="async"><div><span class="gd-n">02</span><h3>Your audience</h3><p>Who is it for?</p></div></li>
-        <li><img src="images/card-digital-content-2.jpg" alt="" loading="lazy" decoding="async"><div><span class="gd-n">03</span><h3>Where it will be shown</h3><p>TV, social media, a website or a live event? This affects its length and shape.</p></div></li>
-        <li><img src="images/card-events-2.jpg" alt="" loading="lazy" decoding="async"><div><span class="gd-n">04</span><h3>Your date</h3><p>When must it be ready, and is there a filming day that can’t move?</p></div></li>
-        <li><img src="images/card-films-2.jpg" alt="" loading="lazy" decoding="async"><div><span class="gd-n">05</span><h3>Your budget range</h3><p>A rough figure helps the crew suggest what is realistic.</p></div></li>
+        <li><div><span class="gd-n">01</span><h3>Your goal</h3><p>What should people do or feel after watching?</p></div></li>
+        <li><div><span class="gd-n">02</span><h3>Your audience</h3><p>Who is it for?</p></div></li>
+        <li><div><span class="gd-n">03</span><h3>Where it will be shown</h3><p>TV, social media, a website or a live event? This affects its length and shape.</p></div></li>
+        <li><div><span class="gd-n">04</span><h3>Your date</h3><p>When must it be ready, and is there a filming day that can’t move?</p></div></li>
+        <li><div><span class="gd-n">05</span><h3>Your budget range</h3><p>A rough figure helps the crew suggest what is realistic.</p></div></li>
       </ol>
     </div>
   </section>
@@ -12399,7 +12406,6 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     b.querySelector('svg').firstChild.setAttribute('d', on ? CHECK : PLUS);
     b.querySelector('.lbl').textContent = on ? (b.getAttribute('data-on') || 'Added') : (b.getAttribute('data-off') || 'Add');
   }
-  svcs.forEach(function (s) { s.li.appendChild(addBtn('sc-add', s.id)); });
 
   function message() {
     var t = ['Hi Oeuvre Media, I’d like a quote for:', ''];
