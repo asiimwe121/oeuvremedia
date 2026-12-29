@@ -5077,55 +5077,61 @@ body.on-svc .gd { display: none; }
 .ab-over .ab-intro, .ab-over .ab-intro p { color: #2E3133; }
 .ab-over .ab-intro > :first-child { margin-top: 0; }
 @media (max-width: 800px) { .ab-over-grid { grid-template-columns: minmax(0, 1fr); } }
-/* Photography page */
-#page-photography :is(.ph4-hero, .ph4-dark) { background: #093C3A; color: #FFFFFF; }
-#page-photography :is(.ph4-intro, .ph4-work) { background: #F2F4F5; color: #121314; }
-#page-photography :is(.ph4-hero, .ph4-intro, .ph4-list, .ph4-work, .ph4-end, .ph4-points) { padding-block: clamp(3rem, 7vw, 5.5rem); }
-#page-photography .ph4-hero { text-align: center; overflow: hidden; padding-bottom: 2.5rem; }
-:is(#page-photography, #page-documentary-films) :is(.ph4-hero h1, .ph4-two) { margin: 0; font-family: var(--font-body); font-weight: 400; line-height: 1.12; letter-spacing: -.03em; color: inherit; }
-#page-photography .ph4-hero h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); }
-#page-photography .ph4-hero h1 b { display: block; font-weight: 700; color: #1FE0D0; }
-:is(#page-photography, #page-documentary-films) .ph4-two { font-size: clamp(1.8rem, 3.8vw, 2.8rem); }
-:is(#page-photography, #page-documentary-films) .ph4-two b, #page-photography .ph4-hero h1 b { font-family: var(--font-display); font-weight: 700; }
-#page-photography .ph4-hero p { max-width: 46ch; margin: 1.4rem auto 0; font-size: 1.1rem; line-height: 1.65; color: rgba(255,255,255,.75); }
+/* Photography & Events pages (shared editorial system) */
+:is(#page-photography, #page-events) :is(.ph4-hero, .ph4-dark) { background: #093C3A; color: #FFFFFF; }
+:is(#page-photography, #page-events) :is(.ph4-intro, .ph4-work, .ev4-deliver, .ev4-faq) { background: #F2F4F5; color: #121314; }
+:is(#page-photography, #page-events) :is(.ph4-hero, .ph4-intro, .ph4-list, .ph4-work, .ph4-end, .ph4-points, .ev4-deliver, .ev4-setups, .ev4-faq) { padding-block: clamp(3rem, 7vw, 5.5rem); }
+:is(#page-photography, #page-events) .ph4-hero { text-align: center; overflow: hidden; padding-bottom: 2.5rem; }
+:is(#page-photography, #page-events, #page-documentary-films) :is(.ph4-hero h1, .ph4-two) { margin: 0; font-family: var(--font-body); font-weight: 400; line-height: 1.12; letter-spacing: -.03em; color: inherit; }
+:is(#page-photography, #page-events) .ph4-hero h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); }
+:is(#page-photography, #page-events) .ph4-hero h1 b { display: block; font-weight: 700; color: #1FE0D0; }
+:is(#page-photography, #page-events, #page-documentary-films) .ph4-two { font-size: clamp(1.8rem, 3.8vw, 2.8rem); }
+:is(#page-photography, #page-events, #page-documentary-films) .ph4-two b, :is(#page-photography, #page-events) .ph4-hero h1 b { font-family: var(--font-display); font-weight: 700; }
+:is(#page-photography, #page-events) .ph4-hero p { max-width: 48ch; margin: 1.4rem auto 0; font-size: 1.1rem; line-height: 1.65; color: rgba(255,255,255,.78); }
 .ph4-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
-.ph4-btn { min-height: 48px; padding: 0 1.8rem; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #FFFFFF; font: 600 .8rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.ph4-btn { min-height: 48px; padding: 0 1.8rem; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #FFFFFF; font: 600 .8rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.ph4-btn:hover { border-color: #1FE0D0; color: #1FE0D0; }
 .ph4-btn.ph4-fill { background: #1FE0D0; border-color: #1FE0D0; color: #06201E; }
+.ph4-btn.ph4-fill:hover { background: #FFFFFF; border-color: #FFFFFF; color: #06201E; }
 .ph4-fan { display: flex; justify-content: center; align-items: center; margin-top: 3rem; }
 .ph4-fan img { width: clamp(130px, 24vw, 280px); aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid #FFFFFF; border-radius: 16px; box-shadow: 0 22px 44px -18px rgba(0,0,0,.7); }
 .ph4-fan img:first-child { transform: rotate(-8deg); margin-right: -36px; }
 .ph4-fan img:nth-child(2) { position: relative; z-index: 1; translate: 0 -14px; }
 .ph4-fan img:last-child { transform: rotate(8deg); margin-left: -36px; }
 .ph4-narrow { max-width: 760px; }
-#page-photography .ph4-intro p { margin: 1.3rem 0 0; font-size: 1.1rem; line-height: 1.7; }
+:is(#page-photography, #page-events) .ph4-intro p { margin: 1.3rem 0 0; font-size: 1.1rem; line-height: 1.7; }
 .ph4-more { display: inline-block; margin-top: 1.6rem; padding-bottom: .35rem; border-bottom: 1px solid currentColor; color: inherit; font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
 .ph4-list ul { list-style: none; margin: 2rem 0 0; padding: 0; }
 .ph4-list li + li { border-top: 1px solid rgba(255,255,255,.12); }
 .ph4-list li button { display: flex; width: 100%; justify-content: space-between; align-items: flex-start; gap: 1.5rem; padding: 1.5rem 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; }
-#page-photography .ph4-list h3 { margin: 0 0 .5rem; font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: #FFFFFF; }
-.ph4-d { display: block; font: 400 .98rem/1.6 var(--font-body); color: rgba(255,255,255,.7); }
-#page-photography .ph4-work h2 { margin-bottom: 2rem; }
+:is(#page-photography, #page-events) .ph4-list h3 { margin: 0 0 .5rem; font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: #FFFFFF; transition: color .2s ease; }
+.ph4-list li button:hover h3, .ph4-list li button:focus-visible h3 { color: #1FE0D0; }
+.ph4-d { display: block; font: 400 .98rem/1.6 var(--font-body); color: rgba(255,255,255,.72); }
+#page-events .ph4-arr { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.8); transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+#page-events .ph4-list li button:hover .ph4-arr, #page-events .ph4-list li button:focus-visible .ph4-arr { background: #1FE0D0; border-color: #1FE0D0; color: #06201E; transform: translate(2px, -2px); }
+:is(#page-photography, #page-events) .ph4-work h2 { margin-bottom: 2rem; }
 .ph4-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.ph4-grid figure { margin: 0; position: relative; overflow: hidden; border-radius: 16px; }
-.ph4-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.ph4-grid figcaption { position: absolute; left: 10px; bottom: 10px; padding: .4rem .8rem; border-radius: 999px; background: rgba(11,12,13,.82); color: #FFFFFF; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
-#page-photography .ph4-end { text-align: center; border-top: 1px solid rgba(255,255,255,.12); }
+.ph4-grid figure { margin: 0; position: relative; overflow: hidden; border-radius: 16px; background: #093C3A; }
+.ph4-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .45s ease; }
+.ph4-grid figure:hover img { transform: scale(1.03); }
+.ph4-grid figcaption { position: absolute; left: 10px; bottom: 10px; padding: .4rem .8rem; border-radius: 999px; background: rgba(11,12,13,.84); color: #FFFFFF; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+:is(#page-photography, #page-events) .ph4-end { text-align: center; border-top: 1px solid rgba(255,255,255,.12); }
 /* Booking to delivery: a line with one dot per step */
-:is(#page-photography, #page-documentary-films) .ph4-process { background: #E6E6E6; color: #121314; padding-block: clamp(3rem, 7vw, 5.5rem); }
-:is(#page-photography, #page-documentary-films) .ph4-process p { margin: 1rem 0 0; line-height: 1.65; }
+:is(#page-photography, #page-events, #page-documentary-films) .ph4-process { background: #E6E6E6; color: #121314; padding-block: clamp(3rem, 7vw, 5.5rem); }
+:is(#page-photography, #page-events, #page-documentary-films) .ph4-process p { margin: 1rem 0 0; line-height: 1.65; }
 .ph4-process ol { list-style: none; margin: 2.5rem 0 0; padding: 0; }
 .ph4-process li { position: relative; padding: 0 0 2.5rem 2.4rem; }
 .ph4-process li::before { content: ""; position: absolute; left: 7px; top: .6rem; bottom: -.6rem; width: 1px; background: #007A72; }
 .ph4-process li:last-child { padding-bottom: 0; }
 .ph4-process li:last-child::before { display: none; }
 .ph4-process li::after { content: ""; position: absolute; left: 0; top: .5rem; width: 15px; height: 15px; box-sizing: border-box; border: 4px solid #E6E6E6; border-radius: 50%; background: #007A72; box-shadow: 0 0 0 1px #007A72; }
-:is(#page-photography, #page-documentary-films) .ph4-process h3 { margin: 0 0 .6rem; font-family: var(--font-body); font-size: 1.6rem; font-weight: 400; color: #121314; }
+:is(#page-photography, #page-events, #page-documentary-films) .ph4-process h3 { margin: 0 0 .6rem; font-family: var(--font-body); font-size: 1.6rem; font-weight: 400; color: #121314; }
 .ph4-tag { display: inline-block; padding: .35rem .8rem; border: 1px solid #007A72; border-radius: 999px; color: #007A72; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
 /* Desktop arrangement: side by side sections, full width lists and four across */
 .ph4-fan img.ph4-far { display: none; }
 @media (min-width: 900px) {
-  :is(#page-photography, #page-documentary-films) :is(.ph4-narrow, .ph4-work .wrap) { width: min(1240px, 100% - 128px); max-width: none; padding-inline: 0; margin-inline: auto; }
-  #page-photography .ph4-end .ph4-narrow { width: min(760px, 100% - 128px); }
+  :is(#page-photography, #page-events, #page-documentary-films) :is(.ph4-narrow, .ph4-work .wrap) { width: min(1240px, 100% - 128px); max-width: none; padding-inline: 0; margin-inline: auto; }
+  :is(#page-photography, #page-events) .ph4-end .ph4-narrow { width: min(760px, 100% - 128px); }
   .ph4-fan { align-items: flex-start; padding-bottom: 7.5rem; }
   .ph4-fan img { width: clamp(170px, 17vw, 250px); }
   .ph4-fan img.ph4-far { display: block; }
@@ -5134,23 +5140,23 @@ body.on-svc .gd { display: none; }
   .ph4-fan img:nth-child(3) { translate: 0 0; z-index: 2; }
   .ph4-fan img:nth-child(4) { transform: rotate(6deg); translate: 0 24px; margin: 0 0 0 -30px; position: relative; z-index: 1; }
   .ph4-fan img:nth-child(5) { transform: rotate(13deg); translate: 0 76px; margin-left: -30px; }
-  #page-photography .ph4-intro:not(.ph4-people) .wrap { display: grid; grid-template-columns: 5fr 6fr; column-gap: 5rem; align-content: start; align-items: start; }
+  :is(#page-photography, #page-events) .ph4-intro:not(.ph4-people) .wrap { display: grid; grid-template-columns: 5fr 6fr; column-gap: 5rem; align-content: start; align-items: start; }
   .ph4-intro:not(.ph4-people) h2 { grid-row: 1 / span 3; }
   .ph4-intro:not(.ph4-people) .wrap > :not(h2) { grid-column: 2; justify-self: start; }
-  #page-photography .ph4-intro:not(.ph4-people) p:first-of-type { margin-top: 0; font-size: 1.25rem; }
+  :is(#page-photography, #page-events) .ph4-intro:not(.ph4-people) p:first-of-type { margin-top: 0; font-size: 1.25rem; }
   .ph4-list .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; }
   .ph4-list h2 { max-width: 14ch; }
   .ph4-list ul { grid-column: 1 / -1; grid-row: 2; margin-top: 3rem; }
   .ph4-list .ph4-center { grid-column: 2; grid-row: 1; margin: 0; }
   .ph4-list li button { align-items: center; }
-  .ph4-list li button > span { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; flex: 1; align-items: center; }
-  #page-photography .ph4-list h3 { margin: 0; font-size: 1.35rem; }
+  .ph4-list li button > span:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; flex: 1; align-items: center; }
+  :is(#page-photography, #page-events) .ph4-list h3 { margin: 0; font-size: 1.35rem; }
   .ph4-points ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ph4-process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
   .ph4-process li { padding: 2.4rem 0 0; }
   .ph4-process li::before { left: 15px; right: -2rem; top: 7px; bottom: auto; width: auto; height: 1px; }
   .ph4-process li::after { top: 0; }
-  #page-photography .ph4-people .wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 4rem; }
+  :is(#page-photography, #page-events) .ph4-people .wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 4rem; }
   .ph4-people .ph4-quote { grid-column: 1; grid-row: 1 / -1; margin: 0; }
   .ph4-people .wrap > :not(figure) { grid-column: 2; justify-self: start; }
   .ph4-people h2 { grid-row: 2; }
@@ -5161,26 +5167,254 @@ body.on-svc .gd { display: none; }
   .ph4-reviews .ph4-rlist { grid-column: 1; margin-top: 2.5rem; }
 }
 .ph4-center { text-align: center; margin: 2rem 0 0; }
-.ph4-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.ph4-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; }
 .ph4-btn.ph4-line { color: #121314; border-color: #121314; }
-#page-photography .ph4-intro p.ph4-small { font-size: .98rem; }
-#page-photography .ph4-points h2 { text-align: center; margin-bottom: 2rem; }
+.ph4-btn.ph4-line:hover { background: #121314; color: #FFFFFF; border-color: #121314; }
+:is(#page-photography, #page-events) .ph4-intro p.ph4-small { font-size: .98rem; color: #3E4346; }
+:is(#page-photography, #page-events) .ph4-points h2 { text-align: center; margin-bottom: 2rem; }
 .ph4-points ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .ph4-points li { padding: 1.4rem; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(255,255,255,.04); }
-#page-photography .ph4-points h3 { margin: 0 0 .5rem; font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; color: #FFFFFF; }
-#page-photography .ph4-points p { margin: 0; line-height: 1.6; color: rgba(255,255,255,.7); }
+:is(#page-photography, #page-events) .ph4-points h3 { margin: 0 0 .5rem; font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; color: #FFFFFF; }
+:is(#page-photography, #page-events) .ph4-points p { margin: 0; line-height: 1.6; color: rgba(255,255,255,.72); }
 .ph4-quote { position: relative; margin: 0 0 2rem; border-radius: 18px; overflow: hidden; background: #093C3A; }
-.ph4-quote img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; opacity: .55; }
-.ph4-quote figcaption { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.2rem; color: #FFFFFF; font: 400 clamp(1.4rem, 3vw, 2rem)/1.25 var(--font-body); }
+.ph4-quote::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,24,23,0) 35%, rgba(6,24,23,.82) 100%); }
+.ph4-quote img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; opacity: .72; }
+.ph4-quote figcaption { position: absolute; z-index: 1; left: 1.2rem; right: 1.2rem; bottom: 1.2rem; color: #FFFFFF; font: 400 clamp(1.4rem, 3vw, 2rem)/1.25 var(--font-body); }
 .ph4-quote b { display: block; color: #1FE0D0; }
-#page-photography .ph4-reviews { padding-block: clamp(3rem, 7vw, 5.5rem); }
+:is(#page-photography, #page-events) .ph4-reviews { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .ph4-reviews .ph4-btn { margin-top: 1.5rem; }
 .ph4-rlist { display: grid; gap: 14px; margin-top: 1.5rem; }
 .ph4-rlist blockquote { margin: 0; padding: 1.6rem; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: rgba(255,255,255,.04); line-height: 1.75; }
 .ph4-rlist p { margin: 0; }
 .ph4-rlist b { display: block; margin-top: 1rem; }
-#page-photography .ph4-end p { margin: 1.2rem 0 0; line-height: 1.7; color: rgba(255,255,255,.75); }
+:is(#page-photography, #page-events) .ph4-end p { margin: 1.2rem 0 0; line-height: 1.7; color: rgba(255,255,255,.75); }
 @media (max-width: 800px) { .ph4-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+/* Events introduced sections: deliverables kit, coverage setups & FAQs (in the ph4 design language) */
+#page-events .ev4-head { display: grid; gap: .85rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+#page-events .ev4-head p { margin: 0; max-width: 54ch; font-size: 1.05rem; line-height: 1.65; color: #3E4346; }
+#page-events .ev4-deliver-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+#page-events .ev4-deliver-grid li { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem; background: #FFFFFF; border: 1px solid rgba(0,0,0,.1); border-radius: 16px; }
+#page-events .ev4-num { display: block; font: 600 .78rem/1 var(--font-body); letter-spacing: .18em; color: #007A72; margin-bottom: .65rem; }
+#page-events .ev4-deliver-grid h3 { margin: 0 0 .5rem; font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: #121314; }
+#page-events .ev4-deliver-grid p { margin: 0; font-size: .96rem; line-height: 1.6; color: #3E4346; }
+#page-events .ev4-deliver-grid .ph4-tag { align-self: flex-start; margin-top: .25rem; }
+#page-events .ev4-setups .ev4-head p { color: rgba(255,255,255,.75); }
+#page-events .ev4-tier-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+#page-events .ev4-tier { display: flex; flex-direction: column; padding: 1.65rem; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.04); }
+#page-events .ev4-tier.ev4-tier-feat { border-color: #1FE0D0; background: rgba(31,224,208,.07); }
+#page-events .ev4-tier-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+#page-events .ev4-tier-k { font: 600 .72rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: #1FE0D0; }
+#page-events .ev4-pill { padding: .3rem .7rem; border-radius: 999px; background: #1FE0D0; color: #06201E; font: 700 .66rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+#page-events .ev4-tier h3 { margin: 0 0 .55rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.25; color: #FFFFFF; }
+#page-events .ev4-tier > p { margin: 0 0 1.15rem; font-size: .95rem; line-height: 1.6; color: rgba(255,255,255,.74); }
+#page-events .ev4-tier ul { list-style: none; margin: 0 0 1.5rem; padding: 1.1rem 0 0; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: .6rem; flex: 1; }
+#page-events .ev4-tier li { position: relative; padding-left: 1.2rem; font-size: .94rem; line-height: 1.5; color: rgba(255,255,255,.88); }
+#page-events .ev4-tier li::before { content: ""; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; border-radius: 50%; background: #1FE0D0; }
+#page-events .ev4-tier .ph4-btn { width: 100%; }
+#page-events .ev4-quote-bar { margin-top: 2rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.04); display: grid; gap: 1.25rem; }
+#page-events .ev4-quote-bar h3 { margin: 0 0 .4rem; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: #FFFFFF; }
+#page-events .ev4-quote-bar p { margin: 0; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.74); }
+#page-events .ev4-factors { list-style: none; margin: .85rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+#page-events .ev4-factors li { padding: .4rem .85rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-size: .84rem; color: rgba(255,255,255,.9); }
+#page-events .ev4-quote-act { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+#page-events .ev4-basket svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+#page-events .ev4-basket[aria-pressed="true"] { background: #1FE0D0; border-color: #1FE0D0; color: #06201E; }
+#page-events .ev4-faq-wrap { display: grid; gap: 2rem; }
+#page-events .ev4-faq-head { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+#page-events .ev4-faq-head p { margin: 0; font-size: 1.02rem; line-height: 1.65; color: #3E4346; max-width: 38ch; }
+#page-events .ev4-faq-list { display: grid; gap: 12px; }
+#page-events .ev4-q { background: #FFFFFF; border: 1px solid rgba(0,0,0,.1); border-radius: 16px; padding: 0 1.4rem; }
+#page-events .ev4-q summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font: 600 1.05rem/1.35 var(--font-body); color: #121314; cursor: pointer; }
+#page-events .ev4-q summary::-webkit-details-marker { display: none; }
+#page-events .ev4-q summary::after { content: "+"; flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); color: #007A72; font-size: 1.1rem; line-height: 1; font-weight: 500; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+#page-events .ev4-q[open] summary::after { content: "\2212"; background: #007A72; border-color: #007A72; color: #FFFFFF; }
+#page-events .ev4-q p { margin: 0; padding: 0 0 1.35rem; font-size: .98rem; line-height: 1.65; color: #3E4346; }
+@media (min-width: 640px) {
+  #page-events .ev4-deliver-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  #page-events .ev4-head { grid-template-columns: 5fr 6fr; column-gap: 5rem; align-items: end; }
+  #page-events .ev4-deliver-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #page-events .ev4-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #page-events .ev4-quote-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 1.75rem 2rem; }
+  #page-events .ev4-faq-wrap { grid-template-columns: 5fr 7fr; column-gap: 4.5rem; align-items: start; }
+}
+/* ===== Films page: bespoke cinema studio design (cin-*) ===== */
+#page-films { --cin-ink: #071A19; --cin-deep: #093C3A; --cin-cyan: #1FE0D0; --cin-teal: #007A72; --cin-paper: #F2F4F5; }
+#page-films .cin-wrap { width: min(1240px, 100% - clamp(32px, 8vw, 128px)); margin-inline: auto; }
+#page-films .cin-eyebrow { margin: 0 0 .85rem; font: 600 .74rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--cin-teal); }
+#page-films .cin-dark .cin-eyebrow, #page-films .cin-hero .cin-eyebrow, #page-films .cin-pipe .cin-eyebrow { color: var(--cin-cyan); }
+#page-films .cin-h2 { margin: 0; font: 600 clamp(1.85rem, 3.8vw, 3rem)/1.08 var(--font-display); letter-spacing: -.03em; color: inherit; }
+#page-films .cin-btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: 0 1.65rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: 600 .78rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+#page-films .cin-btn.cin-primary { background: var(--cin-cyan); border-color: var(--cin-cyan); color: #051A18; }
+#page-films .cin-btn.cin-primary:hover { background: #FFFFFF; border-color: #FFFFFF; color: #051A18; }
+#page-films .cin-btn.cin-ghost:hover { border-color: var(--cin-cyan); color: var(--cin-cyan); }
+#page-films .cin-btn.cin-darkbtn { background: #093C3A; border-color: #093C3A; color: #FFFFFF; }
+#page-films .cin-btn.cin-darkbtn:hover { background: #121314; border-color: #121314; color: #FFFFFF; }
+#page-films .cin-btn.cin-outline-dark { border-color: #121314; color: #121314; }
+#page-films .cin-btn.cin-outline-dark:hover { background: #121314; color: #FFFFFF; }
+#page-films .cin-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+#page-films .cin-btn[data-add][aria-pressed="true"] { background: var(--cin-cyan); border-color: var(--cin-cyan); color: #051A18; }
+/* 1. Widescreen Anamorphic Cinema Hero */
+#page-films .cin-hero { background: var(--cin-ink); color: #FFFFFF; padding: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(3rem, 6vw, 4.75rem); }
+#page-films .cin-frame { position: relative; aspect-ratio: 2.39 / 1; min-height: 360px; overflow: hidden; background: #040B0B; border: 1px solid rgba(255,255,255,.16); }
+#page-films .cin-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+#page-films .cin-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,16,16,.2) 0%, rgba(5,16,16,.15) 40%, rgba(5,16,16,.84) 100%); }
+#page-films .cin-vf { position: absolute; inset: clamp(12px, 2vw, 24px); z-index: 2; pointer-events: none; }
+#page-films .cin-vf::before, #page-films .cin-vf::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: rgba(255,255,255,.55); border-style: solid; }
+#page-films .cin-vf::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+#page-films .cin-vf::after { top: 0; right: 0; border-width: 2px 2px 0 0; }
+#page-films .cin-frame-cap { position: absolute; left: clamp(18px, 3.5vw, 44px); right: clamp(18px, 3.5vw, 44px); bottom: clamp(18px, 3.5vw, 40px); z-index: 3; display: grid; gap: .6rem; }
+#page-films .cin-frame-cap h1 { margin: 0; font: 700 clamp(2.1rem, 5.8vw, 4.6rem)/.98 var(--font-display); letter-spacing: -.04em; color: #FFFFFF; max-width: 14ch; }
+#page-films .cin-frame-cap h1 span { color: var(--cin-cyan); }
+#page-films .cin-hero-foot { display: grid; gap: 1.5rem; padding-top: clamp(1.5rem, 3vw, 2.25rem); border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+#page-films .cin-hero-foot p { margin: 0; max-width: 56ch; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.68; color: rgba(255,255,255,.82); }
+#page-films .cin-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+/* 2. Manifesto & Production Slate Specs */
+#page-films .cin-manifesto { background: var(--cin-paper); color: #121314; padding-block: clamp(3rem, 7vw, 5.25rem); }
+#page-films .cin-man-grid { display: grid; gap: 2.25rem; }
+#page-films .cin-man-lead { margin: 0; font: 500 clamp(1.45rem, 2.8vw, 2.25rem)/1.28 var(--font-display); letter-spacing: -.025em; color: #121314; }
+#page-films .cin-man-sub { margin: 1.25rem 0 0; font-size: 1.04rem; line-height: 1.7; color: #3D4245; max-width: 56ch; }
+#page-films .cin-slate { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid #121314; border-left: 1px solid rgba(0,0,0,.14); }
+#page-films .cin-slate li { padding: 1.15rem 1.25rem; border-right: 1px solid rgba(0,0,0,.14); border-bottom: 1px solid rgba(0,0,0,.14); background: #FFFFFF; }
+#page-films .cin-slate span { display: block; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--cin-teal); margin-bottom: .45rem; }
+#page-films .cin-slate b { display: block; font: 600 clamp(1.05rem, 1.8vw, 1.3rem)/1.2 var(--font-display); color: #121314; }
+#page-films .cin-slate small { display: block; margin-top: .3rem; font-size: .85rem; color: #4A5054; }
+/* 3. Interactive Director's Monitor & Cutting Room */
+#page-films .cin-cutroom { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-cut-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+#page-films .cin-cut-head p { margin: 0; max-width: 56ch; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,.76); }
+#page-films .cin-monitor { border: 1px solid rgba(255,255,255,.18); background: #041110; overflow: hidden; }
+#page-films .cin-mon-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding: .9rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+#page-films .cin-mon-scene { font: 600 .72rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--cin-cyan); }
+#page-films .cin-tabs { display: flex; flex-wrap: wrap; gap: .45rem; }
+#page-films .cin-tabs button { min-height: 38px; padding: .4rem 1rem; border: 1px solid rgba(255,255,255,.26); border-radius: 3px; background: transparent; color: rgba(255,255,255,.85); font: 600 .74rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+#page-films .cin-tabs button[aria-pressed="true"], #page-films .cin-tabs button:hover { background: var(--cin-cyan); border-color: var(--cin-cyan); color: #051A18; }
+#page-films .cin-mon-stage { display: grid; }
+#page-films .cin-mon-fig { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #020808; }
+#page-films .cin-mon-fig img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s ease; }
+#page-films .cin-mon-info { padding: clamp(1.35rem, 3vw, 2.25rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); }
+#page-films .cin-mon-info h3 { margin: 0 0 .5rem; font: 600 clamp(1.35rem, 2.4vw, 1.85rem)/1.15 var(--font-display); color: #FFFFFF; }
+#page-films .cin-mon-info p { margin: 0; font-size: 1rem; line-height: 1.65; color: rgba(255,255,255,.8); }
+#page-films .cin-timeline { padding-top: 1.15rem; border-top: 1px solid rgba(255,255,255,.12); }
+#page-films .cin-tl-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; font: 600 .7rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.68); }
+#page-films .cin-tl-top span:last-child { color: var(--cin-cyan); }
+#page-films .cin-tl-bar { position: relative; height: 14px; }
+#page-films .cin-tl-bar .l { position: absolute; inset: 0; display: flex; gap: 3px; }
+#page-films .cin-tl-bar .l i { display: block; background: rgba(255,255,255,.18); }
+#page-films .cin-tl-bar .l1 i { background: var(--cin-cyan); }
+#page-films .cin-tl-bar .l1 { clip-path: inset(0 100% 0 0); animation: flplay 4.5s linear forwards; }
+/* 4. Widescreen Storyboard Contact Sheet */
+#page-films .cin-stills { background: #FFFFFF; color: #121314; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-stills-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+#page-films .cin-mosaic { display: grid; gap: 14px; }
+#page-films .cin-shot { position: relative; margin: 0; overflow: hidden; background: #071A19; border: 1px solid rgba(0,0,0,.08); }
+#page-films .cin-shot img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .45s ease; }
+#page-films .cin-shot:hover img { transform: scale(1.03); }
+#page-films .cin-shot figcaption { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .65rem .9rem; background: #071A19; color: #FFFFFF; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+#page-films .cin-shot figcaption span { color: var(--cin-cyan); }
+/* 5. 5-Act Production Call-Sheet Board */
+#page-films .cin-pipe { background: var(--cin-deep); color: #FFFFFF; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-pipe-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+#page-films .cin-pipe-head p { margin: 0; max-width: 58ch; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,.78); }
+#page-films .cin-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.16); }
+#page-films .cin-acts li { background: var(--cin-deep); padding: 1.6rem 1.4rem; display: flex; flex-direction: column; gap: .65rem; border-top: 3px solid transparent; transition: border-color .2s ease, background-color .2s ease; }
+#page-films .cin-acts li:hover { background: #072F2D; border-top-color: var(--cin-cyan); }
+#page-films .cin-act-k { font: 600 .7rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--cin-cyan); }
+#page-films .cin-acts h3 { margin: .15rem 0 0; font: 600 1.15rem/1.25 var(--font-display); color: #FFFFFF; }
+#page-films .cin-acts p { margin: 0; font-size: .95rem; line-height: 1.6; color: rgba(255,255,255,.76); }
+/* 6. Short Film vs Feature Film Production Dossier */
+#page-films .cin-dossier { background: var(--cin-paper); color: #121314; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-dos-grid { display: grid; gap: 20px; margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+#page-films .cin-sheet { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid rgba(0,0,0,.12); background: #FFFFFF; color: #121314; }
+#page-films .cin-sheet-feat { background: var(--cin-ink); border-color: var(--cin-ink); color: #FFFFFF; }
+#page-films .cin-sheet-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,.1); }
+#page-films .cin-sheet-feat .cin-sheet-top { border-bottom-color: rgba(255,255,255,.14); }
+#page-films .cin-sheet-k { font: 600 .72rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--cin-teal); }
+#page-films .cin-sheet-feat .cin-sheet-k { color: var(--cin-cyan); }
+#page-films .cin-sheet-badge { padding: .35rem .7rem; background: #121314; color: #FFFFFF; font: 600 .68rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+#page-films .cin-sheet-feat .cin-sheet-badge { background: var(--cin-cyan); color: #051A18; }
+#page-films .cin-sheet h3 { margin: 1.25rem 0 .45rem; font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.12 var(--font-display); color: inherit; }
+#page-films .cin-sheet > p { margin: 0 0 1.25rem; font-size: .98rem; line-height: 1.6; color: #444A4E; }
+#page-films .cin-sheet-feat > p { color: rgba(255,255,255,.76); }
+#page-films .cin-sheet ul { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: .65rem; flex: 1; }
+#page-films .cin-sheet li { position: relative; padding-left: 1.25rem; font-size: .96rem; line-height: 1.5; }
+#page-films .cin-sheet li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 2px; background: var(--cin-teal); }
+#page-films .cin-sheet-feat li::before { background: var(--cin-cyan); }
+#page-films .cin-specs { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 14px; }
+#page-films .cin-specs li { padding: 1.25rem 1.35rem; background: #FFFFFF; border: 1px solid rgba(0,0,0,.1); border-top: 3px solid var(--cin-teal); }
+#page-films .cin-specs b { display: block; margin-bottom: .35rem; font: 700 1rem/1.3 var(--font-body); color: #121314; }
+#page-films .cin-specs span { display: block; font-size: .92rem; line-height: 1.55; color: #444A4E; }
+#page-films .cin-budget { margin-top: 2rem; padding: clamp(1.4rem, 3vw, 2rem); background: #FFFFFF; border: 1px solid rgba(0,0,0,.12); display: grid; gap: 1.25rem; }
+#page-films .cin-budget h3 { margin: 0 0 .35rem; font: 700 1.1rem/1.3 var(--font-body); color: #121314; }
+#page-films .cin-budget p { margin: 0; font-size: .96rem; line-height: 1.55; color: #444A4E; }
+#page-films .cin-budget-pills { list-style: none; margin: .85rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+#page-films .cin-budget-pills li { padding: .42rem .85rem; border: 1px solid rgba(0,0,0,.18); font: 600 .8rem/1.1 var(--font-body); color: #121314; }
+/* 7. Who Steps Onto Our Set */
+#page-films .cin-who { background: #FFFFFF; color: #121314; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-who-grid { list-style: none; margin: clamp(1.75rem, 3.5vw, 2.75rem) 0 0; padding: 0; display: grid; gap: 20px; }
+#page-films .cin-who-card { display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,.1); background: var(--cin-paper); overflow: hidden; }
+#page-films .cin-who-card figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #071A19; }
+#page-films .cin-who-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#page-films .cin-who-body { padding: 1.4rem 1.5rem 1.65rem; }
+#page-films .cin-who-n { display: block; font: 600 .74rem/1 var(--font-body); letter-spacing: .18em; color: var(--cin-teal); margin-bottom: .5rem; }
+#page-films .cin-who-body h3 { margin: 0 0 .45rem; font: 600 1.2rem/1.25 var(--font-display); color: #121314; }
+#page-films .cin-who-body p { margin: 0; font-size: .96rem; line-height: 1.6; color: #444A4E; }
+/* 8. Collaboration & Cinema Manifesto */
+#page-films .cin-collab { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-collab-grid { display: grid; gap: 2.5rem; align-items: start; }
+#page-films .cin-chair { position: relative; margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.16); background: #040B0B; }
+#page-films .cin-chair img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; opacity: .82; }
+#page-films .cin-chair::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,16,16,0) 45%, rgba(5,16,16,.88) 100%); }
+#page-films .cin-chair figcaption { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; z-index: 1; font: 600 clamp(1.25rem, 2.2vw, 1.65rem)/1.25 var(--font-display); color: #FFFFFF; }
+#page-films .cin-chair figcaption span { display: block; margin-bottom: .45rem; font: 600 .7rem/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--cin-cyan); }
+#page-films .cin-chapters { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.16); }
+#page-films .cin-chapters li { padding: 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,.16); display: grid; gap: .5rem; }
+#page-films .cin-chapters span { font: 600 .72rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--cin-cyan); }
+#page-films .cin-chapters p { margin: 0; font-size: 1.02rem; line-height: 1.72; color: rgba(255,255,255,.84); }
+/* 9. Press-Kit Hairline FAQs */
+#page-films .cin-faq { background: var(--cin-paper); color: #121314; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+#page-films .cin-faq-grid { display: grid; gap: 2rem; }
+#page-films .cin-faq-head { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+#page-films .cin-faq-head p { margin: 0; max-width: 38ch; font-size: 1.02rem; line-height: 1.65; color: #444A4E; }
+#page-films .cin-faq-list { border-top: 2px solid #121314; }
+#page-films .cin-q { border-bottom: 1px solid rgba(0,0,0,.16); }
+#page-films .cin-q summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.3rem 0; font: 600 1.06rem/1.35 var(--font-body); color: #121314; cursor: pointer; }
+#page-films .cin-q summary::-webkit-details-marker { display: none; }
+#page-films .cin-q summary::after { content: "+"; flex: none; font: 500 1.35rem/1 var(--font-body); color: var(--cin-teal); }
+#page-films .cin-q[open] summary::after { content: "\2212"; }
+#page-films .cin-q p { margin: 0; padding: 0 0 1.4rem; max-width: 62ch; font-size: .98rem; line-height: 1.68; color: #3D4245; }
+/* 10. Closing Production Slate */
+#page-films .cin-end { background: #FFFFFF; color: #121314; padding-block: clamp(3.5rem, 7vw, 5.75rem); border-top: 1px solid rgba(0,0,0,.1); }
+#page-films .cin-end-box { text-align: center; max-width: 760px; margin-inline: auto; padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3vw, 2.5rem); border-top: 2px solid #121314; border-bottom: 2px solid #121314; }
+#page-films .cin-end-box p { margin: 1.1rem auto 0; max-width: 48ch; font-size: 1.06rem; line-height: 1.68; color: #444A4E; }
+#page-films .cin-end-box .cin-actions { justify-content: center; margin-top: 2rem; }
+@media (max-width: 700px) {
+  #page-films .cin-frame { aspect-ratio: 4 / 3; min-height: 320px; }
+}
+@media (min-width: 640px) {
+  #page-films .cin-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page-films .cin-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  #page-films .cin-hero-foot { grid-template-columns: 1fr auto; align-items: center; }
+  #page-films .cin-man-grid { grid-template-columns: 6fr 5fr; column-gap: 4.5rem; align-items: start; }
+  #page-films .cin-cut-head, #page-films .cin-pipe-head { grid-template-columns: 5fr 6fr; column-gap: 4.5rem; align-items: end; }
+  #page-films .cin-mon-stage { grid-template-columns: 7fr 5fr; }
+  #page-films .cin-mon-fig { height: 100%; }
+  #page-films .cin-mon-info { border-top: 0; border-left: 1px solid rgba(255,255,255,.12); }
+  #page-films .cin-mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #page-films .cin-shot-lead { grid-column: span 7; }
+  #page-films .cin-shot-side { grid-column: span 5; }
+  #page-films .cin-shot-tri { grid-column: span 4; }
+  #page-films .cin-acts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #page-films .cin-dos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page-films .cin-specs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #page-films .cin-budget { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  #page-films .cin-who-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #page-films .cin-collab-grid { grid-template-columns: 5fr 7fr; column-gap: 4.5rem; align-items: center; }
+  #page-films .cin-faq-grid { grid-template-columns: 5fr 7fr; column-gap: 4.5rem; align-items: start; }
+}
 /* Every subpage follows one order: banner, what we do, process, who it is for,
    what you get, why us, questions, often booked together, closing message */
 .svc-page:not([hidden]), .svc-page .gx { display: flex; flex-direction: column; }
@@ -5193,8 +5427,170 @@ body.on-svc .gd { display: none; }
 .svc-page :is(.svx-faq, .wsx-faq-sec) { order: 80; }
 .svc-page .svx-related { order: 90; }
 .svc-page :is(.ax-final, .wsx-final, .gx-start), #page-events .svx ~ .ev-sec, #page-digital-content .svx ~ .dc-sec { order: 99; }
-/* the photography page keeps the order of its own design */
-#page-photography :is(.ph4-intro, .ph4-list, .ph4-work, .ph4-points, .ph4-process, .ph4-reviews, .ph4-end) { order: 20; }
+/* photography, events, films and graphics designing keep the order of their own designs */
+:is(#page-photography, #page-events) :is(.ph4-intro, .ph4-list, .ph4-work, .ph4-points, .ph4-process, .ph4-reviews, .ph4-end, .ev4-deliver, .ev4-setups, .ev4-faq) { order: 20; }
+#page-films :is(.cin-manifesto, .cin-cutroom, .cin-stills, .cin-pipe, .cin-dossier, .cin-who, .cin-collab, .cin-faq, .cin-end) { order: 20; }
+#page-graphics-designing :is(.gds-sec) { order: 20; }
+/* ===== Graphics Designing page: Swiss editorial design studio (gds-*) ===== */
+#page-graphics-designing { --gds-dark: #093C3A; --gds-ink: #121314; --gds-muted: #454B4F; --gds-cyan: #1FE0D0; --gds-teal: #007A72; --gds-paper: #F2F4F5; --gds-line: rgba(18,19,20,.12); }
+#page-graphics-designing .gx { background: #FFFFFF; color: var(--gds-ink); --gx-fg: #121314; }
+#page-graphics-designing .gds-wrap { width: min(1240px, 100% - clamp(32px, 8vw, 128px)); margin-inline: auto; }
+#page-graphics-designing .gds-sec { position: relative; padding-block: clamp(3.25rem, 7vw, 5.5rem); }
+#page-graphics-designing .gds-dark { background: var(--gds-dark); color: #FFFFFF; --gx-fg: #FFFFFF; }
+#page-graphics-designing .gds-light { background: var(--gds-paper); color: var(--gds-ink); --gx-fg: #121314; }
+#page-graphics-designing .gds-white { background: #FFFFFF; color: var(--gds-ink); --gx-fg: #121314; }
+#page-graphics-designing .gds-eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 .9rem; font: 600 .74rem/1.2 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--gds-teal); }
+#page-graphics-designing .gds-dark .gds-eyebrow, #page-graphics-designing .gds-hero .gds-eyebrow { color: var(--gds-cyan); }
+#page-graphics-designing .gds-cmyk-dots { display: inline-flex; gap: 4px; }
+#page-graphics-designing .gds-cmyk-dots i { width: 7px; height: 7px; display: block; }
+#page-graphics-designing .gds-h2 { margin: 0; font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--font-display); letter-spacing: -.03em; color: inherit; }
+#page-graphics-designing .gds-lead { margin: 0; font-size: clamp(1.02rem, 1.35vw, 1.14rem); line-height: 1.68; color: var(--gds-muted); max-width: 54ch; }
+#page-graphics-designing .gds-dark .gds-lead { color: rgba(255,255,255,.78); }
+#page-graphics-designing .gds-head { position: static; display: grid; gap: .9rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+#page-graphics-designing .gds-btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: 0 1.65rem; border: 1.5px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: 600 .78rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+#page-graphics-designing .gds-btn.gds-fill { background: var(--gds-cyan); border-color: var(--gds-cyan); color: #051E1C; }
+#page-graphics-designing .gds-btn.gds-fill:hover { background: #FFFFFF; border-color: #FFFFFF; color: #051E1C; }
+#page-graphics-designing .gds-btn.gds-ghost:hover { border-color: var(--gds-cyan); color: var(--gds-cyan); }
+#page-graphics-designing .gds-btn.gds-inkbtn { background: var(--gds-dark); border-color: var(--gds-dark); color: #FFFFFF; }
+#page-graphics-designing .gds-btn.gds-inkbtn:hover { background: var(--gds-ink); border-color: var(--gds-ink); }
+#page-graphics-designing .gds-btn.gds-line { border-color: var(--gds-ink); color: var(--gds-ink); }
+#page-graphics-designing .gds-btn.gds-line:hover { background: var(--gds-ink); color: #FFFFFF; }
+#page-graphics-designing .gds-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+#page-graphics-designing .gds-btn[data-add][aria-pressed="true"] { background: var(--gds-cyan); border-color: var(--gds-cyan); color: #051E1C; }
+#page-graphics-designing .gds-btns { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+/* 1. Hero */
+#page-graphics-designing .gds-hero { background: var(--gds-dark); color: #FFFFFF; --gx-fg: #FFFFFF; padding: clamp(3rem, 7vw, 5.5rem) 0; }
+#page-graphics-designing .gds-hero-grid { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+#page-graphics-designing .gds-hero h1 { margin: 0; font: 700 clamp(2.3rem, 5.2vw, 4.15rem)/1.05 var(--font-display); letter-spacing: -.035em; color: #FFFFFF; max-width: 13ch; }
+#page-graphics-designing .gds-hero h1 span { color: var(--gds-cyan); }
+#page-graphics-designing .gds-hero-p { margin: 1.25rem 0 0; max-width: 38ch; font-size: clamp(1.05rem, 1.35vw, 1.18rem); line-height: 1.65; color: rgba(255,255,255,.8); }
+#page-graphics-designing .gds-hero .gds-btns { margin-top: 2rem; }
+#page-graphics-designing .gds-mount { position: relative; margin: 0; padding: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); }
+#page-graphics-designing .gds-mount::before, #page-graphics-designing .gds-mount::after { content: ""; position: absolute; width: 18px; height: 18px; border: solid var(--gds-cyan); pointer-events: none; }
+#page-graphics-designing .gds-mount::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+#page-graphics-designing .gds-mount::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+#page-graphics-designing .gds-mount img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* 2. Editorial intro */
+#page-graphics-designing .gds-intro-grid { display: grid; gap: 1.5rem; align-items: start; }
+#page-graphics-designing .gds-intro-grid p { margin: 0; font-size: clamp(1.08rem, 1.5vw, 1.24rem); line-height: 1.72; color: #2D3235; }
+/* 3. 8-discipline studio index */
+#page-graphics-designing .gds-disc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+#page-graphics-designing .gds-disc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.55rem 1.65rem; background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 8px; transition: border-color .2s ease, transform .2s ease; }
+#page-graphics-designing .gds-disc-card:hover { border-color: var(--gds-teal); transform: translateY(-2px); }
+#page-graphics-designing .gds-disc-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+#page-graphics-designing .gds-disc-n { font: 600 .74rem/1 var(--font-body); letter-spacing: .16em; color: var(--gds-teal); }
+#page-graphics-designing .gds-disc-z { padding: .3rem .65rem; border-radius: 4px; background: var(--gds-paper); font: 600 .68rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #394044; }
+#page-graphics-designing .gds-disc-card h3 { margin: 0 0 .5rem; font: 600 1.22rem/1.25 var(--font-display); color: var(--gds-ink); }
+#page-graphics-designing .gds-disc-card > div > p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--gds-muted); }
+#page-graphics-designing .gds-disc-pts { list-style: none; margin: 0; padding: .9rem 0 0; border-top: 1px solid rgba(0,0,0,.08); display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+#page-graphics-designing .gds-disc-pts li { position: relative; padding-left: .85rem; font-size: .86rem; font-weight: 500; color: #262B2E; }
+#page-graphics-designing .gds-disc-pts li::before { content: ""; position: absolute; left: 0; top: .52em; width: 5px; height: 5px; border-radius: 50%; background: var(--gds-teal); }
+/* 4. Interactive Logo Reveal */
+#page-graphics-designing .gds-rev-stage { position: relative; aspect-ratio: 16 / 9; min-height: 320px; max-height: 620px; width: 100%; border: 1px solid rgba(255,255,255,.18); background: #05090A; overflow: hidden; }
+#page-graphics-designing .gds-rev-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .45s ease; }
+#page-graphics-designing .gds-rev-stage iframe.is-ready { opacity: 1; }
+/* 5. Interactive Scale Lab (clean light housing) */
+#page-graphics-designing .gds-scale-box { border: 1px solid var(--gds-line); background: var(--gds-paper); padding: clamp(1rem, 2.5vw, 1.75rem); }
+#page-graphics-designing .gds-scale-box .gx-world { background: #072625; border: 1px solid rgba(0,0,0,.14); height: clamp(290px, 34vw, 410px); }
+#page-graphics-designing .gds-scale-box .gx-read { color: rgba(255,255,255,.78); font: 600 .72rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+#page-graphics-designing .gds-scale-box .gx-dim { color: var(--gds-cyan); font-size: .74rem; }
+#page-graphics-designing .gds-scale-box .gx-dim span { background: #072625; color: var(--gds-cyan); font-weight: 600; }
+#page-graphics-designing .gds-scale-box .gx-human b { color: var(--gds-cyan); font-size: .74rem; font-weight: 600; }
+#page-graphics-designing .gds-scale-box .gx-ctl { margin-top: 1.5rem; display: grid; gap: 1.5rem; align-items: start; }
+#page-graphics-designing .gds-scale-box .gx-range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--gds-teal) var(--pct, 0%), rgba(18,19,20,.18) var(--pct, 0%)); height: 6px; border-radius: 999px; }
+#page-graphics-designing .gds-scale-box .gx-range::-moz-range-track { background: rgba(18,19,20,.18); height: 6px; border-radius: 999px; }
+#page-graphics-designing .gds-scale-box .gx-range::-moz-range-progress { background: var(--gds-teal); height: 6px; border-radius: 999px; }
+#page-graphics-designing .gds-scale-box .gx-range::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--gds-dark); border: 3px solid #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.28); }
+#page-graphics-designing .gds-scale-box .gx-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--gds-dark); border: 3px solid #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.28); }
+#page-graphics-designing .gds-scale-box .gx-ticks button { color: #596066; border-top-color: rgba(18,19,20,.16); font-weight: 600; }
+#page-graphics-designing .gds-scale-box .gx-ticks button[aria-current="true"] { color: var(--gds-ink); border-top-color: var(--gds-teal); }
+#page-graphics-designing .gds-scale-box .gx-ticks button:hover { color: var(--gds-ink); }
+#page-graphics-designing .gds-scale-box .gx-info h3 { margin: 0; font: 600 clamp(1.35rem, 2.3vw, 1.85rem)/1.15 var(--font-display); color: var(--gds-ink); }
+#page-graphics-designing .gds-scale-note { margin: .65rem 0 0; font-size: .95rem; line-height: 1.6; color: var(--gds-muted); }
+#page-graphics-designing .gds-scale-box .gx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1.1rem; }
+#page-graphics-designing .gds-scale-box .gx-facts div { background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 6px; padding: .8rem .95rem; }
+#page-graphics-designing .gds-scale-box .gx-facts dt { color: var(--gds-teal); font: 600 .66rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+#page-graphics-designing .gds-scale-box .gx-facts dd { margin: .3rem 0 0; font-weight: 600; font-size: .92rem; color: var(--gds-ink); }
+/* 6. Interactive Pre-Press Proofing Lab (custom vector poster proof, zero watermarks) */
+#page-graphics-designing .gds-press-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+#page-graphics-designing .gds-press .gx-press { margin: 0; }
+#page-graphics-designing .gds-press .gx-press-fr { position: relative; aspect-ratio: 4 / 5; background: #093C3A; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(0,0,0,.45); }
+#page-graphics-designing .gds-proof { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2rem, 5vw, 3.25rem); background: #093C3A; color: #FFFFFF; --gx-fg: #FFFFFF; transition: filter .3s ease; }
+#page-graphics-designing .gds-proof::before { content: ""; position: absolute; right: -14%; top: 14%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: #1FE0D0; opacity: .92; pointer-events: none; }
+#page-graphics-designing .gds-proof::after { content: ""; position: absolute; left: 10%; bottom: 18%; width: 42%; aspect-ratio: 1; border: 14px solid #FFFFFF; opacity: .22; pointer-events: none; }
+#page-graphics-designing .gds-proof-top, #page-graphics-designing .gds-proof-mid, #page-graphics-designing .gds-proof-bot { position: relative; z-index: 1; }
+#page-graphics-designing .gds-proof-top { display: flex; justify-content: space-between; align-items: center; font: 600 .68rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+#page-graphics-designing .gds-proof-mid h3 { margin: 0; font: 700 clamp(1.9rem, 4vw, 3rem)/1.02 var(--font-display); letter-spacing: -.04em; color: #FFFFFF; max-width: 9ch; }
+#page-graphics-designing .gds-proof-mid p { margin: .85rem 0 0; font: 500 .88rem/1.5 var(--font-body); color: rgba(255,255,255,.85); max-width: 26ch; }
+#page-graphics-designing .gds-proof-bot { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.28); font: 600 .68rem/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+#page-graphics-designing .gx-press-fr[data-cmyk] .gds-proof { filter: saturate(.72) contrast(1.06) brightness(.95); }
+#page-graphics-designing .gds-press .gx-cmyk { left: 18px; top: 18px; z-index: 4; }
+#page-graphics-designing .gds-press .gx-ov.bleed { outline: 3px dashed #1FE0D0; }
+#page-graphics-designing .gds-press .gx-ov.safe { outline: 2px dashed rgba(255,255,255,.7); }
+#page-graphics-designing .gds-press .gx-checks { gap: .6rem; margin-top: 1.5rem; }
+#page-graphics-designing .gds-press .gx-ck { background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 8px; padding: .8rem 1rem; color: var(--gds-ink); }
+#page-graphics-designing .gds-press .gx-ck:hover { border-color: var(--gds-teal); }
+#page-graphics-designing .gds-press .gx-ck i { border-color: rgba(18,19,20,.32); border-radius: 4px; }
+#page-graphics-designing .gds-press .gx-ck input:checked + i { background: var(--gds-teal); border-color: var(--gds-teal); }
+#page-graphics-designing .gds-press .gx-ck i::after { border-color: #FFFFFF; }
+#page-graphics-designing .gds-press .gx-ck b { color: var(--gds-ink); font-size: .96rem; }
+#page-graphics-designing .gds-press .gx-ck small { color: var(--gds-muted); font-size: .84rem; margin-top: .15rem; }
+/* 7. 4-Stage Process */
+#page-graphics-designing .gds-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+#page-graphics-designing .gds-steps li { padding: 1.6rem 1.5rem; border: 1px solid rgba(255,255,255,.16); border-top: 3px solid var(--gds-cyan); border-radius: 6px; background: rgba(255,255,255,.04); }
+#page-graphics-designing .gds-steps span { display: block; font: 600 .72rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--gds-cyan); margin-bottom: .7rem; }
+#page-graphics-designing .gds-steps h3 { margin: 0 0 .5rem; font: 600 1.15rem/1.25 var(--font-display); color: #FFFFFF; }
+#page-graphics-designing .gds-steps p { margin: 0; font-size: .95rem; line-height: 1.6; color: rgba(255,255,255,.78); }
+/* 8. Deliverables & Pricing */
+#page-graphics-designing .gds-del-top { display: grid; gap: 18px; align-items: stretch; }
+#page-graphics-designing .gds-del-photo { margin: 0; overflow: hidden; border-radius: 8px; border: 1px solid var(--gds-line); background: #093C3A; }
+#page-graphics-designing .gds-del-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+#page-graphics-designing .gds-fmt-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+#page-graphics-designing .gds-fmt-grid li { display: flex; flex-direction: column; justify-content: center; padding: 1.55rem 1.6rem; background: var(--gds-paper); border: 1px solid var(--gds-line); border-radius: 8px; }
+#page-graphics-designing .gds-fmt-k { display: block; font: 600 .7rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--gds-teal); margin-bottom: .5rem; }
+#page-graphics-designing .gds-fmt-grid h3 { margin: 0 0 .4rem; font: 600 1.1rem/1.25 var(--font-display); color: var(--gds-ink); }
+#page-graphics-designing .gds-fmt-grid p { margin: 0; font-size: .94rem; line-height: 1.58; color: var(--gds-muted); }
+/* 9. Who it's for */
+#page-graphics-designing .gds-who-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+#page-graphics-designing .gds-who-grid li { padding: 1.75rem 1.6rem; background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 8px; }
+#page-graphics-designing .gds-who-grid span { display: block; font: 600 .74rem/1 var(--font-body); letter-spacing: .16em; color: var(--gds-teal); margin-bottom: .6rem; }
+#page-graphics-designing .gds-who-grid h3 { margin: 0 0 .45rem; font: 600 1.2rem/1.25 var(--font-display); color: var(--gds-ink); }
+#page-graphics-designing .gds-who-grid p { margin: 0; font-size: .96rem; line-height: 1.62; color: var(--gds-muted); }
+/* 10. FAQs */
+#page-graphics-designing .gds-faq-grid { display: grid; gap: 2rem; }
+#page-graphics-designing .gds-faq-head { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+#page-graphics-designing .gds-faq-list { border-top: 2px solid var(--gds-ink); }
+#page-graphics-designing .gds-q { border-bottom: 1px solid rgba(18,19,20,.14); }
+#page-graphics-designing .gds-q summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font: 600 1.05rem/1.35 var(--font-body); color: var(--gds-ink); cursor: pointer; }
+#page-graphics-designing .gds-q summary::-webkit-details-marker { display: none; }
+#page-graphics-designing .gds-q summary::after { content: "+"; flex: none; font-size: 1.35rem; line-height: 1; color: var(--gds-teal); }
+#page-graphics-designing .gds-q[open] summary::after { content: "\2212"; }
+#page-graphics-designing .gds-q p { margin: 0; padding: 0 0 1.35rem; max-width: 60ch; font-size: .98rem; line-height: 1.65; color: var(--gds-muted); }
+/* 11. Closing CTA */
+#page-graphics-designing .gds-end-box { position: relative; text-align: center; max-width: 780px; margin-inline: auto; padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.5rem, 4vw, 3rem); border: 1px solid rgba(255,255,255,.18); }
+#page-graphics-designing .gds-end-box::before, #page-graphics-designing .gds-end-box::after { content: ""; position: absolute; width: 28px; height: 28px; border: solid var(--gds-cyan); pointer-events: none; }
+#page-graphics-designing .gds-end-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+#page-graphics-designing .gds-end-box::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+#page-graphics-designing .gds-end-box h2 { margin: 0; font: 700 clamp(2.1rem, 5vw, 3.8rem)/1.08 var(--font-display); letter-spacing: -.035em; color: #FFFFFF; }
+#page-graphics-designing .gds-end-box p { margin: 1.1rem auto 0; max-width: 46ch; font-size: 1.06rem; line-height: 1.68; color: rgba(255,255,255,.8); }
+#page-graphics-designing .gds-end-box .gds-btns { justify-content: center; margin-top: 2rem; }
+@media (min-width: 640px) {
+  #page-graphics-designing .gds-fmt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  #page-graphics-designing .gds-hero-grid { grid-template-columns: 1.15fr .95fr; }
+  #page-graphics-designing .gds-intro-grid { grid-template-columns: 5fr 7fr; column-gap: 4.5rem; align-items: center; }
+  #page-graphics-designing .gds-head { grid-template-columns: 5fr 6fr; column-gap: 4.5rem; align-items: end; }
+  #page-graphics-designing .gds-disc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  #page-graphics-designing .gds-scale-box .gx-ctl { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; }
+  #page-graphics-designing .gds-press-grid { grid-template-columns: .95fr 1.05fr; }
+  #page-graphics-designing .gds-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #page-graphics-designing .gds-del-top { grid-template-columns: 5fr 7fr; gap: 20px; }
+  #page-graphics-designing .gds-del-photo { position: relative; min-height: 320px; }
+  #page-graphics-designing .gds-del-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  #page-graphics-designing .gds-who-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #page-graphics-designing .gds-faq-grid { grid-template-columns: 5fr 7fr; column-gap: 4.5rem; align-items: start; }
+}
 /* pictures sit straight */
 .svc-page :is(.ax-p, .gx-poster-in) { transform: none !important; rotate: none !important; }
 /* Graphics page: sections marked as not needed. Hidden, not deleted, so they can come back */
@@ -5244,6 +5640,8 @@ body .svc-page.svc-page :is(.ax-final, .wsx-final, .gx-start, .ph4-end) :is(h2, 
 body section.ct .ct-title b, body .svc-page.svc-page .ph4-end h2 b { color: #007A72 !important; }
 body #contact .ct-btn:hover { background: #0B4A47; color: #FFFFFF; }
 body .svc-page .ph4-end .ph4-btn:not(.ph4-fill) { color: #121314; border-color: #121314; }
+body .svc-page .ph4-end .ph4-btn:not(.ph4-fill):hover { background: #121314; border-color: #121314; color: #FFFFFF; }
+body .svc-page .ph4-end .ph4-btn.ph4-fill:hover { background: #093C3A; border-color: #093C3A; color: #FFFFFF; }
 body .svc-page .gx-start::before, body .svc-page .gx-start::after { border-color: rgba(0,0,0,.35); }
 body .svc-page :is(.ax-final, .wsx-final, .gx-start) .btn.ghost { color: #121314; border-color: #121314; }
 /* Documentary process: same look as Photography, with five steps */
@@ -5420,9 +5818,9 @@ p { text-wrap: pretty; }
 (function () {
   var h = location.hash; if (!/^#\/./.test(h)) return;
   document.body.classList.add('on-svc', 'svc-boot');
-  var HERO = { 'digital-content': ['images/dc-hero.jpg'], 'ads': ['images/ads-go-digital.jpg'], 'events': ['images/ev-real-conference.jpg', 'images/ev-real-hero.jpg'],
-    'documentary-films': ['images/work-doc-crew.jpg'], 'films': ['images/work-film-bts-4.jpg'], 'photography': ['images/work-photo-canoe.jpg'],
-    'website-designing': ['images/web-hero-devices.webp'], 'graphics-designing': ['images/gd-toolbar.jpg'], 'give-back': ['images/mazoezi-1.jpg'] };
+  var HERO = { 'digital-content': ['images/dc-hero.jpg'], 'ads': ['images/ads-go-digital.jpg'], 'events': ['images/card-events-2.jpg'],
+    'documentary-films': ['images/work-doc-crew.jpg'], 'films': ['images/card-films-2.jpg'], 'photography': ['images/work-photo-canoe.jpg'],
+    'website-designing': ['images/web-hero-devices.webp'], 'graphics-designing': ['images/card-graphics-designing-2.jpg'], 'give-back': ['images/mazoezi-1.jpg'] };
   var f = HERO[h.slice(2).split('/')[0]]; if (!f) return;
   f.forEach(function (src, i) {
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = src;
@@ -6079,87 +6477,215 @@ p { text-wrap: pretty; }
   </section>
 </section>
 <section class="svc-page" id="page-events" data-desc="Event videography across East Africa: multi-camera coverage, drone and gimbal shots, live set-ups, highlight films and recaps from Oeuvre Media." data-title="Events" hidden>
-  <div class="ev2-hero">
-    <picture><source media="(max-width:860px)" srcset="images/ev-real-conference.jpg" width="1024" height="1536"><img data-cms-img="i01" class="ev2-bg" src="images/ev-real-hero.jpg" width="1672" height="941" alt="A Rotary member being pinned on stage at an evening ceremony" loading="lazy"></picture>
-    <div class="wrap ev2-copy">
-        <h1 data-cms="t01">Keep the moment, share it again.</h1>
-        <p data-cms="t02" class="lede">Multi-camera event films, edited to share.</p>
-      <div class="cta-row"><button data-cms="t03" type="button" class="btn" data-brief="Event videography">Book event coverage</button></div>
+  <div class="ph4-hero">
+    <div class="wrap">
+      <h1>Events. <b>Motion.</b> Presence.</h1>
+      <p>Multi-camera event films, clean stage audio and fast-turnaround edits that keep the energy of your day alive long after the lights go down.</p>
+      <div class="ph4-btns">
+        <button type="button" class="ph4-btn ph4-fill" data-brief="Event videography">Book event coverage</button>
+        <button type="button" class="ph4-btn" onclick="document.getElementById('ev-work').scrollIntoView({behavior:'smooth'})">Explore our coverage</button>
+      </div>
+    </div>
+    <div class="ph4-fan">
+      <img class="ph4-far" src="images/mood-events-crew.jpg" alt="Camera operators framing a live event from two tripod positions" loading="lazy" decoding="async">
+      <img src="images/ev-real-conference.jpg" alt="A club president presenting a certificate of appreciation on stage" loading="lazy" decoding="async">
+      <img src="images/card-events-2.jpg" alt="A videographer with a gimbal and headphones filming an evening celebration under chandeliers" loading="lazy" decoding="async">
+      <img src="images/mood-events-live.jpg" alt="Live production crew managing a multi-camera broadcast desk in an auditorium" loading="lazy" decoding="async">
+      <img class="ph4-far" src="images/ev-real-wide.jpg" alt="Guests celebrating with certificates along a red carpet" loading="lazy" decoding="async">
     </div>
   </div>
 
-  <section class="ev-sec ev2-cover">
+  <section class="ph4-intro">
+    <div class="wrap ph4-narrow">
+      <h2 class="ph4-two">Every room has <b>a pulse.</b></h2>
+      <p>From summits, launches and galas to weddings, graduations and community outreaches, we film the energy of the day without ever getting in its way.</p>
+      <p class="ph4-small">Multi-camera framing, direct board audio, aerial angles and steady gimbal movement come together in one coordinated crew—so your speakers, guests and sponsors look as sharp on screen as they felt in the room.</p>
+      <a class="ph4-more" href="#/about">More about Oeuvre Media</a>
+    </div>
+  </section>
+
+  <section class="ph4-list ph4-dark">
+    <div class="wrap ph4-narrow">
+      <h2 class="ph4-two">Every gathering, <b>its own rhythm.</b></h2>
+      <ul>
+        <li><button type="button" data-brief="Event videography"><span><h3>Conferences, Summits &amp; Launches</h3><span class="ph4-d">Multi-camera stage coverage, crisp keynote sound, audience reactions and sponsor moments.</span></span><span class="ph4-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+        <li><button type="button" data-brief="Event videography"><span><h3>Galas, Awards &amp; Corporate Dinners</h3><span class="ph4-d">Red-carpet arrivals, evening atmosphere, stage honours and fast-turnaround highlight reels.</span></span><span class="ph4-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+        <li><button type="button" data-brief="Event videography"><span><h3>Weddings &amp; Milestone Celebrations</h3><span class="ph4-d">Discreet cinematic films that preserve the vows, laughter, music and movement of the day.</span></span><span class="ph4-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+        <li><button type="button" data-brief="Event videography"><span><h3>Community Outreaches &amp; NGO Campaigns</h3><span class="ph4-d">On-the-ground coverage of impact programmes, field activations and partner milestones.</span></span><span class="ph4-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+        <li><button type="button" data-brief="Event videography"><span><h3>Graduations &amp; Institutional Ceremonies</h3><span class="ph4-d">Full programme recordings and shareable family recaps for schools, clubs and universities.</span></span><span class="ph4-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+        <li><button type="button" data-brief="Event videography"><span><h3>Live Streaming &amp; Multi-Cam Broadcast</h3><span class="ph4-d">Switched camera feeds, clean desk audio and studio-grade lighting for remote audiences.</span></span><span class="ph4-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+      </ul>
+      <p class="ph4-center"><a class="ph4-more" href="#services">View all services</a></p>
+    </div>
+  </section>
+
+  <section class="ph4-work" id="ev-work">
     <div class="wrap">
-      <div class="ev2-head"><p data-cms="t05" class="ev2-eyebrow">Coverage</p><h2 data-cms="t06">What we film</h2><div class="ev2-nav" role="group" aria-label="Browse what we film"><button type="button" class="ev2-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ev2-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-      <ul class="ev2-cards">
-        <li style="--bg:url('images/ev-real-ceremony.jpg')"><figure><img data-cms-img="i02" src="images/ev-real-ceremony.jpg" width="720" height="1080" alt="A guest receiving a certificate from the club president" loading="lazy"></figure><b data-cms="t07">Ceremonies and community events</b><span data-cms="t08">Steady, discreet coverage.</span></li>
-        <li style="--bg:url('images/ev-real-conference.jpg')"><figure><img data-cms-img="i03" src="images/ev-real-conference.jpg" width="1024" height="1536" alt="A club president presenting a certificate of appreciation on stage" loading="lazy"></figure><b data-cms="t09">Conferences and launches</b><span data-cms="t10">Stage, speakers, audience.</span></li>
-        <li style="--bg:url('images/ev-real-wide.jpg')"><figure><img data-cms-img="i04" src="images/ev-real-wide.jpg" width="736" height="736" alt="New members holding their certificates on the red carpet" loading="lazy"></figure><b data-cms="t11">Aerial footage</b><span data-cms="t12">Drone shots of the venue.</span></li>
-        <li style="--bg:url('images/ev-real-moving.jpg')"><figure><img data-cms-img="i05" src="images/ev-real-moving.jpg" width="736" height="1104" alt="A camera operator walking with the team between shots" loading="lazy"></figure><b data-cms="t13">Moving shots</b><span data-cms="t14">Gimbal shots on the move.</span></li>
-        <li style="--bg:url('images/ev-real-setup.jpg')"><figure><img data-cms-img="i06" src="images/ev-real-setup.jpg" width="676" height="1200" alt="An outreach tent set up with banners and testing kits" loading="lazy"></figure><b data-cms="t15">Studio and live set-ups</b><span data-cms="t16">Lighting and green screen.</span></li>
+      <h2 class="ph4-two">In the room <b>as it happens.</b></h2>
+      <div class="ph4-grid">
+        <figure><img src="images/ev-real-hero.jpg" alt="A Rotary member being pinned on stage during an evening ceremony" loading="lazy" decoding="async"><figcaption>Ceremony</figcaption></figure>
+        <figure><img src="images/aud-conferences.jpg" alt="A keynote speaker addressing a packed conference audience" loading="lazy" decoding="async"><figcaption>Keynote</figcaption></figure>
+        <figure><img src="images/ev-ceremony.jpg" alt="A tripod camera with field monitor framing an indoor ceremony" loading="lazy" decoding="async"><figcaption>Multi-Cam</figcaption></figure>
+        <figure><img src="images/mood-events-dinner.jpg" alt="Candlelit banquet tables set for an evening gala dinner" loading="lazy" decoding="async"><figcaption>Gala</figcaption></figure>
+        <figure><img src="images/work-events-outreach.jpg" alt="Medical and community staff welcoming guests under an outreach tent" loading="lazy" decoding="async"><figcaption>Outreach</figcaption></figure>
+        <figure><img src="images/ev-real-moving.jpg" alt="A camera operator walking with crew between field locations" loading="lazy" decoding="async"><figcaption>On the Move</figcaption></figure>
+        <figure><img src="images/ev-gimbal.jpg" alt="A videographer operating a handheld gimbal against an evening sky" loading="lazy" decoding="async"><figcaption>Motion</figcaption></figure>
+        <figure><img src="images/work-events-team.jpg" alt="Club leaders and guests posing together at a formal evening event" loading="lazy" decoding="async"><figcaption>Celebration</figcaption></figure>
+      </div>
+      <p class="ph4-center"><a class="ph4-btn ph4-line" href="#work">View more of our work &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="ph4-points ph4-dark">
+    <div class="wrap ph4-narrow">
+      <h2 class="ph4-two">More than <b>a recording.</b></h2>
+      <ul>
+        <li><h3>Multi-camera precision</h3><p>Wide room scale, tight speaker framing and candid crowd reactions captured simultaneously so nothing is missed.</p></li>
+        <li><h3>Broadcast-clean sound</h3><p>Direct feeds from the venue sound desk backed up by wireless and ambient mics so every speech stays crisp.</p></li>
+        <li><h3>Calm on the floor</h3><p>A coordinated crew that blends into your run of show, working seamlessly beside MCs, planners and photographers.</p></li>
+        <li><h3>Cut for every screen</h3><p>Widescreen masters for boardrooms and archives paired with vertical social reels ready while the buzz is fresh.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="ev-sec ev2-edit">
-    <div class="wrap ev2-editgrid">
-      <figure><img data-cms-img="i07" src="images/ev-edit.jpg" width="736" height="981" alt="A video editing timeline with scopes and clips open on a laptop." loading="lazy"></figure>
-      <div>
-        <p data-cms="t17" class="ev2-eyebrow">How it works</p>
-        <h2 data-cms="t18">From venue to feed</h2>
-        <ol class="ev2-steps">
-          <li><b data-cms="t19">Plan</b><span data-cms="t20">Agree the run of show and camera positions.</span></li>
-          <li><b data-cms="t21">Cover</b><span data-cms="t22">A small crew films the day.</span></li>
-          <li><b data-cms="t23">Edit</b><span data-cms="t24">A highlight film, full recording and social clips.</span></li>
-          <li><b data-cms="t25">Deliver</b><span data-cms="t26">Files ready for every screen and platform.</span></li>
-        </ol>
+  <section class="ev4-deliver">
+    <div class="wrap ph4-narrow">
+      <div class="ev4-head">
+        <h2 class="ph4-two">Built to replay <b>and share.</b></h2>
+        <p>Every event booking leaves you with a complete kit of edits—shaped for your guests, sponsors, archive and social feeds.</p>
+      </div>
+      <ol class="ev4-deliver-grid">
+        <li><div><span class="ev4-num">01</span><h3>Event Highlight Film</h3><p>The arc, atmosphere and standout moments of the day cut to music for your website, partners and next invitation.</p></div><span class="ph4-tag">2–4 min · 16:9</span></li>
+        <li><div><span class="ev4-num">02</span><h3>Full Programme Recording</h3><p>Every keynote, panel and ceremony from opening remarks to closing vote, synced cleanly to desk audio.</p></div><span class="ph4-tag">Full run · HD / 4K</span></li>
+        <li><div><span class="ev4-num">03</span><h3>Fast-Turnaround Reels</h3><p>Short vertical clips of key quotes, applause and behind-the-scenes movement delivered while people are still posting.</p></div><span class="ph4-tag">9:16 Vertical</span></li>
+        <li><div><span class="ev4-num">04</span><h3>Drone, Gimbal &amp; Archive</h3><p>Sweeping venue perspectives, smooth moving cutaways and one tidy download link sorted cleanly by edit.</p></div><span class="ph4-tag">Cloud Link</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ev4-setups ph4-dark">
+    <div class="wrap ph4-narrow">
+      <div class="ev4-head">
+        <h2 class="ph4-two">Scaled to fit <b>your room.</b></h2>
+        <p>Whether you are hosting an intimate ceremony or a multi-day summit across East Africa, we match the crew and kit to your programme.</p>
+      </div>
+      <ul class="ev4-tier-grid">
+        <li class="ev4-tier">
+          <div class="ev4-tier-top"><span class="ev4-tier-k">Setup 01</span></div>
+          <h3>Essential Coverage</h3>
+          <p>Focused, nimble filming for half-day ceremonies, workshops and intimate gatherings.</p>
+          <ul>
+            <li>1 lead cinematographer on gimbal &amp; tripod</li>
+            <li>Clean stage and ambient audio capture</li>
+            <li>2-minute highlight film + 2 vertical social clips</li>
+            <li>Delivered via organized cloud link</li>
+          </ul>
+          <button type="button" class="ph4-btn" data-brief="Event videography">Enquire about Essential</button>
+        </li>
+        <li class="ev4-tier ev4-tier-feat">
+          <div class="ev4-tier-top"><span class="ev4-tier-k">Setup 02</span><span class="ev4-pill">Most booked</span></div>
+          <h3>Multi-Cam Event</h3>
+          <p>Full-day multi-angle coverage built for conferences, launches, galas and weddings.</p>
+          <ul>
+            <li>2–3 cameras covering stage, crowd and movement</li>
+            <li>Direct sound-desk feed + backup recorders</li>
+            <li>Highlight film, full recording &amp; next-day teaser reels</li>
+            <li>Optional licensed drone coverage of the venue</li>
+          </ul>
+          <button type="button" class="ph4-btn ph4-fill" data-brief="Event videography">Enquire about Multi-Cam</button>
+        </li>
+        <li class="ev4-tier">
+          <div class="ev4-tier-top"><span class="ev4-tier-k">Setup 03</span></div>
+          <h3>Broadcast &amp; Live Stream</h3>
+          <p>Switched multi-camera production for hybrid summits, institutional ceremonies and live audiences.</p>
+          <ul>
+            <li>Multi-cam live vision mixing &amp; on-screen graphics</li>
+            <li>Broadcast-grade streaming to YouTube, Zoom or Facebook</li>
+            <li>Dedicated audio engineer &amp; studio lighting rig</li>
+            <li>Instant programme master plus post-event highlight kit</li>
+          </ul>
+          <button type="button" class="ph4-btn" data-brief="Event videography">Enquire about Broadcast</button>
+        </li>
+      </ul>
+      <div class="ev4-quote-bar">
+        <div>
+          <h3>Transparent, custom quotes</h3>
+          <p>Every quote is built around your run of show—no hidden fees. Five details shape the final plan:</p>
+          <ul class="ev4-factors">
+            <li>Event duration</li>
+            <li>Cameras &amp; crew size</li>
+            <li>Drone or live stream</li>
+            <li>Venue location</li>
+            <li>Edits &amp; turnaround</li>
+          </ul>
+        </div>
+        <div class="ev4-quote-act">
+          <button type="button" class="ph4-btn ph4-fill" data-brief="Event videography">Request a quote</button>
+          <button type="button" class="ph4-btn ev4-basket" data-add="events" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button>
+        </div>
       </div>
     </div>
   </section>
 
-<!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
+  <section class="ph4-process">
+    <div class="wrap ph4-narrow">
+      <h2 class="ph4-two">From run of show to <b>final cut.</b></h2>
+      <p>Four clear stages from your event date to your finished films. We plan backwards from your schedule so nothing is left to chance.</p>
+      <ol>
+        <li><h3>Scope</h3><span class="ph4-tag">Date &amp; run of show</span><p>Share your programme, venue and key moments. We map camera positions, audio sources and crew roles early.</p></li>
+        <li><h3>Recce</h3><span class="ph4-tag">Site &amp; sound check</span><p>We arrive ahead of doors to test lighting, lock in sound-desk feeds and align with your planner and MC.</p></li>
+        <li><h3>Capture</h3><span class="ph4-tag">Multi-cam coverage</span><p>Our crew tracks speeches, arrivals, crowd reactions and venue scale calmly as the day unfolds.</p></li>
+        <li><h3>Deliver</h3><span class="ph4-tag">Edits &amp; archive</span><p>Receive fast social teasers first, followed by your highlight film and full recording in one organized link.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ph4-intro ph4-people">
+    <div class="wrap ph4-narrow">
+      <figure class="ph4-quote"><img src="images/photo-event-hall.jpg" alt="A camera mounted on a tripod framing a brightly lit gala stage" loading="lazy" decoding="async"><figcaption>An event happens once. <b>Your film makes it last.</b></figcaption></figure>
+      <h2 class="ph4-two">The crew behind <b>the cameras.</b></h2>
+      <p>Directors, camera operators, sound recordists and editors who know how live rooms move—calm under pressure and ready when programmes shift on the fly.</p>
+      <a class="ph4-more" href="#/about">Read our story</a>
+    </div>
+  </section>
+
+  <section class="ph4-reviews ph4-dark">
+    <div class="wrap ph4-narrow">
+      <h2 class="ph4-two">Heard from <b>the venue.</b></h2>
+      <button type="button" class="ph4-btn ph4-fill" data-brief="Event videography">Leave a review</button>
+      <div class="ph4-rlist"><blockquote><p>Have we filmed your conference, ceremony or celebration? We would love to hear how the coverage went.</p></blockquote></div>
+    </div>
+  </section>
+
+  <section class="ev4-faq">
+    <div class="wrap ph4-narrow ev4-faq-wrap">
+      <div class="ev4-faq-head">
+        <h2 class="ph4-two">Questions before <b>you book.</b></h2>
+        <p>Everything planners usually ask before locking in a date. Need something specific? Message us directly.</p>
+        <a class="ph4-btn ph4-line" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question%20about%20event%20coverage." target="_blank" rel="noopener">Ask on WhatsApp &rarr;</a>
+      </div>
+      <div class="ev4-faq-list">
+        <details class="ev4-q" open><summary>Do you include drone and gimbal coverage?</summary><p>Yes. Aerial footage of the venue and smooth gimbal movement through the room can be included in your plan, subject to venue and airspace permissions.</p></details>
+        <details class="ev4-q"><summary>How fast can we get clips to post on social media?</summary><p>For conferences, launches and galas, we can deliver short vertical teasers within 24–48 hours while the momentum is still high, followed by your full highlight film and complete programme recording.</p></details>
+        <details class="ev4-q"><summary>How do you make sure speeches sound clear?</summary><p>We plug directly into the venue sound desk for clean keynote audio and run redundant backup recorders and wireless mics, so applause or room echo never swallows a speaker.</p></details>
+        <details class="ev4-q"><summary>Can you live stream our event at the same time?</summary><p>Yes. Our Broadcast &amp; Live Stream setup runs switched multi-camera feeds straight to YouTube, Zoom or Facebook while recording a clean local master for post-event edits.</p></details>
+        <details class="ev4-q"><summary>Do you travel outside Kampala for events?</summary><p>Yes. Our crew covers events across Uganda and East Africa, including Kenya and Tanzania. Share your date and venue and we will build travel straight into a clear quote.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ph4-end ph4-dark">
+    <div class="wrap ph4-narrow">
+      <h2 class="ph4-two">Have an event <b>coming up?</b></h2>
+      <p>Send us your date, venue and run of show. We will reply with a camera plan and a clear quote built around your day.</p>
+      <div class="ph4-btns">
+        <button type="button" class="ph4-btn ph4-fill" data-brief="Event videography">Book event coverage</button>
+        <a class="ph4-btn" href="#services">See all services</a>
+      </div>
+    </div>
+  </section>
+
 <div class="svx" data-svx-page="events">
-  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t27" class="eyebrow">Sample work</p><h2 data-cms="t28">Recent events.</h2></div>
-      <ul class="svx-work-grid" data-cms-skip></ul>
-    </div>
-  </section>
-  <!-- Who it's for, In pictures and Why work with us. Edited in Sanity (Service page wording). -->
-  <section class="svx-sec svx-light svx-aud" data-svx="audiences">
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t44" class="eyebrow">Who it’s for</p><h2 data-cms="t45">Events worth keeping.</h2></div>
-      <ul class="svx-aud-grid svx-rv" data-cms-skip><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/aud-real-conferences.jpg" alt="New members holding their certificates at a club ceremony" loading="lazy" decoding="async" onerror="this.remove()" width="900" height="1200"></figure><div class="svx-aud-tx"><span class="svx-aud-n">01</span><h3>Conferences and launches</h3><p>Speakers, panels, audience reactions and the moments in between.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/work-events-wedding.jpg" alt="A bride and groom laughing together" loading="lazy" decoding="async" onerror="this.remove()" width="1600" height="1060"></figure><div class="svx-aud-tx"><span class="svx-aud-n">02</span><h3>Weddings and celebrations</h3><p>The day as it happened, told in a film you will watch again.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/petals-1.jpg" alt="Schoolgirls celebrating with their new pads" loading="lazy" decoding="async" onerror="this.remove()" width="1200" height="800"></figure><div class="svx-aud-tx"><span class="svx-aud-n">03</span><h3>Schools and graduations</h3><p>Prize days, performances and ceremonies for families to share.</p></div></li></ul>
-    </div>
-  </section>
-  <section class="svx-sec svx-dark svx-why" data-svx="reasons">
-    <div class="wrap svx-why-grid">
-      <div class="svx-head svx-rv"><p data-cms="t48" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t49">Why work with us.</h2></div>
-      <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>One team, start to finish</h3><p>The people who plan your project are the ones who make it, so nothing gets lost along the way.</p></li><li><span class="svx-why-n">02</span><h3>Made for phones first</h3><p>Most people will see your work on a phone, often on slow data. We plan, frame and export for that.</p></li><li><span class="svx-why-n">03</span><h3>Clear quotes</h3><p>Every quote is built around your project, and you see what changes the price before you agree to anything.</p></li><li><span class="svx-why-n">04</span><h3>Planned around your date</h3><p>Tell us your deadline or event day and we plan backwards from it.</p></li></ol>
-    </div>
-  </section>
-  <section class="svx-sec svx-light svx-get">
-    <div class="wrap svx-get-grid">
-      <div class="svx-rv" data-svx="deliverables">
-        <p data-cms="t29" class="eyebrow">What you get</p>
-        <h2 data-cms="t30">What event coverage includes.</h2>
-        <ul class="svx-list" data-cms-skip><li>A highlight film of the day</li><li>The full recording</li><li>Short clips for social media</li><li>Drone and gimbal shots of the venue and the moments</li><li>Files ready for every screen and platform</li></ul><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Highlight film</h3><p>The best moments of the day in one short film.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Full recording</h3><p>Speeches and programme, start to finish.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Social clips</h3><p>Short vertical cuts to post while people are still talking about it.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Download link</h3><p>Everything in one place, sorted by edit.</p></li></ul></div>
-      </div>
-      <div class="svx-price svx-rv" data-svx="pricing">
-        <p data-cms="t31" class="eyebrow">Pricing</p>
-        <h3 data-cms="t32">How we price it</h3>
-        <p data-cms="t33" class="svx-price-text">Every quote is built around your event, so there is no fixed price list. These are the things that change it:</p>
-        <ul class="svx-factors" data-cms-skip><li>How long the event runs</li><li>How many cameras and crew it needs</li><li>Drone coverage</li><li>Where the venue is</li><li>Which edits you need, and how soon</li></ul>
-        <div class="cta-row"><button type="button" class="btn" data-brief="Event videography">Contact us</button><button type="button" class="btn ghost svx-add" data-add="events" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
-      </div>
-    </div>
-  </section>
-  <section class="svx-sec svx-light svx-faq" data-svx="faqs">
-    <div class="wrap svx-faq-grid">
-      <div class="svx-head svx-rv"><p data-cms="t35" class="eyebrow">Questions</p><h2 data-cms="t36">Before you book.</h2><p data-cms="t37" class="svx-faq-intro">Anything else, ask us on WhatsApp or by email.</p><a class="faq-wa" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-      <div class="svx-qs svx-rv" data-cms-skip><details class="svx-q"><summary>Do you film with drones?</summary><p>Yes. Aerial footage of the venue is part of what we cover, alongside gimbal shots on the move.</p></details><details class="svx-q"><summary>What do we get after the event?</summary><p>A highlight film, the full recording and social clips, with files ready for every screen and platform.</p></details><details class="svx-q"><summary>Do you travel for events?</summary><p>Yes. We work across East Africa, including Kenya and Tanzania. For projects elsewhere, send a brief and we’ll tell you what’s possible.</p></details></div>
-    </div>
-  </section>
   <section class="svx-sec svx-dark svx-related" data-svx="related">
     <div class="wrap">
       <div class="svx-head svx-rv"><p data-cms="t38" class="eyebrow">Related services</p><h2 data-cms="t39">Often booked together.</h2></div>
@@ -6167,13 +6693,6 @@ p { text-wrap: pretty; }
     </div>
   </section>
 </div>
-  <section class="ev-sec">
-    <div class="wrap cta-split">
-      <h2 data-cms="t40">Have an event coming up?</h2>
-      <p data-cms="t41" class="lede">Send us the date and venue.</p>
-      <div class="cta-row" style="margin-top:1.75rem"><button data-cms="t42" type="button" class="btn" data-brief="Event videography">Book event coverage</button><a data-cms="t43" class="btn ghost" href="#services">See all services</a></div>
-    </div>
-  </section>
 </section>
 <section class="svc-page" id="page-documentary-films" data-desc="Short and feature documentary films: research, filming and editing that let the people tell the story." data-title="Documentary films" hidden>
   <div class="dm-hero" style="--dm-bg:url(images/work-doc-crew.jpg)">
@@ -6274,105 +6793,265 @@ p { text-wrap: pretty; }
 </div>
 </section>
 <section class="svc-page" id="page-films" data-desc="Short films and feature films produced by Oeuvre Media, from the first idea to the final cut." data-title="Films" hidden>
-  <div class="fl-hero">
-    <div class="fl-stage" style="--fl-bg:url(images/work-film-bts-4.jpg)">
-    <div class="fl-screen" id="fl-screen" data-g="0" hidden></div>
-    <div class="wrap fl-hgrid">
-      <div class="fl-lock">
-        <p data-cms="t01" class="fl-kicker">Films</p>
-        <h1 data-cms="t02" class="fl-title">Film</h1>
-        <span class="fl-rule" aria-hidden="true"></span>
-        <p data-cms="t03" class="fl-tag">Tell your story</p>
-        <p class="fl-intro-p" data-cms="t46">By blending deep research, and intentional screenwriting with evocative cinematography and production, we produce compelling narrative films rooted in authentic human experiences.</p>
+  <!-- 1. Widescreen Anamorphic Cinema Hero -->
+  <div class="cin-hero">
+    <div class="cin-wrap">
+      <div class="cin-frame">
+        <img src="images/card-films-2.jpg" alt="A cinema camera on a dolly track filming two actors on a rainy lamp-lit street" loading="lazy" decoding="async">
+        <div class="cin-vf" aria-hidden="true"></div>
+        <div class="cin-frame-cap">
+          <p class="cin-eyebrow">Tell your story</p>
+          <h1>Cinema rooted in <span>real lives.</span></h1>
+        </div>
       </div>
-      <figure class="fl-stack fl-shot"><img data-cms-img="i01" src="images/work-film-bts-4.jpg" width="1080" height="720" alt="A camera crew filming two actors in costume on a night set" decoding="async" loading="lazy"></figure>
-      <div class="cta-row fl-actions"><button data-cms="t05" type="button" class="btn" data-brief="Films and documentaries">Contact us</button><a data-cms="t06" class="btn ghost" href="#services">See all services</a></div>
+      <div class="cin-hero-foot">
+        <p>By blending deep research and intentional screenwriting with evocative cinematography and production, we produce compelling narrative films rooted in authentic human experiences.</p>
+        <div class="cin-actions">
+          <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Start a film project</button>
+          <a class="cin-btn cin-ghost" href="#cin-cutroom" onclick="event.preventDefault();document.getElementById('cin-cutroom').scrollIntoView({behavior:'smooth'})">Enter the cutting room</a>
+        </div>
+      </div>
     </div>
   </div>
-    
-  </div>
-  <div class="fl-hero fl-hero-2"><div class="fl-feature" style="--ft-bg:url(images/work-film-bts-1.jpg)">
-      <img data-cms-img="i02" class="fl-bg" src="images/work-film-bts-1.jpg" alt="A crew member setting up a light on a dark set" width="1200" height="795" loading="lazy" decoding="async">
-      <div class="wrap fl-ctrl">
+
+  <!-- 2. Production Manifesto & Clapperboard Spec Slate -->
+  <section class="cin-manifesto">
+    <div class="cin-wrap cin-man-grid">
       <div>
-        <div class="fl-intro"><h2 data-cms="t07">Whether it’s captivating dramas, exhilarating thrillers, heartwarming comedies, or thought-provoking fictions, we thrive on the diversity of stories we tell.</h2></div>
-        <div class="fl-pills" id="fl-gen" role="group" aria-label="Genre">
-          <button type="button" aria-pressed="true">Drama</button><button type="button" aria-pressed="false">Thriller</button><button type="button" aria-pressed="false">Comedy</button>
-        </div>
-        <p class="lede" id="fl-cap" aria-live="polite"></p>
-        <div class="fl-pace" aria-hidden="true"><div class="fl-pace-top"><span>Pacing</span><span id="fl-pace-lab"></span></div><div class="fl-pace-bar" id="fl-pace"></div></div>
+        <p class="cin-eyebrow">The Studio Slate</p>
+        <p class="cin-man-lead">Whether it’s captivating dramas, exhilarating thrillers, heartwarming comedies, or thought-provoking fictions, we thrive on the diversity of stories we tell.</p>
+        <p class="cin-man-sub">From a single page treatment to a colour-graded theatrical master, our in-house producers, writers, cinematographers and editors carry every frame with patience and intent.</p>
       </div>
-      </div>
-    </div></div>
-  
-  <section class="fl-sec">
-    <div class="wrap">
-      <div class="fl-head">
-        <h2 data-cms="t08">Our process</h2>
-        <div class="fl-nav" role="group" aria-label="Browse the steps">
-          <button type="button" class="fl-btn" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" class="fl-btn" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <p data-cms="t09" class="lede">From concept, development to post-production, we meticulously oversee every aspect of the filmmaking process to ensure excellence and authenticity in our work.</p>
-      <div class="fl-reel">
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg><span class="fl-no">01</span><h3 data-cms="t10">Research and Development</h3><p data-cms="t11">Deep research and intentional screenwriting, rooted in real lives.</p></div></div>
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/></svg><span class="fl-no">02</span><h3 data-cms="t12">Preproduction</h3><p data-cms="t13">Casting, locations, schedule and a crew that knows the plan.</p></div></div>
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="6" y="14" width="26" height="20" rx="3"/><path d="M32 22l10-6v16l-10-6"/></svg><span class="fl-no">03</span><h3 data-cms="t14">Production</h3><p data-cms="t15">Evocative cinematography that brings the script to the screen.</p></div></div>
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><path d="M8 12l32 24M8 36l32-24"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="38" r="4"/></svg><span class="fl-no">04</span><h3 data-cms="t16">Post Production</h3><p data-cms="t17">A tight edit, with sound and colour finished.</p></div></div>
-        <div class="fl-cell"><div><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="3"/><path d="M21 15l10 6-10 6zM14 42h20"/></svg><span class="fl-no">05</span><h3 data-cms="t18">Deliverables</h3><p data-cms="t19">The film, trailer, posters and more, ready for its audience.</p></div></div>
-      </div>
-      <div class="fl-cta"><div><h3 data-cms="t20">Have a story? Let’s make it.</h3><p data-cms="t21">Tell us the idea and who it is for. We will come back with a plan and a price.</p></div><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button></div>
+      <ul class="cin-slate" aria-label="Film production specifications">
+        <li><span>Format 01</span><b>Short Films</b><small>0–30 min narrative cinema</small></li>
+        <li><span>Format 02</span><b>Feature Films</b><small>45–90 min + full release campaign</small></li>
+        <li><span>Pipeline</span><b>5-Act Craft</b><small>Script, prep, shoot, cut &amp; release</small></li>
+        <li><span>Delivery</span><b>Screen Ready</b><small>Festivals, cinema &amp; streaming</small></li>
+      </ul>
     </div>
   </section>
-  <section class="svx-sec svx-light svx-get">
-    <div class="wrap svx-get-grid">
-      <div class="svx-rv" data-svx="deliverables">
-        <p data-cms="t25" class="eyebrow">What you get</p>
-        <h2 data-cms="t26">Deliverables</h2>
-        <ul class="svx-list" data-cms-skip><li>Script development</li><li>Casting, locations and crew</li><li>The shoot</li><li>An edit with sound and colour finished</li><li>A film ready to screen</li></ul><div class="svx-pk" data-svx="packages"><ul class="svx-pk-grid" data-cms-skip><li class="svx-pk-card"><h3>Short Film</h3><ul><li>0-30mins movie</li><li>30 selected branded pictures</li><li>15-45sec Trailer</li><li>Graphics designed poster</li></ul></li><li class="svx-pk-card"><h3>Feature Film</h3><ul><li>45-90mins movie</li><li>30+ Selected branded pictures</li><li>15-90sec Trailer</li><li>2 different Graphics designed poster</li><li>5 Character individual posters</li><li>BTS compiled Video (10-30mins)</li><li>Social Media Campaign for 3 months</li><li>Pre-recorded Interviews for 6 main crew and cast</li></ul></li></ul></div><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Final cut</h3><p>A master file for screenings and festivals.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Trailer and teaser</h3><p>To build interest before the release.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Poster stills</h3><p>Frames and set photos for posters and press.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Online versions</h3><p>Files sized for YouTube, social media and streaming.</p></li></ul></div>
+
+  <!-- 3. Interactive Director's Monitor & Cutting Room -->
+  <section class="cin-cutroom cin-dark" id="cin-cutroom">
+    <div class="cin-wrap">
+      <div class="cin-cut-head">
+        <div>
+          <p class="cin-eyebrow">The Cutting Room</p>
+          <h2 class="cin-h2">Every genre moves to its own cut.</h2>
+        </div>
+        <p>Switch reels below to see how our framing, atmosphere and editing cadence shift from slow-burn drama to tight thriller suspense and sharp comedy.</p>
       </div>
-      <div class="svx-price svx-rv" data-svx="pricing">
-        <p data-cms="t27" class="eyebrow">Pricing</p>
-        <h3 data-cms="t28">How we price it</h3>
-        <p data-cms="t29" class="svx-price-text">Every quote is built around the film, so there is no fixed price list. These are the things that change it:</p>
-        <ul class="svx-factors" data-cms-skip><li>How long the film runs</li><li>Size of the cast and crew</li><li>Locations</li><li>Number of shoot days</li></ul>
-        <div class="cta-row"><button type="button" class="btn" data-brief="Films and documentaries">Contact us</button><button type="button" class="btn ghost svx-add" data-add="films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
+      <div class="cin-monitor">
+        <div class="cin-mon-bar">
+          <span class="cin-mon-scene" id="cin-scene">REEL 01 · DRAMA · INT. NIGHT · 24 FPS</span>
+          <div class="cin-tabs" id="cin-genres" role="group" aria-label="Select film genre">
+            <button type="button" aria-pressed="true">Drama</button>
+            <button type="button" aria-pressed="false">Thriller</button>
+            <button type="button" aria-pressed="false">Comedy</button>
+            <button type="button" aria-pressed="false">Fiction</button>
+          </div>
+        </div>
+        <div class="cin-mon-stage">
+          <figure class="cin-mon-fig">
+            <img id="cin-img" src="images/work-film-bts-1.jpg" alt="Crew shaping warm tungsten light on an interior drama set" loading="lazy" decoding="async">
+          </figure>
+          <div class="cin-mon-info">
+            <div>
+              <h3 id="cin-title">Captivating Dramas</h3>
+              <p id="cin-cap" aria-live="polite">A character wants something and the film makes us wait. The pace is slower, the camera holds on the face, and the feeling builds.</p>
+            </div>
+            <div class="cin-timeline" aria-hidden="true">
+              <div class="cin-tl-top"><span>Cut rhythm</span><span id="cin-pace-lab">Slow, patient cuts</span></div>
+              <div class="cin-tl-bar" id="cin-pace"></div>
+            </div>
+            <div class="cin-actions">
+              <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Pitch your story</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-<!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
+
+  <!-- 4. Widescreen Storyboard Contact Sheet (On Set) -->
+  <section class="cin-stills" id="cin-stills">
+    <div class="cin-wrap">
+      <div class="cin-stills-head">
+        <div>
+          <p class="cin-eyebrow">On Set · Contact Sheet</p>
+          <h2 class="cin-h2">Frames crafted on real sets.</h2>
+        </div>
+        <a class="cin-btn cin-outline-dark" href="#work">Watch our work &rarr;</a>
+      </div>
+      <div class="cin-mosaic">
+        <figure class="cin-shot cin-shot-lead"><img src="images/work-film-bts-6.jpg" alt="Night location film set with dolly track, overhead light tower and art props" loading="lazy" decoding="async"><figcaption><span>Take 01</span>Night Location &amp; Dolly</figcaption></figure>
+        <figure class="cin-shot cin-shot-side"><img src="images/work-film-bts-2.jpg" alt="Cinematographer operating a Sony cinema rig for a low-angle shot" loading="lazy" decoding="async"><figcaption><span>Take 02</span>Low-Angle Cinema Rig</figcaption></figure>
+        <figure class="cin-shot cin-shot-tri"><img src="images/work-film-bts-3.jpg" alt="Outdoor crew shaping golden-hour light with reflectors on set" loading="lazy" decoding="async"><figcaption><span>Take 03</span>Golden-Hour Location</figcaption></figure>
+        <figure class="cin-shot cin-shot-tri"><img src="images/work-film-bts-5.jpg" alt="Director monitoring live wireless video playback on a night shoot" loading="lazy" decoding="async"><figcaption><span>Take 04</span>Director’s Village</figcaption></figure>
+        <figure class="cin-shot cin-shot-tri"><img src="images/mood-film-edit.jpg" alt="Post-production editing suite with multi-track timeline and grading monitor" loading="lazy" decoding="async"><figcaption><span>Take 05</span>Edit, Sound &amp; Colour</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The 5-Act Production Call-Sheet Board -->
+  <section class="cin-pipe">
+    <div class="cin-wrap">
+      <div class="cin-pipe-head">
+        <div>
+          <p class="cin-eyebrow">Our Process</p>
+          <h2 class="cin-h2">Five acts from page to premiere.</h2>
+        </div>
+        <p>From concept, development to post-production, we meticulously oversee every aspect of the filmmaking process to ensure excellence and authenticity in our work.</p>
+      </div>
+      <ol class="cin-acts">
+        <li><span class="cin-act-k">Act 01 · Script</span><h3>Research &amp; Development</h3><p>Deep research and intentional screenwriting, rooted in real lives.</p></li>
+        <li><span class="cin-act-k">Act 02 · Prep</span><h3>Preproduction</h3><p>Casting, locations, schedule and a crew that knows the plan.</p></li>
+        <li><span class="cin-act-k">Act 03 · Shoot</span><h3>Production</h3><p>Evocative cinematography that brings the script to the screen.</p></li>
+        <li><span class="cin-act-k">Act 04 · Cut</span><h3>Post Production</h3><p>A tight edit, with sound and colour finished.</p></li>
+        <li><span class="cin-act-k">Act 05 · Release</span><h3>Deliverables</h3><p>The film, trailer, posters and more, ready for its audience.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Short Film vs Feature Film Production Dossier & Budget -->
+  <section class="cin-dossier">
+    <div class="cin-wrap">
+      <p class="cin-eyebrow">What You Get · Deliverables</p>
+      <h2 class="cin-h2">Short film or feature—finished to screen.</h2>
+      <div class="cin-dos-grid">
+        <article class="cin-sheet">
+          <div class="cin-sheet-top"><span class="cin-sheet-k">Format 01</span><span class="cin-sheet-badge">0–30 Mins</span></div>
+          <h3>Short Film</h3>
+          <p>Complete narrative production from script development, casting and locations to a finished festival-ready film.</p>
+          <ul>
+            <li>0–30 mins movie (sound &amp; colour finished)</li>
+            <li>30 selected branded pictures</li>
+            <li>15–45 sec trailer</li>
+            <li>Graphics-designed poster</li>
+            <li>Script development, casting, locations, crew &amp; shoot</li>
+          </ul>
+          <button type="button" class="cin-btn cin-darkbtn" data-brief="Films and documentaries">Commission a Short Film</button>
+        </article>
+        <article class="cin-sheet cin-sheet-feat">
+          <div class="cin-sheet-top"><span class="cin-sheet-k">Format 02</span><span class="cin-sheet-badge">45–90 Mins · Full Release</span></div>
+          <h3>Feature Film</h3>
+          <p>In-house full-length cinema production bundled with key art, behind-the-scenes documentary, cast interviews and a 3-month release push.</p>
+          <ul>
+            <li>45–90 mins movie</li>
+            <li>30+ selected branded pictures</li>
+            <li>15–90 sec trailer</li>
+            <li>2 different graphics-designed posters</li>
+            <li>5 character individual posters</li>
+            <li>BTS compiled video (10–30 mins)</li>
+            <li>Social media campaign for 3 months</li>
+            <li>Pre-recorded interviews for 6 main crew and cast</li>
+          </ul>
+          <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Commission a Feature Film</button>
+        </article>
+      </div>
+
+      <ul class="cin-specs" aria-label="Included release formats">
+        <li><b>Final cut</b><span>A master file for screenings and festivals.</span></li>
+        <li><b>Trailer and teaser</b><span>To build interest before the release.</span></li>
+        <li><b>Poster stills</b><span>Frames and set photos for posters and press.</span></li>
+        <li><b>Online versions</b><span>Files sized for YouTube, social media and streaming.</span></li>
+      </ul>
+
+      <div class="cin-budget">
+        <div>
+          <h3>How we price it</h3>
+          <p>Every quote is built around the film, so there is no fixed price list. These are the things that change it:</p>
+          <ul class="cin-budget-pills">
+            <li>How long the film runs</li>
+            <li>Size of the cast and crew</li>
+            <li>Locations</li>
+            <li>Number of shoot days</li>
+          </ul>
+        </div>
+        <div class="cin-actions">
+          <button type="button" class="cin-btn cin-darkbtn" data-brief="Films and documentaries">Contact us</button>
+          <button type="button" class="cin-btn cin-outline-dark" data-add="films" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Who Steps Onto Our Set -->
+  <section class="cin-who">
+    <div class="cin-wrap">
+      <p class="cin-eyebrow">Who It’s For</p>
+      <h2 class="cin-h2">For anyone with a story to film.</h2>
+      <ul class="cin-who-grid">
+        <li class="cin-who-card">
+          <figure><img src="images/work-film-night.jpg" alt="A night scene being lit and filmed on an outdoor set" loading="lazy" decoding="async"></figure>
+          <div class="cin-who-body"><span class="cin-who-n">01</span><h3>Writers and storytellers</h3><p>Take a script from the page to the screen with a full crew.</p></div>
+        </li>
+        <li class="cin-who-card">
+          <figure><img src="images/work-film-studio.jpg" alt="A crew filming a scene on a studio set" loading="lazy" decoding="async"></figure>
+          <div class="cin-who-body"><span class="cin-who-n">02</span><h3>Brands</h3><p>Short branded films people choose to watch.</p></div>
+        </li>
+        <li class="cin-who-card">
+          <figure><img src="images/mazoezi-2.jpg" alt="Students filming a scene with a camera on a tripod" loading="lazy" decoding="async"></figure>
+          <div class="cin-who-body"><span class="cin-who-n">03</span><h3>Schools and arts groups</h3><p>Productions that give young talent a real set.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Why Work With Us: Collaboration & Cinema Manifesto -->
+  <section class="cin-collab cin-dark">
+    <div class="cin-wrap cin-collab-grid">
+      <figure class="cin-chair">
+        <img src="images/films-set-chair.jpg" alt="A director's chair under a warm cinema spotlight" loading="lazy" decoding="async">
+        <figcaption><span>Oeuvre Media Cinema</span>Stories that resonate long after the credits roll.</figcaption>
+      </figure>
+      <div>
+        <p class="cin-eyebrow">Why Oeuvre Media</p>
+        <h2 class="cin-h2">Why work with us.</h2>
+        <ol class="cin-chapters">
+          <li><span>01 · Collaboration</span><p>Collaboration lies at the heart of our approach. We actively seek out partnerships with talented directors, actors, and crew members who share our vision and dedication to storytelling excellence. Together, we strive to elevate the art of cinema and make a meaningful impact on audiences worldwide.</p></li>
+          <li><span>02 · Purpose</span><p>At Oeuvre Media Company Limited, we believe in the power of storytelling to inspire, entertain, and provoke thought.</p></li>
+          <li><span>03 · Journey</span><p>Join us on our journey as we continue to create unforgettable cinematic experiences that resonate long after the credits roll.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Production FAQs (Press-Kit Hairline Accordion) -->
+  <section class="cin-faq">
+    <div class="cin-wrap cin-faq-grid">
+      <div class="cin-faq-head">
+        <p class="cin-eyebrow">Questions</p>
+        <h2 class="cin-h2">Before you book.</h2>
+        <p>Anything else, ask us on WhatsApp or by email.</p>
+        <a class="cin-btn cin-outline-dark" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question%20about%20film%20production." target="_blank" rel="noopener">Ask on WhatsApp &rarr;</a>
+      </div>
+      <div class="cin-faq-list">
+        <details class="cin-q" open><summary>Do you produce feature films?</summary><p>Yes. Short films and features follow the same road. A feature is developed and produced in-house, over a longer arc.</p></details>
+        <details class="cin-q"><summary>I have an idea but no script. Can you help?</summary><p>Yes. We start with one clear idea and who it is for, and the story is written and tested before a camera rolls.</p></details>
+        <details class="cin-q"><summary>How do I get a price?</summary><p>Contact us with what you need, a rough budget and your dates. A producer replies with a plan and a price. “Not sure yet” is a fine answer for the budget.</p></details>
+        <details class="cin-q"><summary>Can we co-produce or bring our own director and cast?</summary><p>Yes. Collaboration is central to our approach—we actively partner with directors, writers, actors and production teams who share our commitment to quality cinema.</p></details>
+        <details class="cin-q"><summary>Are finished films ready for festivals and streaming?</summary><p>Yes. You receive a finished screening master with sound and colour completed, alongside trailer cuts, poster stills and online versions sized for YouTube and streaming.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Closing Production Slate -->
+  <section class="cin-end">
+    <div class="cin-wrap">
+      <div class="cin-end-box">
+        <p class="cin-eyebrow">Production Enquiry · Oeuvre Media</p>
+        <h2 class="cin-h2">Have a story? Let’s make it.</h2>
+        <p>Tell us the idea and who it is for. We will come back with a plan and a price.</p>
+        <div class="cin-actions">
+          <button type="button" class="cin-btn cin-darkbtn" data-brief="Films and documentaries">Start a film project</button>
+          <a class="cin-btn cin-outline-dark" href="#services">See all services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <div class="svx" data-svx-page="films">
-  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t23" class="eyebrow">Sample work</p><h2 data-cms="t24">Recent films.</h2></div>
-      <ul class="svx-work-grid" data-cms-skip></ul>
-    </div>
-  </section>
-  <!-- Who it's for, In pictures and Why work with us. Edited in Sanity (Service page wording). -->
-  <section class="svx-sec svx-light svx-aud" data-svx="audiences">
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t36" class="eyebrow">Who it’s for</p><h2 data-cms="t37">For anyone with a story to film.</h2></div>
-      <ul class="svx-aud-grid svx-rv" data-cms-skip><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/work-film-night.jpg" alt="A night scene being lit and filmed on an outdoor set" loading="lazy" decoding="async" onerror="this.remove()" width="1600" height="739"></figure><div class="svx-aud-tx"><span class="svx-aud-n">01</span><h3>Writers and storytellers</h3><p>Take a script from the page to the screen with a full crew.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/work-film-studio.jpg" alt="A crew filming a scene on a studio set" loading="lazy" decoding="async" onerror="this.remove()" width="1600" height="739"></figure><div class="svx-aud-tx"><span class="svx-aud-n">02</span><h3>Brands</h3><p>Short branded films people choose to watch.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/mazoezi-2.jpg" alt="Students filming a scene with a camera on a tripod" loading="lazy" decoding="async" onerror="this.remove()" width="1086" height="1448"></figure><div class="svx-aud-tx"><span class="svx-aud-n">03</span><h3>Schools and arts groups</h3><p>Productions that give young talent a real set.</p></div></li></ul>
-    </div>
-  </section>
-  <section class="svx-sec svx-dark svx-why">
-    <div class="wrap svx-why-grid">
-      <div class="svx-head svx-rv"><p data-cms="t40" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t41">Why work with us</h2></div>
-            <div class="fl-why3 svx-rv">
-        <div><span class="svx-why-n">01</span><p data-cms="t47">Collaboration lies at the heart of our approach. We actively seek out partnerships with talented directors, actors, and crew members who share our vision and dedication to storytelling excellence. Together, we strive to elevate the art of cinema and make a meaningful impact on audiences worldwide.</p></div>
-        <div><span class="svx-why-n">02</span><p data-cms="t48">At Oeuvre Media Company Limited, we believe in the power of storytelling to inspire, entertain, and provoke thought.</p></div>
-        <div><span class="svx-why-n">03</span><p data-cms="t49">Join us on our journey as we continue to create unforgettable cinematic experiences that resonate long after the credits roll.</p></div>
-      </div>
-    </div>
-  </section>
-  
-  <section class="svx-sec svx-light svx-faq" data-svx="faqs">
-    <div class="wrap svx-faq-grid">
-      <div class="svx-head svx-rv"><p data-cms="t31" class="eyebrow">Questions</p><h2 data-cms="t32">Before you book.</h2><p data-cms="t33" class="svx-faq-intro">Anything else, ask us on WhatsApp or by email.</p><a class="faq-wa" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-      <div class="svx-qs svx-rv" data-cms-skip><details class="svx-q"><summary>Do you produce feature films?</summary><p>Yes. Short films and features follow the same road. A feature is developed and produced in-house, over a longer arc.</p></details><details class="svx-q"><summary>I have an idea but no script. Can you help?</summary><p>Yes. We start with one clear idea and who it is for, and the story is written and tested before a camera rolls.</p></details><details class="svx-q"><summary>How do I get a price?</summary><p>Contact us with what you need, a rough budget and your dates. A producer replies with a plan and a price. “Not sure yet” is a fine answer for the budget.</p></details></div>
-    </div>
-  </section>
   <section class="svx-sec svx-dark svx-related" data-svx="related">
     <div class="wrap">
       <div class="svx-head svx-rv"><p data-cms="t34" class="eyebrow">Related services</p><h2 data-cms="t35">Often booked together.</h2></div>
@@ -6672,96 +7351,143 @@ p { text-wrap: pretty; }
 <section class="svc-page" id="page-graphics-designing" data-desc="Logo design, brand identity and print from Oeuvre Media: business cards, flyers, banners and billboards, designed once and made to work at every size." data-title="Graphics designing" hidden>
 <div class="gx" id="gx">
 
-
-  <!-- 01 hero -->
-  <div class="gx-hero" id="gx-top" data-gx="gx-top">
-    <div class="gx-ruler gx-ruler-x" aria-hidden="true"></div>
-    <div class="gx-ruler gx-ruler-y" aria-hidden="true"></div>
-    <div class="gx-guide v" aria-hidden="true"></div>
-    <div class="gx-guide h" style="top:14%" aria-hidden="true"></div>
-    <div class="gx-fall" aria-hidden="true">
-      <i style="--w:150px;--h:190px;--x:58%;--y:8%;--r:12deg;--dl:0s"></i><i style="--w:90px;--h:120px;--x:74%;--y:46%;--r:-20deg;--dl:-2s"></i><i style="--w:210px;--h:150px;--x:84%;--y:14%;--r:38deg;--dl:-4s"></i><i style="--w:70px;--h:90px;--x:52%;--y:62%;--r:60deg;--dl:-6s"></i><i style="--w:130px;--h:100px;--x:68%;--y:74%;--r:-8deg;--dl:-3s"></i>
-    </div>
-    <div class="gx-shards" id="gx-shards" aria-hidden="true"></div>
-
-    <div class="gx-in gx-hero-grid">
-      <div>
-        <h1 class="gx-h1">Graphic design<span>that gets you</span><em>noticed.</em></h1>
-        <p data-cms="t01" class="gx-lede">Logos, brand identity and print, from a business card to a billboard.</p>
-        <div class="gx-cta">
-          <button data-cms="t02" type="button" class="gx-btn ghost" data-brief="Graphic design">Get a logo</button>
-          
-        </div>
-      </div>
-      <figure class="gx-poster" id="gx-poster">
-        <div class="gx-poster-in">
-          <img data-cms-img="i01" src="images/gd-toolbar.jpg" width="736" height="1041" alt="A hand holding a floating design toolbar, with the words Graphic design that defines your brand" decoding="async" loading="lazy">
-        </div>
-      </figure>
-    </div>
-    <p class="gx-coords gx-m" id="gx-coords" aria-hidden="true">x 0000 &middot; y 0000</p>
-  </div>
-
-  <!-- 02 logo lab -->
-  <div class="gx-sec gx-make" id="gx-make" data-gx="gx-make">
-    <div class="gx-in">
-      <div class="gx-sechead gx-rv">
-        <p data-cms="t37" class="gx-kind">Still graphics</p>
-        <h2 data-cms="t11" class="gx-h2">Everything with your name on it.</h2>
-      </div>
-      <div class="gx-mk gx-rv">
-        <div class="gx-list" id="gx-list" aria-label="Design and print work"></div>
-      </div>
-    </div>
-  </div>
-  <div class="gx-sec gx-motion" id="gx-motion" data-gx="gx-motion">
-    <div class="gx-in">
-      <div class="gx-sechead gx-rv">
-        <p data-cms="t38" class="gx-kind">Motion graphics</p>
-        <h2 data-cms="t39" class="gx-h2">Design that moves.</h2>
-        <p data-cms="t40" class="gx-sub">Animation for screens, social media and events.</p>
-      </div>
-      <div class="gx-mo-grid gx-rv">
-        <div class="gx-mo-stage" aria-hidden="true">
-          <div class="gx-mo-frame"><span class="gx-mo-bar"></span><span class="gx-mo-word"><i>Your</i> <i>Brand</i></span><span class="gx-mo-tag">Tagline here</span><span class="gx-mo-dot"></span></div>
-          <div class="gx-mo-time"><span></span></div>
-        </div>
-        <div class="gx-list" aria-label="Motion graphics work"><div class="gx-row"><span class="n">01</span><span class="t" data-cms="t41">Logo animations</span><span class="z" data-cms="t42">Intros · outros</span></div><div class="gx-row"><span class="n">02</span><span class="t" data-cms="t43">Animated social posts</span><span class="z" data-cms="t44">Reels · stories</span></div><div class="gx-row"><span class="n">03</span><span class="t" data-cms="t45">Titles and lower thirds</span><span class="z" data-cms="t46">For films and live events</span></div><div class="gx-row"><span class="n">04</span><span class="t" data-cms="t47">Explainer animations</span><span class="z" data-cms="t48">Products · ideas</span></div><div class="gx-row"><span class="n">05</span><span class="t" data-cms="t49">Animated adverts</span><span class="z" data-cms="t50">Social · screens</span></div><div class="gx-row"><span class="n">06</span><span class="t" data-cms="t51">Event screen graphics</span><span class="z" data-cms="t52">Stage · LED walls</span></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="gx-sec" id="gx-logo" data-gx="gx-logo">
-    <div class="gx-in">
-      <div class="gx-lab gx-rv">
-        <div class="gx-cardhead">
-          <h2 data-cms="t04" class="gx-h2">Watch a logo get built.</h2>
-          <p data-cms="t05" class="gx-sub">From a single spark to the finished mark.</p>
-        </div>
+  <!-- 1. Swiss Editorial Hero -->
+  <div class="gds-hero" id="gx-top">
+    <div class="gds-wrap">
+      <div class="gds-hero-grid">
         <div>
-          <div class="gx-stage gx-reveal" id="gx-stage">
-            <svg id="gx-svg" viewBox="0 0 520 340" style="display:none" aria-hidden="true"></svg>
-            <iframe id="gx-reveal" title="Oeuvre logo reveal animation" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+          <p class="gds-eyebrow"><span class="gds-cmyk-dots" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#FFFFFF"></i></span>Graphic Design</p>
+          <h1>Graphic design that gets you <span>noticed.</span></h1>
+          <p class="gds-hero-p">Logos, brand identity and print, from a business card to a billboard.</p>
+          <div class="gds-btns">
+            <button type="button" class="gds-btn gds-fill" data-brief="Graphic design">Get a logo</button>
+            <a class="gds-btn gds-ghost" href="#gds-disciplines" onclick="event.preventDefault();document.getElementById('gds-disciplines').scrollIntoView({behavior:'smooth'})">See what we design</a>
           </div>
         </div>
-
+        <figure class="gds-mount">
+          <img src="images/card-graphics-designing-2.jpg" alt="A graphic designer reviewing embossed stationery cards alongside geometric logo artwork and colour swatches" loading="lazy" decoding="async">
+        </figure>
       </div>
     </div>
   </div>
 
-  <!-- 03 scale -->
-  <div class="gx-note gx-note-dark">
-      <div class="gx-note-in">
-        <h2>A logo is only the start.</h2>
-        <p>Once the mark is right, we set its colours and type so your brand looks the same on a card, a poster or a screen.</p>
+  <!-- 2. Editorial Manifesto -->
+  <section class="gds-sec gds-white">
+    <div class="gds-wrap gds-intro-grid">
+      <div>
+        <p class="gds-eyebrow">Identity Philosophy</p>
+        <h2 class="gds-h2">A logo is only the start.</h2>
+      </div>
+      <p>Once the mark is right, we set its colours, typography and layout rules so your brand looks the same on a business card, a poster, a vehicle or a phone screen—whoever creates the next piece.</p>
+    </div>
+  </section>
+
+  <!-- 3. Eight-Discipline Studio Index -->
+  <section class="gds-sec gds-light" id="gds-disciplines">
+    <div class="gds-wrap">
+      <div class="gds-head">
+        <div>
+          <p class="gds-eyebrow">Still Graphics · Scope</p>
+          <h2 class="gds-h2">Everything with your name on it.</h2>
+        </div>
+        <p class="gds-lead">From your core brand mark to large-format outdoor campaigns, every piece is crafted inside one consistent visual system.</p>
+      </div>
+      <ol class="gds-disc-grid">
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">01</span><span class="gds-disc-z">Logo · palette · type</span></div>
+            <h3>Logos &amp; identity</h3>
+            <p>The mark, the colours and the lettering that make you recognisable, drawn so they work from a favicon to a wall.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Logo &amp; alternate lockups</li><li>Colour palette &amp; typefaces</li><li>Usage rules for your team</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">02</span><span class="gds-disc-z">The rulebook</span></div>
+            <h3>Brand guidelines</h3>
+            <p>A clear document that shows anyone how to use your brand correctly, so it looks the same whoever makes the next flyer.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Spacing &amp; minimum sizes</li><li>Colour &amp; type rules</li><li>Right &amp; wrong examples</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">03</span><span class="gds-disc-z">Small print</span></div>
+            <h3>Stationery &amp; cards</h3>
+            <p>The pieces people hold and keep, finished with precision because they are examined up close.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Business cards</li><li>Letterheads &amp; envelopes</li><li>ID cards &amp; badges</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">04</span><span class="gds-disc-z">A6 to A3</span></div>
+            <h3>Flyers &amp; brochures</h3>
+            <p>Printed pieces that explain an offer quickly and leave people knowing exactly what to do next.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Flyers &amp; handouts</li><li>Folded brochures &amp; menus</li><li>Reports &amp; programmes</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">05</span><span class="gds-disc-z">A3 to A0 &amp; signs</span></div>
+            <h3>Posters &amp; signage</h3>
+            <p>Bold and readable from across a street, making the one thing people must remember the hero of the layout.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Event &amp; campaign posters</li><li>Shop-front &amp; wall signs</li><li>Window &amp; wall graphics</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">06</span><span class="gds-disc-z">For events</span></div>
+            <h3>Banners &amp; roll-ups</h3>
+            <p>Tall, portable pieces that make a stand, a stage or a lobby unmistakably yours.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Roll-up stands</li><li>Flex banners</li><li>Event backdrops</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">07</span><span class="gds-disc-z">Up to 12 m wide</span></div>
+            <h3>Billboards</h3>
+            <p>Layouts engineered for the three-second read—few words, one strong visual and bold colour tested at thumbnail size first.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>Billboard artwork</li><li>Thumbnail legibility tests</li><li>Large-format press files</li></ul>
+        </li>
+        <li class="gds-disc-card">
+          <div>
+            <div class="gds-disc-top"><span class="gds-disc-n">08</span><span class="gds-disc-z">Shirts · stickers · vehicles</span></div>
+            <h3>Branding &amp; merchandise</h3>
+            <p>Your identity carried cleanly onto the everyday items people wear, stick and drive.</p>
+          </div>
+          <ul class="gds-disc-pts"><li>T-shirts, caps &amp; bags</li><li>Stickers &amp; labels</li><li>Vehicle branding</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Watch a Logo Get Built (Interactive Reveal) -->
+  <section class="gds-sec gds-dark" id="gds-reveal">
+    <div class="gds-wrap">
+      <div class="gds-head">
+        <div>
+          <p class="gds-eyebrow">Logo Craft</p>
+          <h2 class="gds-h2">Watch a logo get built.</h2>
+        </div>
+        <p class="gds-lead">From a single spark to the finished mark—clean geometry, balanced weight and unmistakable identity.</p>
+      </div>
+      <div class="gds-rev-stage">
+        <iframe id="gx-reveal" title="Oeuvre logo reveal animation" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
       </div>
     </div>
-    <div class="gx-sec gx-scale" id="gx-scale" data-gx="gx-scale">
-    <div class="gx-in">
-      <div class="gx-sechead gx-rv">
-        <h2 data-cms="t06" class="gx-h2">The same design, pocket to skyline.</h2>
-        <p data-cms="t07" class="gx-sub">Drag the slider.</p>
+  </section>
+
+  <!-- 5. Interactive Scale Lab: Pocket to Skyline -->
+  <section class="gds-sec gds-white" id="gx-scale">
+    <div class="gds-wrap">
+      <div class="gds-head">
+        <div>
+          <p class="gds-eyebrow">Interactive · Scale Check</p>
+          <h2 class="gds-h2">The same design, pocket to skyline.</h2>
+        </div>
+        <p class="gds-lead">Drag the slider or tap a format below to see how one disciplined identity scales from a 90 mm business card to a 12-metre highway billboard.</p>
       </div>
-      <div class="gx-rv">
+      <div class="gds-scale-box">
         <div class="gx-world" id="gx-world" role="img" aria-label="The same poster design shown at six real sizes, from a business card to a billboard, drawn to scale.">
           <div class="gx-ground" id="gx-ground"></div>
           <div class="gx-pole" id="gx-pole"></div>
@@ -6777,102 +7503,143 @@ p { text-wrap: pretty; }
             <div class="gx-ticks" id="gx-ticks"></div>
           </div>
           <div class="gx-info">
-            <h3 id="gx-i-name"></h3>
+            <h3 id="gx-i-name">Business card</h3>
+            <p class="gds-scale-note" id="gx-i-note">Fits in a palm. Everything is read up close, so the type can be small and the finish matters: edges, paper and ink.</p>
             <dl class="gx-facts">
-              <div><dt data-cms="t08">Size</dt><dd id="gx-f-size"></dd></div>
+              <div><dt>Size</dt><dd id="gx-f-size">90 &times; 55 mm</dd></div>
+              <div><dt>Reading distance</dt><dd id="gx-f-read">Arm’s length</dd></div>
+              <div><dt>Paper / stock</dt><dd id="gx-f-stock">350 gsm card stock</dd></div>
+              <div><dt>Resolution</dt><dd id="gx-f-dpi">300 dpi, tiny type stays sharp</dd></div>
             </dl>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 04 on press -->
-  <div class="gx-note gx-note-light">
-      <div class="gx-note-in">
-        <h2>Checked before it prints.</h2>
-        <p>A design that looks good on screen can still print badly. Sizes, edges and colours are checked before your files are handed over.</p>
-      </div>
-    </div>
-    <div class="gx-sec" id="gx-print" data-gx="gx-print">
-    <div class="gx-in">
-     <div class="gx-pgrid">
-      <figure class="gx-press gx-rv">
+  <!-- 6. Interactive Pre-Press Proofing Lab -->
+  <section class="gds-sec gds-light gds-press" id="gx-print">
+    <div class="gds-wrap gds-press-grid">
+      <figure class="gx-press">
         <div class="gx-press-fr" id="gx-sheet" data-bleed data-trim data-safe>
-          <img data-cms-img="i02" src="images/gd-large-format.jpg" width="736" height="736" alt="A wide-format printer pushing out a colourful floral print in a print shop" loading="lazy" decoding="async">
-          <span class="gx-sweep" aria-hidden="true"></span>
-          <span class="gx-cmyk" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#111"></i></span>
+          <div class="gds-proof" aria-label="Live print proof poster demonstrating bleed, trim, safe zone, crop marks and colour checks">
+            <div class="gds-proof-top"><span>Press Proof · 01</span><span>300 DPI · A2</span></div>
+            <div class="gds-proof-mid">
+              <h3>Your Brand Here.</h3>
+              <p>Crisp hierarchy, locked margins and press-safe colour built for real ink on real stock.</p>
+            </div>
+            <div class="gds-proof-bot"><span>Oeuvre Design Studio</span><span>Kampala · East Africa</span></div>
+          </div>
+          <span class="gx-cmyk" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#111111"></i></span>
           <i class="gx-ov bleed" aria-hidden="true"></i><i class="gx-ov trim" aria-hidden="true"></i><i class="gx-ov safe" aria-hidden="true"></i>
           <span class="gx-ov crops" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="gx-ov bars" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#111"></i><i style="background:#888"></i></span>
+          <span class="gx-ov bars" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#111111"></i><i style="background:#888888"></i></span>
         </div>
       </figure>
-      <div class="gx-pright gx-rv" style="--rd:.12s">
-        <div class="gx-phead">
-          <h2 data-cms="t09" class="gx-h2">Ready for the press, not just the screen.</h2>
-          <p data-cms="t10" class="gx-sub">Tick a check to see what it protects.</p>
-        </div>
+      <div>
+        <p class="gds-eyebrow">Interactive · Checked Before It Prints</p>
+        <h2 class="gds-h2">Ready for the press, not just the screen.</h2>
+        <p class="gds-lead" style="margin-top:.9rem">A design that looks good on screen can still print badly. Sizes, edges and colours are checked before your files are handed over—tick a check below to see what it protects.</p>
         <div class="gx-checks" id="gx-checks"></div>
       </div>
-     </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 05 what we make -->
-  
+  <!-- 7. Four-Stage Design Process -->
+  <section class="gds-sec gds-dark">
+    <div class="gds-wrap">
+      <div class="gds-head">
+        <div>
+          <p class="gds-eyebrow">How We Work</p>
+          <h2 class="gds-h2">From brief to print-ready files.</h2>
+        </div>
+        <p class="gds-lead">One studio team handles your brief from the first sketch to the final export, so nothing gets lost between strategy and press.</p>
+      </div>
+      <ol class="gds-steps">
+        <li><span>01 · Brief</span><h3>Discovery &amp; scope</h3><p>We align on your audience, where your brand will live and every print or screen size you need.</p></li>
+        <li><span>02 · Concept</span><h3>Direction &amp; mark</h3><p>We explore focused logo and visual directions tested in black-and-white first, then full colour.</p></li>
+        <li><span>03 · System</span><h3>Identity &amp; layouts</h3><p>Colours, typography, stationery, social templates and large-format layouts are refined together.</p></li>
+        <li><span>04 · Handover</span><h3>Press &amp; screen files</h3><p>You receive organized vector masters, print-ready PDFs with bleed and trim, plus your brand sheet.</p></li>
+      </ol>
+    </div>
+  </section>
 
-  <!-- 06 motion graphics. Wording is edited in Sanity (Service page wording > Graphic design). -->
-  
+  <!-- 8. Deliverables & Transparent Pricing -->
+  <section class="gds-sec gds-white">
+    <div class="gds-wrap">
+      <div class="gds-head">
+        <div>
+          <p class="gds-eyebrow">What You Get</p>
+          <h2 class="gds-h2">What a design project includes.</h2>
+        </div>
+        <p class="gds-lead">Organized, editable and press-ready files handed over cleanly so your brand looks consistent everywhere from day one.</p>
+      </div>
+      <div class="gds-del-top">
+        <figure class="gds-del-photo">
+          <img src="images/mood-graphics-desk.jpg" alt="A graphic design workstation with sketches, drawing tablet, swatches and layout monitor" loading="lazy" decoding="async">
+        </figure>
+        <ul class="gds-fmt-grid">
+          <li><span class="gds-fmt-k">Deliverable 01</span><h3>Logo files</h3><p>PNG, SVG and PDF versions prepared cleanly for both screen and print.</p></li>
+          <li><span class="gds-fmt-k">Deliverable 02</span><h3>A simple brand sheet</h3><p>Your exact colours, fonts and clear guidance on how to use your logo.</p></li>
+          <li><span class="gds-fmt-k">Deliverable 03</span><h3>Print-ready PDFs</h3><p>Set up with proper bleed, trim and CMYK profiles—the exact way printers ask for them.</p></li>
+          <li><span class="gds-fmt-k">Deliverable 04</span><h3>Social media templates</h3><p>Ready-made layouts so your team can keep every post sharp and consistent.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<!-- Added in Stage 3: sections that are the same on every service page. Wording and lists are edited in Sanity (Service page wording). -->
+  <!-- 9. Who It's For -->
+  <section class="gds-sec gds-light">
+    <div class="gds-wrap">
+      <div class="gds-head">
+        <div>
+          <p class="gds-eyebrow">Who It’s For</p>
+          <h2 class="gds-h2">Design for anyone building a brand.</h2>
+        </div>
+        <p class="gds-lead">Whether you are opening your first storefront, launching a startup or branding a major event, we build visuals that hold their ground.</p>
+      </div>
+      <ul class="gds-who-grid">
+        <li><span>01</span><h3>Businesses</h3><p>A logo and visual identity that works cleanly on a shop sign, a shirt, a card and a phone screen.</p></li>
+        <li><span>02</span><h3>Startups</h3><p>Pitch decks, product visuals, social kits and launch graphics built to earn trust from day one.</p></li>
+        <li><span>03</span><h3>Events &amp; celebrations</h3><p>Invitations, roll-up banners, programmes, badges and stage backdrops designed as one cohesive set.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Design FAQs -->
+  <section class="gds-sec gds-white">
+    <div class="gds-wrap gds-faq-grid">
+      <div class="gds-faq-head">
+        <p class="gds-eyebrow">Questions</p>
+        <h2 class="gds-h2">Before you book.</h2>
+        <p class="gds-lead">Anything else, ask us on WhatsApp or by email.</p>
+        <a class="gds-btn gds-line" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question%20about%20graphic%20design." target="_blank" rel="noopener">Ask on WhatsApp &rarr;</a>
+      </div>
+      <div class="gds-faq-list">
+        <details class="gds-q" open><summary>Will my design work in print?</summary><p>Yes. Every piece is prepared print-ready as well as screen-ready, with bleed, trim, safe areas and CMYK colour checked before handover.</p></details>
+        <details class="gds-q"><summary>Can you design for large formats like billboards?</summary><p>Yes—from a 90 mm business card to a 12-metre billboard, tested at thumbnail size and exported to printer specifications.</p></details>
+        <details class="gds-q"><summary>What file formats do I receive?</summary><p>You receive clean vector and raster masters (SVG, PNG and print-ready PDF), plus a simple brand sheet with your colours and fonts.</p></details>
+        <details class="gds-q"><summary>How do I get a price?</summary><p>Contact us with what you need, a rough budget and your dates. A producer replies with a plan and a price. “Not sure yet” is a fine answer for the budget.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Closing CTA -->
+  <section class="gds-sec gds-dark">
+    <div class="gds-wrap">
+      <div class="gds-end-box">
+        <p class="gds-eyebrow">Start a Design Project</p>
+        <h2>Make it big.</h2>
+        <p>Tell us what you are building—whether it is a single logo, a full brand identity or a print campaign ready for the street.</p>
+        <div class="gds-btns">
+          <button type="button" class="gds-btn gds-fill" data-brief="Graphic design">Start a design brief</button>
+          <a class="gds-btn gds-ghost" href="#services">See all services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <div class="svx" data-svx-page="graphics-designing">
-  <section class="svx-sec svx-dark svx-work" data-svx="work" hidden>
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t12" class="eyebrow">Sample work</p><h2 data-cms="t13">Recent design work.</h2></div>
-      <ul class="svx-work-grid" data-cms-skip></ul>
-    </div>
-  </section>
-  <!-- Who it's for, In pictures and Why work with us. Edited in Sanity (Service page wording). -->
-  <section class="svx-sec svx-light svx-aud" data-svx="audiences">
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t28" class="eyebrow">Who it’s for</p><h2 data-cms="t29">Design for anyone building a brand.</h2></div>
-      <ul class="svx-aud-grid svx-rv" data-cms-skip><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/aud-business.jpg" alt="A business owner smiling behind the counter of her shop" loading="lazy" decoding="async" onerror="this.remove()" width="870" height="580"></figure><div class="svx-aud-tx"><span class="svx-aud-n">01</span><h3>Businesses</h3><p>A logo and look that works on a sign, a shirt and a phone screen.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/aud-tech.jpg" alt="Two people coding together on a laptop" loading="lazy" decoding="async" onerror="this.remove()" width="870" height="580"></figure><div class="svx-aud-tx"><span class="svx-aud-n">02</span><h3>Startups</h3><p>Pitch decks, app visuals and launch graphics.</p></div></li><li class="svx-aud-card"><figure class="svx-aud-fig"><img src="images/aud-celebrations.jpg" alt="A bride on her wedding day" loading="lazy" decoding="async" onerror="this.remove()" width="290" height="580"></figure><div class="svx-aud-tx"><span class="svx-aud-n">03</span><h3>Events and celebrations</h3><p>Invitations, banners and stage backdrops.</p></div></li></ul>
-    </div>
-  </section>
-  <section class="svx-sec svx-dark svx-why" data-svx="reasons">
-    <div class="wrap svx-why-grid">
-      <div class="svx-head svx-rv"><p data-cms="t32" class="eyebrow">Why Oeuvre Media</p><h2 data-cms="t33">Why work with us.</h2></div>
-      <ol class="svx-why-list svx-rv" data-cms-skip><li><span class="svx-why-n">01</span><h3>One team, start to finish</h3><p>The people who plan your project are the ones who make it, so nothing gets lost along the way.</p></li><li><span class="svx-why-n">02</span><h3>Made for phones first</h3><p>Most people will see your work on a phone, often on slow data. We plan, frame and export for that.</p></li><li><span class="svx-why-n">03</span><h3>Clear quotes</h3><p>Every quote is built around your project, and you see what changes the price before you agree to anything.</p></li><li><span class="svx-why-n">04</span><h3>Planned around your date</h3><p>Tell us your deadline or event day and we plan backwards from it.</p></li></ol>
-    </div>
-  </section>
-  <section class="svx-sec svx-light svx-get">
-    <div class="wrap svx-get-grid">
-      <div class="svx-rv" data-svx="deliverables">
-        <p data-cms="t14" class="eyebrow">What you get</p>
-        <h2 data-cms="t15">What a design project includes.</h2>
-        <ul class="svx-list" data-cms-skip><li>Logos</li><li>Brand identity</li><li>Print and packaging</li><li>Social graphics</li><li>Files ready for print and for screens</li></ul><div class="svx-fmt-in" data-svx="formats"><ul class="svx-fmt-grid" data-cms-skip><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Logo files</h3><p>PNG, SVG and PDF versions for screen and print.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>A simple brand sheet</h3><p>Your colours, fonts and how to use the logo.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Print-ready PDFs</h3><p>Set up the way printers ask for them.</p></li><li><span class="svx-fmt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><h3>Social media templates</h3><p>Ready-made layouts to keep your posts consistent.</p></li></ul></div>
-      </div>
-      <div class="svx-price svx-rv" data-svx="pricing">
-        <p data-cms="t16" class="eyebrow">Pricing</p>
-        <h3 data-cms="t17">How we price it</h3>
-        <p data-cms="t18" class="svx-price-text">Every quote is built around your brief, so there is no fixed price list. These are the things that change it:</p>
-        <ul class="svx-factors" data-cms-skip><li>A logo on its own or a full identity</li><li>How many pieces you need</li><li>Print sizes, from a business card to a billboard</li></ul>
-        <div class="cta-row"><button type="button" class="btn" data-brief="Graphic design">Contact us</button><button type="button" class="btn ghost svx-add" data-add="graphics-designing" data-on="In your basket" data-off="Add to basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add to basket</span></button></div>
-      </div>
-    </div>
-  </section>
-  <section class="svx-sec svx-dark svx-process" data-svx="process" hidden>
-    <div class="wrap">
-      <div class="svx-head svx-rv"><p data-cms="t20" class="eyebrow">How we work</p><h2 data-cms="t21">From brief to delivery.</h2></div>
-      <ol class="svx-steps" data-cms-skip></ol>
-    </div>
-  </section>
-  <section class="svx-sec svx-light svx-faq" data-svx="faqs">
-    <div class="wrap svx-faq-grid">
-      <div class="svx-head svx-rv"><p data-cms="t22" class="eyebrow">Questions</p><h2 data-cms="t23">Before you book.</h2><p data-cms="t24" class="svx-faq-intro">Anything else, ask us on WhatsApp or by email.</p><a class="faq-wa" href="https://wa.me/256760215006?text=Hello%20Oeuvre%20Media%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-      <div class="svx-qs svx-rv" data-cms-skip><details class="svx-q"><summary>Will my design work in print?</summary><p>Yes. Work is prepared print-ready as well as screen-ready, with bleed, trim and safe areas checked.</p></details><details class="svx-q"><summary>Can you design for large formats like billboards?</summary><p>Yes, from a business card to a billboard.</p></details><details class="svx-q"><summary>How do I get a price?</summary><p>Contact us with what you need, a rough budget and your dates. A producer replies with a plan and a price. “Not sure yet” is a fine answer for the budget.</p></details></div>
-    </div>
-  </section>
   <section class="svx-sec svx-dark svx-related" data-svx="related">
     <div class="wrap">
       <div class="svx-head svx-rv"><p data-cms="t25" class="eyebrow">Related services</p><h2 data-cms="t26">Often booked together.</h2></div>
@@ -6880,12 +7647,6 @@ p { text-wrap: pretty; }
     </div>
   </section>
 </div>
-  <!-- 07 start -->
-  <div class="gx-sec gx-start" id="gx-start" data-gx="gx-start">
-    <div class="gx-in">
-      <h2 data-cms="t27" class="gx-big">Make it big.</h2>
-    </div>
-  </div>
 
 </div>
 <script type="text/plain" id="gx-reveal-src"><!doctype html>
@@ -11753,6 +12514,10 @@ document.querySelectorAll('.copy').forEach(function (btn) {
       cur = Math.max(0, Math.min(STOPS.length - 1, i)); var s = STOPS[cur];
       sl.value = cur; sl.style.setProperty('--pct', (cur / (STOPS.length - 1) * 100) + '%');
       $('gx-i-name').textContent = s.k; $('gx-f-size').textContent = s.sz;
+      if ($('gx-i-note')) $('gx-i-note').textContent = s.note;
+      if ($('gx-f-read')) $('gx-f-read').textContent = s.rd;
+      if ($('gx-f-stock')) $('gx-f-stock').textContent = s.st;
+      if ($('gx-f-dpi')) $('gx-f-dpi').textContent = s.dp;
       sl.setAttribute('aria-valuetext', s.k + ', ' + s.sz);
       [].forEach.call(ticks.children, function (b, n) { b.setAttribute('aria-current', String(n === cur)); });
       fit();
@@ -11805,6 +12570,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
       ['Branding & merchandise', 'Shirts \u00b7 stickers \u00b7 vehicles', 'Your identity on the things people wear, stick and drive.', ['T-shirts, caps and bags', 'Stickers and labels', 'Vehicle branding'], ['#2F6B3A', '#E8A317', '#F7EFD8']]
     ];
     var list = $('gx-list');
+    if (!list) return;
     IT.forEach(function (it, i) {
       var b = document.createElement('div'); b.className = 'gx-row';
       b.innerHTML = '<span class="n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="t">' + esc(it[0]) + '</span><span class="z">' + esc(it[1]) + '</span>';
@@ -13335,25 +14101,27 @@ document.querySelectorAll('.copy').forEach(function (btn) {
 })();
 </script>
 <script>
-/* Photography headings: the second half is shown in bold, also after the wording is changed in Sanity */
+/* Photography & Events headings: the second half is shown in bold, also after the wording is changed in Sanity */
 (function () {
   /* show approved client reviews from Sanity here too, once they load */
-  var source = document.getElementById('hm-q-track'), target = document.querySelector('#page-photography .ph4-rlist');
+  var source = document.getElementById('hm-q-track'), targets = document.querySelectorAll('#page-photography .ph4-rlist, #page-events .ph4-rlist');
   function copyReviews() {
     var reviews = document.getElementById('testimonials');
-    if (!source || !target || !reviews || reviews.hidden) return;
-    target.innerHTML = '';
-    source.querySelectorAll('.hm-q').forEach(function (review) {
-      var box = document.createElement('blockquote'), words = review.querySelector('blockquote p'), name = review.querySelector('.hm-q-who b');
-      if (!words || !name) return;
-      box.appendChild(words.cloneNode(true));
-      box.appendChild(name.cloneNode(true));
-      target.appendChild(box);
+    if (!source || !targets.length || !reviews || reviews.hidden) return;
+    targets.forEach(function (target) {
+      target.innerHTML = '';
+      source.querySelectorAll('.hm-q').forEach(function (review) {
+        var box = document.createElement('blockquote'), words = review.querySelector('blockquote p'), name = review.querySelector('.hm-q-who b');
+        if (!words || !name) return;
+        box.appendChild(words.cloneNode(true));
+        box.appendChild(name.cloneNode(true));
+        target.appendChild(box);
+      });
     });
   }
   copyReviews();
   if (source) new MutationObserver(function () { setTimeout(copyReviews, 0); }).observe(source, { childList: true });
-  document.querySelectorAll('#page-photography .ph4-two, #page-documentary-films .ph4-two').forEach(function (h) {
+  document.querySelectorAll('#page-photography .ph4-two, #page-events .ph4-two, #page-documentary-films .ph4-two').forEach(function (h) {
     function style() {
       if (h.querySelector('b')) return;
       var words = h.textContent.trim().split(/\s+/), cut = Math.floor(words.length / 2);
@@ -13365,6 +14133,45 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     style();
     new MutationObserver(style).observe(h, { childList: true });
   });
+})();
+/* Films page: interactive Director's Monitor & Cutting Room */
+(function () {
+  var group = document.getElementById('cin-genres'); if (!group) return;
+  var btns = [].slice.call(group.querySelectorAll('button'));
+  var img = document.getElementById('cin-img'), scene = document.getElementById('cin-scene');
+  var title = document.getElementById('cin-title'), cap = document.getElementById('cin-cap');
+  var paceEl = document.getElementById('cin-pace'), paceLab = document.getElementById('cin-pace-lab');
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var REELS = [
+    { scene: 'REEL 01 · DRAMA · INT. NIGHT · 24 FPS', title: 'Captivating Dramas', cap: 'A character wants something and the film makes us wait. The pace is slower, the camera holds on the face, and the feeling builds.', img: 'images/work-film-bts-1.jpg', alt: 'Crew shaping warm tungsten light on an interior drama set', lab: 'Slow, patient cuts', shots: [7, 5, 8, 4, 9, 6] },
+    { scene: 'REEL 02 · THRILLER · EXT. NIGHT · 24 FPS', title: 'Exhilarating Thrillers', cap: 'Tension rises, drops and rises higher. Every cut and shadow is timed to keep audiences leaning forward.', img: 'images/work-film-night.jpg', alt: 'A dramatic night exterior scene lit through a large overhead scrim', lab: 'Fast, tight cuts', shots: [2, 1, 3, 1, 1, 2, 1, 4, 1, 1, 2, 1, 3, 1, 1, 2] },
+    { scene: 'REEL 03 · COMEDY · STUDIO · 24 FPS', title: 'Heartwarming Comedies', cap: 'Setup and payoff, again and again. The edit is built around performance chemistry and timing down to the single frame.', img: 'images/work-film-studio.jpg', alt: 'Crew and director filming an actor in a brightly lit studio set', lab: 'Setup and payoff cuts', shots: [3, 1, 4, 2, 1, 3, 1, 2, 4, 1, 2, 3] },
+    { scene: 'REEL 04 · FICTION · EXT. DAY · 24 FPS', title: 'Thought-Provoking Fictions', cap: 'Original worlds and unforgettable visuals crafted with deliberate production design, evocative lenses and lasting resonance.', img: 'images/work-film-bts-4.jpg', alt: 'Camera operator filming costumed actresses on a stylized set', lab: 'Measured, atmospheric cuts', shots: [6, 3, 5, 7, 2, 6, 4] }
+  ];
+  var cur = 0, timer = 0, vis = false, hov = false;
+  function show(n) {
+    cur = n; var r = REELS[n]; if (!r) return;
+    btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
+    if (scene) scene.textContent = r.scene;
+    if (title) title.textContent = r.title;
+    if (cap) cap.textContent = r.cap;
+    if (img) { img.src = r.img; img.alt = r.alt; }
+    if (paceLab) paceLab.textContent = r.lab;
+    if (paceEl) {
+      var h = r.shots.map(function (v) { return '<i style="flex:' + v + '"></i>'; }).join('');
+      paceEl.innerHTML = '<div class="l">' + h + '</div><div class="l l1">' + h + '</div>';
+    }
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  function start() { stop(); if (rm || !vis || hov) return; timer = setInterval(function () { show((cur + 1) % REELS.length); }, 5000); }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); start(); }); });
+  var mon = group.closest('.cin-monitor');
+  if (mon) {
+    mon.addEventListener('mouseenter', function () { hov = true; stop(); });
+    mon.addEventListener('mouseleave', function () { hov = false; start(); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; start(); }).observe(mon); else { vis = true; start(); }
+  }
+  show(0);
 })();
 </script>
 </body>
