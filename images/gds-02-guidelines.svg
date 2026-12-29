@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Open brand guidelines rulebook spread showing typography, logo spacing and colour rules">
+  <defs>
+    <filter id="s2" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#041514" flood-opacity=".35"/>
+    </filter>
+    <linearGradient id="sp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#000" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#E8ECEE"/>
+  <!-- Hardcover backing -->
+  <g filter="url(#s2)">
+    <rect x="52" y="54" width="536" height="292" rx="8" fill="#093C3A"/>
+    <!-- Left & Right open pages -->
+    <rect x="64" y="64" width="256" height="272" rx="3" fill="#FFFFFF"/>
+    <rect x="320" y="64" width="256" height="272" rx="3" fill="#F9FAFA"/>
+    <rect x="306" y="64" width="28" height="272" fill="url(#sp)"/>
+  </g>
+  <!-- Left page: Typography & Brand Rules -->
+  <text x="88" y="96" font-family="system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#007A72">01 · TYPOGRAPHY</text>
+  <text x="88" y="170" font-family="system-ui, sans-serif" font-size="76" font-weight="800" fill="#121314" letter-spacing="-3">Aa</text>
+  <rect x="88" y="190" width="196" height="1" fill="#121314" opacity=".15"/>
+  <rect x="88" y="206" width="142" height="10" rx="2" fill="#121314"/>
+  <rect x="88" y="226" width="184" height="6" rx="2" fill="#5A6266" opacity=".55"/>
+  <rect x="88" y="240" width="166" height="6" rx="2" fill="#5A6266" opacity=".55"/>
+  <rect x="88" y="254" width="130" height="6" rx="2" fill="#5A6266" opacity=".55"/>
+  <!-- Colour rule bar on left bottom -->
+  <rect x="88" y="284" width="60" height="28" rx="4" fill="#093C3A"/>
+  <rect x="154" y="284" width="60" height="28" rx="4" fill="#1FE0D0"/>
+  <rect x="220" y="284" width="60" height="28" rx="4" fill="#121314"/>
+  <!-- Right page: Clearspace & Logo Grid -->
+  <text x="346" y="96" font-family="system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#007A72">02 · CLEARSPACE &amp; GRID</text>
+  <rect x="346" y="114" width="204" height="124" rx="6" fill="#093C3A"/>
+  <g stroke="#1FE0D0" stroke-opacity=".45" stroke-width="1" stroke-dasharray="3 3" fill="none">
+    <rect x="372" y="134" width="152" height="84"/>
+    <line x1="448" y1="114" x2="448" y2="238"/>
+    <line x1="346" y1="176" x2="550" y2="176"/>
+  </g>
+  <circle cx="430" cy="176" r="24" fill="#FFFFFF"/>
+  <circle cx="466" cy="176" r="24" fill="#1FE0D0"/>
+  <!-- Do / Don't mini badges -->
+  <rect x="346" y="254" width="96" height="58" rx="6" fill="#FFFFFF" stroke="#007A72" stroke-width="1.5"/>
+  <circle cx="364" cy="272" r="7" fill="#007A72"/>
+  <path d="M361 272l2 2 4-4" fill="none" stroke="#FFF" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="378" y="269" width="46" height="6" rx="2" fill="#121314"/>
+  <rect x="358" y="290" width="72" height="6" rx="2" fill="#121314" opacity=".2"/>
+  <rect x="454" y="254" width="96" height="58" rx="6" fill="#FFFFFF" stroke="#121314" stroke-opacity=".2"/>
+  <circle cx="472" cy="272" r="7" fill="#121314" opacity=".75"/>
+  <path d="M469 269l6 6m0-6l-6 6" fill="none" stroke="#FFF" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="486" y="269" width="46" height="6" rx="2" fill="#121314" opacity=".55"/>
+  <rect x="466" y="290" width="72" height="6" rx="2" fill="#121314" opacity=".18"/>
+</svg>

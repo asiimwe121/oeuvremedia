@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="12-metre highway billboard silhouetted against a twilight city skyline">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061D1C"/>
+      <stop offset=".68" stop-color="#0B423F"/>
+      <stop offset="1" stop-color="#135E5A"/>
+    </linearGradient>
+    <filter id="s7" x="-10%" y="-10%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#031110" flood-opacity=".55"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <!-- Subtle twilight skyline -->
+  <path d="M0 340h46v-44h34v44h28v-68h42v68h36v-36h48v36h186v-54h40v54h34v-82h46v82h34v-46h66v106H0z" fill="#041514" opacity=".82"/>
+  <!-- Highway deck -->
+  <rect x="0" y="340" width="640" height="60" fill="#03100F"/>
+  <rect x="30" y="368" width="54" height="4" rx="2" fill="#1FE0D0" opacity=".45"/>
+  <rect x="148" y="368" width="54" height="4" rx="2" fill="#1FE0D0" opacity=".45"/>
+  <rect x="266" y="368" width="54" height="4" rx="2" fill="#1FE0D0" opacity=".45"/>
+  <rect x="384" y="368" width="54" height="4" rx="2" fill="#1FE0D0" opacity=".45"/>
+  <rect x="502" y="368" width="54" height="4" rx="2" fill="#1FE0D0" opacity=".45"/>
+  <!-- Steel billboard pylon -->
+  <rect x="306" y="218" width="28" height="124" fill="#1C2626"/>
+  <rect x="314" y="218" width="6" height="124" fill="#324241"/>
+  <!-- Floodlight arm brackets -->
+  <rect x="150" y="220" width="4" height="14" fill="#8A9999"/>
+  <rect x="256" y="220" width="4" height="14" fill="#8A9999"/>
+  <rect x="380" y="220" width="4" height="14" fill="#8A9999"/>
+  <rect x="486" y="220" width="4" height="14" fill="#8A9999"/>
+  <!-- 12m wide billboard structure -->
+  <g filter="url(#s7)">
+    <rect x="66" y="64" width="508" height="158" rx="4" fill="#121314"/>
+    <rect x="76" y="74" width="488" height="138" fill="#FFFFFF"/>
+    <!-- Bold 3-second-read billboard layout -->
+    <rect x="76" y="74" width="190" height="138" fill="#093C3A"/>
+    <circle cx="171" cy="143" r="44" fill="#1FE0D0"/>
+    <circle cx="195" cy="143" r="24" fill="#06201E"/>
+    <rect x="294" y="102" width="224" height="24" rx="3" fill="#121314"/>
+    <rect x="294" y="138" width="168" height="24" rx="3" fill="#007A72"/>
+    <rect x="294" y="176" width="110" height="10" rx="2" fill="#121314" opacity=".4"/>
+  </g>
+  <!-- Dimension marker 12 M -->
+  <g stroke="#1FE0D0" stroke-width="1" opacity=".8">
+    <line x1="66" y1="42" x2="574" y2="42"/>
+    <line x1="66" y1="36" x2="66" y2="48"/>
+    <line x1="574" y1="36" x2="574" y2="48"/>
+  </g>
+  <rect x="278" y="32" width="84" height="20" fill="#061D1C"/>
+  <text x="320" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#1FE0D0">12 M × 3 M</text>
+</svg>

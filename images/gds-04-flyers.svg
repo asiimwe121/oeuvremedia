@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Tri-fold brochure and A5 flyer editorial print layouts">
+  <defs>
+    <filter id="s4" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#051918" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="#0D4542"/>
+  <!-- Subtle architectural diagonal accent -->
+  <polygon points="0,400 320,400 480,0 0,0" fill="#093C3A"/>
+  <!-- Tri-fold brochure (3 angled panels) -->
+  <g filter="url(#s4)">
+    <!-- Panel 1 (left) -->
+    <polygon points="68,94 188,72 188,314 68,336" fill="#FFFFFF"/>
+    <polygon points="84,116 172,100 172,188 84,204" fill="#1FE0D0"/>
+    <circle cx="128" cy="152" r="22" fill="#093C3A"/>
+    <rect x="86" y="226" width="74" height="8" rx="2" fill="#121314" transform="skewY(-10) translate(0,22)"/>
+    <rect x="86" y="244" width="64" height="5" rx="2" fill="#121314" opacity=".3" transform="skewY(-10) translate(0,22)"/>
+    <rect x="86" y="256" width="56" height="5" rx="2" fill="#121314" opacity=".3" transform="skewY(-10) translate(0,22)"/>
+    <!-- Panel 2 (center fold shadow) -->
+    <polygon points="188,72 308,94 308,336 188,314" fill="#EDF1F2"/>
+    <rect x="208" y="106" width="80" height="10" rx="2" fill="#093C3A" transform="skewY(10) translate(0,-34)"/>
+    <rect x="208" y="128" width="80" height="5" rx="2" fill="#121314" opacity=".28" transform="skewY(10) translate(0,-34)"/>
+    <rect x="208" y="140" width="72" height="5" rx="2" fill="#121314" opacity=".28" transform="skewY(10) translate(0,-34)"/>
+    <rect x="208" y="152" width="76" height="5" rx="2" fill="#121314" opacity=".28" transform="skewY(10) translate(0,-34)"/>
+    <polygon points="208,218 288,232 288,302 208,288" fill="#093C3A"/>
+    <!-- Panel 3 (right cover) -->
+    <polygon points="308,94 428,72 428,314 308,336" fill="#121314"/>
+    <circle cx="368" cy="166" r="36" fill="#1FE0D0"/>
+    <circle cx="368" cy="166" r="16" fill="#093C3A"/>
+    <rect x="330" y="252" width="76" height="9" rx="2" fill="#FFFFFF" transform="skewY(-10) translate(0,62)"/>
+    <rect x="330" y="270" width="52" height="5" rx="2" fill="#1FE0D0" transform="skewY(-10) translate(0,62)"/>
+  </g>
+  <!-- A5 Flyer stacked on right -->
+  <g filter="url(#s4)" transform="rotate(6 510 210)">
+    <rect x="444" y="92" width="136" height="224" rx="5" fill="#FFFFFF"/>
+    <rect x="444" y="92" width="136" height="108" rx="4" fill="#1FE0D0"/>
+    <path d="M444 200l136-46v46z" fill="#093C3A"/>
+    <rect x="460" y="218" width="96" height="10" rx="2" fill="#121314"/>
+    <rect x="460" y="238" width="84" height="6" rx="2" fill="#121314" opacity=".3"/>
+    <rect x="460" y="252" width="92" height="6" rx="2" fill="#121314" opacity=".3"/>
+    <rect x="460" y="280" width="66" height="20" rx="10" fill="#093C3A"/>
+  </g>
+</svg>

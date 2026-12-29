@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Framed campaign posters on a gallery wall beside architectural shopfront signage">
+  <defs>
+    <filter id="s5" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="#ECEFF1"/>
+  <!-- Architectural wall joints -->
+  <line x1="0" y1="316" x2="640" y2="316" stroke="#121314" stroke-opacity=".1"/>
+  <rect x="0" y="316" width="640" height="84" fill="#DFE4E7"/>
+  <!-- Poster 1 (A2 framed left) -->
+  <g filter="url(#s5)">
+    <rect x="64" y="54" width="166" height="230" fill="#121314"/>
+    <rect x="74" y="64" width="146" height="210" fill="#093C3A"/>
+    <circle cx="147" cy="144" r="46" fill="#1FE0D0"/>
+    <rect x="92" y="144" width="110" height="58" fill="#093C3A" opacity=".88"/>
+    <rect x="92" y="160" width="94" height="12" rx="2" fill="#FFFFFF"/>
+    <rect x="92" y="180" width="68" height="12" rx="2" fill="#1FE0D0"/>
+    <rect x="92" y="236" width="110" height="1" fill="#FFFFFF" opacity=".3"/>
+    <rect x="92" y="248" width="58" height="6" rx="2" fill="#FFFFFF" opacity=".75"/>
+  </g>
+  <!-- Poster 2 (A2 framed center) -->
+  <g filter="url(#s5)">
+    <rect x="254" y="54" width="166" height="230" fill="#121314"/>
+    <rect x="264" y="64" width="146" height="210" fill="#FFFFFF"/>
+    <rect x="278" y="78" width="118" height="106" fill="#121314"/>
+    <polygon points="278,184 396,78 396,184" fill="#007A72"/>
+    <circle cx="316" cy="116" r="18" fill="#1FE0D0"/>
+    <rect x="278" y="202" width="102" height="11" rx="2" fill="#121314"/>
+    <rect x="278" y="222" width="84" height="6" rx="2" fill="#121314" opacity=".35"/>
+    <rect x="278" y="236" width="66" height="6" rx="2" fill="#007A72"/>
+  </g>
+  <!-- Architectural mounted blade shop sign (right) -->
+  <rect x="462" y="112" width="18" height="12" fill="#121314"/>
+  <rect x="462" y="188" width="18" height="12" fill="#121314"/>
+  <rect x="454" y="88" width="10" height="136" rx="2" fill="#2A3033"/>
+  <g filter="url(#s5)">
+    <rect x="478" y="96" width="114" height="118" rx="6" fill="#093C3A"/>
+    <circle cx="523" cy="144" r="18" fill="#FFFFFF"/>
+    <circle cx="547" cy="144" r="18" fill="#1FE0D0" fill-opacity=".9"/>
+    <rect x="502" y="180" width="66" height="8" rx="2" fill="#FFFFFF"/>
+    <rect x="514" y="195" width="42" height="4" rx="2" fill="#1FE0D0"/>
+  </g>
+</svg>

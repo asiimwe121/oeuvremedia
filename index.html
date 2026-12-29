@@ -2927,17 +2927,18 @@ body.svc-boot .site-footer{display:none}
 #page-website-designing h1{font-size:clamp(2rem,3.7vw,3.3rem)}
 #page-website-designing h2{font-size:clamp(1.9rem,4.2vw,3.2rem)}
 #page-website-designing .wsx-eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 1.1rem;font:500 .74rem var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--w-mute)}
-#page-website-designing .wsx-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;--hh:clamp(560px,calc(100svh - 42px),860px);min-height:var(--hh);background:#093C3A;color:#FFFFFF}
-#page-website-designing .wsx-hgrid{width:100%;max-width:none;margin:0;padding-inline:clamp(1rem,4.4vw,5rem);display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);align-items:center;gap:0}
-#page-website-designing .wsx-hcopy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(1.5rem,4svh,2.5rem)}
-#page-website-designing .wsx-hero h1{max-width:none;margin:0;font-size:clamp(2.2rem,3.9vw,4.6rem);font-weight:700;line-height:1.02;letter-spacing:-.04em;color:#FFFFFF}
+#page-website-designing .wsx-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;--hh:min(86svh,760px);min-height:var(--hh);background:#093C3A;color:#FFFFFF}
+#page-website-designing .wsx-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,12,12,.82) 0%,rgba(5,12,12,.5) 46%,rgba(5,12,12,.1) 82%)}
+#page-website-designing .wsx-hgrid{width:100%;max-width:1240px;margin:0 auto;padding:clamp(3rem,8vw,5.5rem) clamp(1rem,4.4vw,4rem);display:block}
+#page-website-designing .wsx-hcopy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(1.5rem,4svh,2.5rem);max-width:40rem}
+#page-website-designing .wsx-hero h1{max-width:none;margin:0;font-size:clamp(2.2rem,4.4vw,4.5rem);font-weight:700;line-height:1.04;letter-spacing:-.04em;color:#FFFFFF;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 #page-website-designing .wsx-hero h1 .l{display:block;white-space:nowrap}
 #page-website-designing .wsx-hcta .cta-row{margin:0;justify-content:flex-start;flex-wrap:nowrap;gap:.9rem}
 #page-website-designing .wsx-hcta .btn.ghost{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.9)}
 #page-website-designing .wsx-hcta .btn.ghost:hover,#page-website-designing .wsx-hcta .btn.ghost:focus-visible{background:#FFFFFF;color:#0B0B0B;border-color:#FFFFFF}
-#page-website-designing .wsx-stage{position:relative;z-index:1;width:min(100%,calc(var(--hh)*1.06));justify-self:center;aspect-ratio:1/1}
-#page-website-designing .wsx-bgimg{position:absolute;left:50%;top:50%;width:100%;height:auto;aspect-ratio:1/1;max-width:none;transform:translate(-50%,-50%);display:block}
-@media (max-width:900px){#page-website-designing .wsx-hero{min-height:0;padding-block:2rem 0}#page-website-designing .wsx-hgrid{grid-template-columns:1fr;gap:1.5rem}#page-website-designing .wsx-hcopy{display:contents}#page-website-designing .wsx-hero h1{order:1}#page-website-designing .wsx-stage{order:2;margin-block:-11% -9%}#page-website-designing .wsx-hcta{order:3;padding-bottom:2rem}#page-website-designing .wsx-hero h1{font-size:clamp(2.2rem,10vw,3.4rem)}#page-website-designing .wsx-hero h1 .l{display:inline;white-space:normal}#page-website-designing .wsx-hcta .cta-row{flex-wrap:wrap}#page-website-designing .wsx-stage{width:100%}#page-website-designing .wsx-bgimg{width:100%}}
+#page-website-designing .wsx-stage{position:absolute;inset:0;z-index:-2;width:100%;height:100%;overflow:hidden;background:#071D1C}
+#page-website-designing .wsx-bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+@media (max-width:900px){#page-website-designing .wsx-hero{min-height:78svh;align-items:flex-end}#page-website-designing .wsx-hero::after{background:linear-gradient(0deg,#093C3A 0%,rgba(5,12,12,.68) 48%,rgba(5,12,12,.14) 85%)}#page-website-designing .wsx-hgrid{padding:2rem 16px 2.5rem}#page-website-designing .wsx-hero h1{font-size:clamp(2.2rem,10vw,3.4rem)}#page-website-designing .wsx-hero h1 .l{display:inline;white-space:normal}#page-website-designing .wsx-hcta .cta-row{flex-wrap:wrap}#page-website-designing .wsx-bgimg{object-position:60% 42%}}
 #page-website-designing #wsx-work{padding-top:clamp(1rem,2.5vw,2rem)}
 #page-website-designing .wsx-win{border-radius:0;overflow:hidden;background:#0D5551;border:1px solid var(--w-line);box-shadow:0 40px 90px -34px rgba(0,0,0,.95)}
 #page-website-designing .wsx-bar{display:flex;align-items:center;gap:.4rem;padding:.65rem .9rem;background:#0D5551}
@@ -4820,7 +4821,11 @@ body:not(.on-svc) #projects { padding-top: 0; }
 .hero.hs { position: relative; overflow: hidden; }
 .hs-word { position: absolute; left: 50%; bottom: -.3em; transform: translateX(-50%); z-index: 0; pointer-events: none; user-select: none; white-space: nowrap;
   font: 800 clamp(6rem, 22vw, 22rem)/1 var(--font-display); letter-spacing: -.04em; color: rgba(255,255,255,.05); mix-blend-mode: screen; }
-.hero.hs .hs-view, .hero.hs .hs-arrow, .hero.hs .hs-dots { position: relative; z-index: 1; }
+.hero.hs .hs-view { position: relative; z-index: 1; }
+.hero.hs .hs-arrow, .hero.hs .hs-dots { position: absolute; z-index: 6; }
+@media (min-width: 801px) {
+  body:not(.on-svc) .hero.hs .hs-slide { min-height: min(calc(100svh - 73px), 700px); padding-top: clamp(2rem, 4vw, 3.25rem); padding-bottom: clamp(3.75rem, 5vw, 4.5rem); }
+}
 @media (max-width: 860px) { .hs-word { display: none; } }
 
 /* ===== Quality pass (Unvibe rules): one block so it is easy to find and undo ===== */
@@ -5027,16 +5032,15 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 #services .sc-link:focus-visible { outline: 3px solid #1FE0D0; outline-offset: 2px; }
 #services .sc-fig { position: absolute; inset: 0; aspect-ratio: auto; }
 #services .sc-fig img { top: 0 !important; height: 100% !important; translate: none !important; }
-#services .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 28%, rgba(0,0,0,0) 56%); }
-#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .75rem 1rem; padding: 1.5rem; }
-#services .sc-t { position: static; grid-column: 1 / -1; font: 400 .74rem/1.3 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.82); }
-#services .sc-d { font: 400 1.15rem/1.4 var(--font-body); letter-spacing: 0; color: #FFFFFF !important; }
-#services .sc-btn { position: relative; line-height: 0; align-self: center; display: grid; place-items: center; width: 52px; height: 52px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; color: #08090A; font-size: 0; }
-#services .sc-btn::after { content: none; }
-#services .sc-btn > * { display: none; }
-#services .sc-btn::before { content: ""; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; }
-#services .sc-link:hover .sc-btn, #services .sc-link:focus-visible .sc-btn { background: #1FE0D0; color: #08090A; }
-@media (max-width: 560px) { #services .sc-d { font-size: 1.3rem; } #services .sc-body { padding: 1.5rem; } }
+#services .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.84) 0%, rgba(0,0,0,.48) 34%, rgba(0,0,0,0) 64%); }
+#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: end; gap: .6rem; padding: 1.5rem; }
+#services .sc-t { position: static; grid-column: auto; font: 600 .74rem/1.3 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #1FE0D0; }
+#services .sc-d { font: 400 1.08rem/1.4 var(--font-body); letter-spacing: 0; color: #FFFFFF !important; max-width: 28ch; }
+#services .sc-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; min-height: 40px; margin: .35rem 0 0; padding: .62rem 1.35rem; border: 0; border-radius: 999px; background: #FFFFFF; color: #08090A; font: 600 .75rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
+#services .sc-btn::before, #services .sc-btn::after { content: none; }
+#services .sc-btn > * { display: inline; }
+#services .sc-link:hover .sc-btn, #services .sc-link:focus-visible .sc-btn { background: #1FE0D0; color: #06201E; transform: translateY(-1px); }
+@media (max-width: 560px) { #services .sc-d { font-size: 1.15rem; } #services .sc-body { padding: 1.35rem; } }
 /* keep the person or laptop in view when the card crops the photo */
 #services .sc-link[href="#/documentary-films"] .sc-fig img { object-position: 68% 50%; }
 #services .sc-link[href="#/graphics-designing"] .sc-fig img { object-position: 58% 50%; }
@@ -5045,19 +5049,39 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 #services .sc-link[href="#/photography"] .sc-fig img { object-position: 52% 50%; }
 #services .sc-link[href="#/digital-content"] .sc-fig img { object-position: 66% 50%; }
 #services .sc-link[href="#/website-designing"] .sc-fig img { object-position: 58% 50%; }
-/* Home guide, shown where the questions used to be */
-.gd { background: #F2F4F5; color: #08090A; padding-block: var(--ds-section); }
-.gd-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.gd-head { display: grid; gap: 1.1rem; justify-items: start; position: sticky; top: 6rem; }
-.gd-head h2 { margin: 0; font: 600 clamp(1.7rem, 3vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -.03em; color: #08090A; }
-.gd-head p { margin: 0; line-height: 1.6; color: #45494C; }
-.gd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.gd-list li { padding: 1.4rem 1.5rem; background: #FFFFFF; border: 1px solid rgba(0,0,0,.1); border-radius: 1.25rem; }
-.gd-n { font: 600 .8rem/1 var(--font-body); letter-spacing: .2em; color: #007A72; }
-.gd-list h3 { margin: .45rem 0 .3rem; font: 600 clamp(1.05rem, 1.6vw, 1.3rem)/1.25 var(--font-display); letter-spacing: -.02em; color: #08090A; }
-.gd-list p { margin: 0; font-size: .98rem; line-height: 1.5; color: #45494C; }
-@media (max-width: 800px) { .gd-in { grid-template-columns: minmax(0, 1fr); } .gd-head { position: static; } }
-body.on-svc .gd { display: none; }
+/* Home general introduction band (sits between Hero and Services) */
+.hm-intro { background: #FFFFFF; color: #121314; padding-block: clamp(3rem, 6.5vw, 5rem); border-bottom: 1px solid rgba(0,0,0,.08); }
+.hm-intro-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.75rem, 5vw, 4.5rem); align-items: start; }
+.hm-intro-eyebrow { margin: 0 0 .85rem; font: 600 .74rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #007A72; }
+.hm-intro h2 { margin: 0; font: 700 clamp(1.75rem, 3.2vw, 2.65rem)/1.12 var(--font-display); letter-spacing: -.03em; color: #08090A; max-width: 18ch; }
+.hm-intro-copy { display: grid; gap: 1.5rem; }
+.hm-intro-copy p { margin: 0; font: 400 clamp(1.02rem, 1.35vw, 1.16rem)/1.65 var(--font-body); color: #3D4245; max-width: 58ch; }
+.hm-intro-facts { list-style: none; margin: 0; padding: 1.35rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 1.5rem; border-top: 1px solid rgba(0,0,0,.1); }
+.hm-intro-facts li { display: grid; gap: .3rem; align-content: start; }
+.hm-intro-facts strong { font: 700 1.05rem/1.2 var(--font-display); letter-spacing: -.015em; color: #093C3A; }
+.hm-intro-facts span { font: 400 .9rem/1.45 var(--font-body); color: #55595C; }
+.hm-intro-more { display: inline-flex; align-items: center; gap: .45rem; justify-self: start; margin-top: .25rem; padding-bottom: .25rem; border-bottom: 2px solid #007A72; font: 600 .82rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #093C3A; text-decoration: none; transition: color .2s ease, border-color .2s ease, gap .2s ease; }
+.hm-intro-more:hover, .hm-intro-more:focus-visible { color: #007A72; border-color: #1FE0D0; gap: .7rem; }
+@media (max-width: 860px) { .hm-intro-grid { grid-template-columns: minmax(0, 1fr); } .hm-intro h2 { max-width: none; } }
+@media (max-width: 600px) { .hm-intro-facts { grid-template-columns: minmax(0, 1fr); gap: .9rem; } }
+body.on-svc .hm-intro { display: none; }
+/* Home full-studio Oeuvre overview (replaces single-service film checklist) */
+.om-studio { background: #F2F4F5; color: #121314; padding-block: clamp(3rem, 6vw, 4.75rem); border-top: 1px solid rgba(0,0,0,.06); }
+.om-studio-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem clamp(2rem, 4vw, 3.5rem); align-items: center; margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+.om-studio-eyebrow { margin: 0 0 .65rem; font: 600 .74rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #007A72; }
+.om-studio-head h2 { margin: 0; font: 700 clamp(1.75rem, 3vw, 2.55rem)/1.12 var(--font-display); letter-spacing: -.03em; color: #08090A; max-width: 22ch; }
+.om-studio-head p { margin: 0; font: 400 1.02rem/1.6 var(--font-body); color: #45494C; }
+.om-pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.4rem); }
+.om-pillar { display: block; padding: clamp(1.5rem, 2.8vw, 2.1rem); background: #FFFFFF; border: 1px solid rgba(0,0,0,.08); border-radius: 1.25rem; transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
+.om-pillar:hover { border-color: rgba(0,122,114,.38); transform: translateY(-2px); box-shadow: 0 18px 36px -24px rgba(9,60,58,.28); }
+.om-pillar-k { display: inline-block; margin-bottom: .65rem; font: 600 .72rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: #007A72; }
+.om-pillar h3 { margin: 0 0 .55rem; font: 700 clamp(1.2rem, 1.9vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -.02em; color: #08090A; }
+.om-pillar p { margin: 0; font: 400 .98rem/1.6 var(--font-body); color: #4B5054; }
+@media (max-width: 820px) { .om-studio-head, .om-pillars { grid-template-columns: minmax(0, 1fr); } }
+body.on-svc .om-studio { display: none; }
+/* Who we are: companies worked with band */
+#page-about .ab-partners { order: 20; padding-block: clamp(1.5rem, 3.5vw, 2.5rem); background: #FFFFFF; border-block: 1px solid rgba(0,0,0,.08); }
+#page-about .ab-partners .partners { padding-block: 0; }
 /* the questions stay on the site but only open from the FAQs links */
 #faq.faq:not(.faq-open) { display: none; }
 /* Home videos: cards sit a little higher off the page */
@@ -5430,6 +5454,7 @@ body.on-svc .gd { display: none; }
 /* photography, events, films and graphics designing keep the order of their own designs */
 :is(#page-photography, #page-events) :is(.ph4-intro, .ph4-list, .ph4-work, .ph4-points, .ph4-process, .ph4-reviews, .ph4-end, .ev4-deliver, .ev4-setups, .ev4-faq) { order: 20; }
 #page-films :is(.cin-manifesto, .cin-cutroom, .cin-stills, .cin-pipe, .cin-dossier, .cin-who, .cin-collab, .cin-faq, .cin-end) { order: 20; }
+#page-digital-content .svx-aud { order: 65; border-top: 1px solid rgba(0,0,0,.08); }
 #page-graphics-designing :is(.gds-sec) { order: 20; }
 /* ===== Graphics Designing page: Swiss editorial design studio (gds-*) ===== */
 #page-graphics-designing { --gds-dark: #093C3A; --gds-ink: #121314; --gds-muted: #454B4F; --gds-cyan: #1FE0D0; --gds-teal: #007A72; --gds-paper: #F2F4F5; --gds-line: rgba(18,19,20,.12); }
@@ -5459,29 +5484,30 @@ body.on-svc .gd { display: none; }
 #page-graphics-designing .gds-btn[data-add][aria-pressed="true"] { background: var(--gds-cyan); border-color: var(--gds-cyan); color: #051E1C; }
 #page-graphics-designing .gds-btns { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 /* 1. Hero */
-#page-graphics-designing .gds-hero { background: var(--gds-dark); color: #FFFFFF; --gx-fg: #FFFFFF; padding: clamp(3rem, 7vw, 5.5rem) 0; }
-#page-graphics-designing .gds-hero-grid { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+#page-graphics-designing .gds-hero { background: var(--gds-dark); color: #FFFFFF; --gx-fg: #FFFFFF; padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+#page-graphics-designing .gds-hero-grid { display: grid; gap: clamp(1.5rem, 4vw, 2rem) clamp(2rem, 5vw, 5rem); align-items: center; }
 #page-graphics-designing .gds-hero h1 { margin: 0; font: 700 clamp(2.3rem, 5.2vw, 4.15rem)/1.05 var(--font-display); letter-spacing: -.035em; color: #FFFFFF; max-width: 13ch; }
 #page-graphics-designing .gds-hero h1 span { color: var(--gds-cyan); }
-#page-graphics-designing .gds-hero-p { margin: 1.25rem 0 0; max-width: 38ch; font-size: clamp(1.05rem, 1.35vw, 1.18rem); line-height: 1.65; color: rgba(255,255,255,.8); }
-#page-graphics-designing .gds-hero .gds-btns { margin-top: 2rem; }
+#page-graphics-designing .gds-hero-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .25rem; }
+#page-graphics-designing .gds-hero-btns .gds-btn { width: 100%; padding: .6rem .7rem; font-size: .72rem; line-height: 1.2; letter-spacing: .07em; text-align: center; }
 #page-graphics-designing .gds-mount { position: relative; margin: 0; padding: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); }
 #page-graphics-designing .gds-mount::before, #page-graphics-designing .gds-mount::after { content: ""; position: absolute; width: 18px; height: 18px; border: solid var(--gds-cyan); pointer-events: none; }
 #page-graphics-designing .gds-mount::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
 #page-graphics-designing .gds-mount::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
 #page-graphics-designing .gds-mount img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-/* 2. Editorial intro */
-#page-graphics-designing .gds-intro-grid { display: grid; gap: 1.5rem; align-items: start; }
-#page-graphics-designing .gds-intro-grid p { margin: 0; font-size: clamp(1.08rem, 1.5vw, 1.24rem); line-height: 1.72; color: #2D3235; }
 /* 3. 8-discipline studio index */
-#page-graphics-designing .gds-disc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-#page-graphics-designing .gds-disc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.55rem 1.65rem; background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 8px; transition: border-color .2s ease, transform .2s ease; }
-#page-graphics-designing .gds-disc-card:hover { border-color: var(--gds-teal); transform: translateY(-2px); }
+#page-graphics-designing .gds-disc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+#page-graphics-designing .gds-disc-card { display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 10px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+#page-graphics-designing .gds-disc-card:hover { border-color: var(--gds-teal); transform: translateY(-3px); box-shadow: 0 20px 40px -28px rgba(9,60,58,.35); }
+#page-graphics-designing .gds-disc-fig { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--gds-line); background: #093C3A; }
+#page-graphics-designing .gds-disc-fig img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+#page-graphics-designing .gds-disc-card:hover .gds-disc-fig img { transform: scale(1.03); }
+#page-graphics-designing .gds-disc-body { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; flex: 1; padding: 1.45rem 1.6rem 1.55rem; }
 #page-graphics-designing .gds-disc-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
 #page-graphics-designing .gds-disc-n { font: 600 .74rem/1 var(--font-body); letter-spacing: .16em; color: var(--gds-teal); }
 #page-graphics-designing .gds-disc-z { padding: .3rem .65rem; border-radius: 4px; background: var(--gds-paper); font: 600 .68rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #394044; }
 #page-graphics-designing .gds-disc-card h3 { margin: 0 0 .5rem; font: 600 1.22rem/1.25 var(--font-display); color: var(--gds-ink); }
-#page-graphics-designing .gds-disc-card > div > p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--gds-muted); }
+#page-graphics-designing .gds-disc-body > div > p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--gds-muted); }
 #page-graphics-designing .gds-disc-pts { list-style: none; margin: 0; padding: .9rem 0 0; border-top: 1px solid rgba(0,0,0,.08); display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
 #page-graphics-designing .gds-disc-pts li { position: relative; padding-left: .85rem; font-size: .86rem; font-weight: 500; color: #262B2E; }
 #page-graphics-designing .gds-disc-pts li::before { content: ""; position: absolute; left: 0; top: .52em; width: 5px; height: 5px; border-radius: 50%; background: var(--gds-teal); }
@@ -5489,42 +5515,51 @@ body.on-svc .gd { display: none; }
 #page-graphics-designing .gds-rev-stage { position: relative; aspect-ratio: 16 / 9; min-height: 320px; max-height: 620px; width: 100%; border: 1px solid rgba(255,255,255,.18); background: #05090A; overflow: hidden; }
 #page-graphics-designing .gds-rev-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .45s ease; }
 #page-graphics-designing .gds-rev-stage iframe.is-ready { opacity: 1; }
-/* 5. Interactive Scale Lab (clean light housing) */
-#page-graphics-designing .gds-scale-box { border: 1px solid var(--gds-line); background: var(--gds-paper); padding: clamp(1rem, 2.5vw, 1.75rem); }
-#page-graphics-designing .gds-scale-box .gx-world { background: #072625; border: 1px solid rgba(0,0,0,.14); height: clamp(290px, 34vw, 410px); }
-#page-graphics-designing .gds-scale-box .gx-read { color: rgba(255,255,255,.78); font: 600 .72rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
-#page-graphics-designing .gds-scale-box .gx-dim { color: var(--gds-cyan); font-size: .74rem; }
+/* 5. Interactive Scale Lab (side-by-side studio cockpit so stage + live readout stay on one screen) */
+#page-graphics-designing .gds-scale-sec { padding-block: clamp(2.5rem, 5vw, 4rem); }
+#page-graphics-designing .gds-scale-sec .gds-head { margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem); }
+#page-graphics-designing .gds-scale-box { display: grid; gap: 1.25rem; border: 1px solid var(--gds-line); border-radius: 10px; background: var(--gds-paper); padding: clamp(.9rem, 2vw, 1.4rem); }
+#page-graphics-designing .gds-scale-stage { display: flex; flex-direction: column; gap: .95rem; min-width: 0; }
+#page-graphics-designing .gds-scale-box .gx-world { background: #072625; border: 1px solid rgba(0,0,0,.14); border-radius: 6px; height: clamp(220px, 34vh, 340px); }
+#page-graphics-designing .gds-scale-box .gx-read { color: rgba(255,255,255,.78); font: 600 .7rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+#page-graphics-designing .gds-scale-box .gx-dim { color: var(--gds-cyan); font-size: .72rem; }
 #page-graphics-designing .gds-scale-box .gx-dim span { background: #072625; color: var(--gds-cyan); font-weight: 600; }
-#page-graphics-designing .gds-scale-box .gx-human b { color: var(--gds-cyan); font-size: .74rem; font-weight: 600; }
-#page-graphics-designing .gds-scale-box .gx-ctl { margin-top: 1.5rem; display: grid; gap: 1.5rem; align-items: start; }
+#page-graphics-designing .gds-scale-box .gx-human b { color: var(--gds-cyan); font-size: .72rem; font-weight: 600; }
+#page-graphics-designing .gds-scale-ctrl { padding-inline: .15rem; }
+#page-graphics-designing .gds-scale-box .gx-range { margin: 0; height: 28px; }
 #page-graphics-designing .gds-scale-box .gx-range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--gds-teal) var(--pct, 0%), rgba(18,19,20,.18) var(--pct, 0%)); height: 6px; border-radius: 999px; }
 #page-graphics-designing .gds-scale-box .gx-range::-moz-range-track { background: rgba(18,19,20,.18); height: 6px; border-radius: 999px; }
 #page-graphics-designing .gds-scale-box .gx-range::-moz-range-progress { background: var(--gds-teal); height: 6px; border-radius: 999px; }
-#page-graphics-designing .gds-scale-box .gx-range::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--gds-dark); border: 3px solid #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.28); }
-#page-graphics-designing .gds-scale-box .gx-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--gds-dark); border: 3px solid #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.28); }
-#page-graphics-designing .gds-scale-box .gx-ticks button { color: #596066; border-top-color: rgba(18,19,20,.16); font-weight: 600; }
+#page-graphics-designing .gds-scale-box .gx-range::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--gds-dark); border: 3px solid #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.28); }
+#page-graphics-designing .gds-scale-box .gx-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--gds-dark); border: 3px solid #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.28); }
+#page-graphics-designing .gds-scale-box .gx-ticks { margin-top: .25rem; }
+#page-graphics-designing .gds-scale-box .gx-ticks button { color: #596066; border-top-color: rgba(18,19,20,.16); font-weight: 600; padding: .4rem .1rem; }
 #page-graphics-designing .gds-scale-box .gx-ticks button[aria-current="true"] { color: var(--gds-ink); border-top-color: var(--gds-teal); }
 #page-graphics-designing .gds-scale-box .gx-ticks button:hover { color: var(--gds-ink); }
-#page-graphics-designing .gds-scale-box .gx-info h3 { margin: 0; font: 600 clamp(1.35rem, 2.3vw, 1.85rem)/1.15 var(--font-display); color: var(--gds-ink); }
-#page-graphics-designing .gds-scale-note { margin: .65rem 0 0; font-size: .95rem; line-height: 1.6; color: var(--gds-muted); }
-#page-graphics-designing .gds-scale-box .gx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1.1rem; }
-#page-graphics-designing .gds-scale-box .gx-facts div { background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 6px; padding: .8rem .95rem; }
-#page-graphics-designing .gds-scale-box .gx-facts dt { color: var(--gds-teal); font: 600 .66rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
-#page-graphics-designing .gds-scale-box .gx-facts dd { margin: .3rem 0 0; font-weight: 600; font-size: .92rem; color: var(--gds-ink); }
+#page-graphics-designing .gds-scale-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: clamp(1.1rem, 2.2vw, 1.5rem); background: #FFFFFF; border: 1px solid var(--gds-line); border-radius: 8px; }
+#page-graphics-designing .gds-scale-k { display: block; margin: 0 0 .4rem; font: 600 .68rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--gds-teal); }
+#page-graphics-designing .gds-scale-panel h3 { margin: 0; font: 600 clamp(1.3rem, 2.1vw, 1.75rem)/1.15 var(--font-display); color: var(--gds-ink); }
+#page-graphics-designing .gds-scale-note { margin: .6rem 0 0; font-size: .92rem; line-height: 1.58; color: var(--gds-muted); }
+#page-graphics-designing .gds-scale-box .gx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 0; }
+#page-graphics-designing .gds-scale-box .gx-facts div { background: var(--gds-paper); border: 1px solid var(--gds-line); border-radius: 6px; padding: .7rem .85rem; }
+#page-graphics-designing .gds-scale-box .gx-facts dt { color: var(--gds-teal); font: 600 .64rem/1 var(--font-body); letter-spacing: .13em; text-transform: uppercase; }
+#page-graphics-designing .gds-scale-box .gx-facts dd { margin: .28rem 0 0; font-weight: 600; font-size: .88rem; line-height: 1.3; color: var(--gds-ink); }
 /* 6. Interactive Pre-Press Proofing Lab (custom vector poster proof, zero watermarks) */
 #page-graphics-designing .gds-press-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 #page-graphics-designing .gds-press .gx-press { margin: 0; }
 #page-graphics-designing .gds-press .gx-press-fr { position: relative; aspect-ratio: 4 / 5; background: #093C3A; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(0,0,0,.45); }
-#page-graphics-designing .gds-proof { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2rem, 5vw, 3.25rem); background: #093C3A; color: #FFFFFF; --gx-fg: #FFFFFF; transition: filter .3s ease; }
-#page-graphics-designing .gds-proof::before { content: ""; position: absolute; right: -14%; top: 14%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: #1FE0D0; opacity: .92; pointer-events: none; }
-#page-graphics-designing .gds-proof::after { content: ""; position: absolute; left: 10%; bottom: 18%; width: 42%; aspect-ratio: 1; border: 14px solid #FFFFFF; opacity: .22; pointer-events: none; }
+#page-graphics-designing .gds-proof { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 15.5% 15.5%; background: #093C3A; color: #FFFFFF; --gx-fg: #FFFFFF; transition: filter .3s ease; }
+#page-graphics-designing .gds-proof::before { content: ""; position: absolute; right: -18%; top: 18%; width: 56%; aspect-ratio: 1; border-radius: 50%; background: #1FE0D0; opacity: .88; pointer-events: none; }
+#page-graphics-designing .gds-proof::after { content: ""; position: absolute; right: 16%; bottom: 18%; width: 28%; aspect-ratio: 1; border: 10px solid #FFFFFF; opacity: .12; pointer-events: none; }
 #page-graphics-designing .gds-proof-top, #page-graphics-designing .gds-proof-mid, #page-graphics-designing .gds-proof-bot { position: relative; z-index: 1; }
-#page-graphics-designing .gds-proof-top { display: flex; justify-content: space-between; align-items: center; font: 600 .68rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.78); }
-#page-graphics-designing .gds-proof-mid h3 { margin: 0; font: 700 clamp(1.9rem, 4vw, 3rem)/1.02 var(--font-display); letter-spacing: -.04em; color: #FFFFFF; max-width: 9ch; }
-#page-graphics-designing .gds-proof-mid p { margin: .85rem 0 0; font: 500 .88rem/1.5 var(--font-body); color: rgba(255,255,255,.85); max-width: 26ch; }
-#page-graphics-designing .gds-proof-bot { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.28); font: 600 .68rem/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+#page-graphics-designing .gds-proof-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: 600 clamp(.56rem, 1vw, .68rem)/1 var(--font-body); letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.78); white-space: nowrap; }
+#page-graphics-designing .gds-proof-mid { margin-block: auto; padding-block: 1rem; }
+#page-graphics-designing .gds-proof-mid h3 { margin: 0; font: 700 clamp(1.45rem, 3vw, 2.4rem)/1.06 var(--font-display); letter-spacing: -.035em; color: #FFFFFF; max-width: 9ch; text-shadow: 0 2px 16px rgba(6,32,30,.35); }
+#page-graphics-designing .gds-proof-mid p { margin: .8rem 0 0; font: 500 clamp(.78rem, 1.15vw, .9rem)/1.55 var(--font-body); color: rgba(255,255,255,.88); max-width: 24ch; text-shadow: 0 1px 10px rgba(6,32,30,.35); }
+#page-graphics-designing .gds-proof-bot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .85rem; border-top: 1px solid rgba(255,255,255,.26); font: 600 clamp(.56rem, 1vw, .68rem)/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.82); white-space: nowrap; }
 #page-graphics-designing .gx-press-fr[data-cmyk] .gds-proof { filter: saturate(.72) contrast(1.06) brightness(.95); }
-#page-graphics-designing .gds-press .gx-cmyk { left: 18px; top: 18px; z-index: 4; }
+#page-graphics-designing .gds-press .gx-cmyk { left: 26px; top: 9px; gap: 4px; z-index: 4; }
+#page-graphics-designing .gds-press .gx-cmyk i { width: 10px; height: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
 #page-graphics-designing .gds-press .gx-ov.bleed { outline: 3px dashed #1FE0D0; }
 #page-graphics-designing .gds-press .gx-ov.safe { outline: 2px dashed rgba(255,255,255,.7); }
 #page-graphics-designing .gds-press .gx-checks { gap: .6rem; margin-top: 1.5rem; }
@@ -5578,11 +5613,15 @@ body.on-svc .gd { display: none; }
   #page-graphics-designing .gds-fmt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
-  #page-graphics-designing .gds-hero-grid { grid-template-columns: 1.15fr .95fr; }
-  #page-graphics-designing .gds-intro-grid { grid-template-columns: 5fr 7fr; column-gap: 4.5rem; align-items: center; }
+  #page-graphics-designing .gds-hero-grid { grid-template-columns: 1.15fr .95fr; grid-template-rows: 1fr auto auto 1fr; row-gap: 1.75rem; }
+  #page-graphics-designing .gds-hero-copy { grid-column: 1; grid-row: 2; }
+  #page-graphics-designing .gds-hero-btns { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 0; }
+  #page-graphics-designing .gds-hero-btns .gds-btn { width: auto; padding: 0 1.65rem; font-size: .78rem; letter-spacing: .12em; }
+  #page-graphics-designing .gds-mount { grid-column: 2; grid-row: 1 / -1; }
   #page-graphics-designing .gds-head { grid-template-columns: 5fr 6fr; column-gap: 4.5rem; align-items: end; }
   #page-graphics-designing .gds-disc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  #page-graphics-designing .gds-scale-box .gx-ctl { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; }
+  #page-graphics-designing .gds-scale-box { grid-template-columns: 1.4fr 1fr; gap: 1.4rem; align-items: stretch; }
+  #page-graphics-designing .gds-scale-box .gx-world { flex: 1; min-height: 310px; height: auto; }
   #page-graphics-designing .gds-press-grid { grid-template-columns: .95fr 1.05fr; }
   #page-graphics-designing .gds-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #page-graphics-designing .gds-del-top { grid-template-columns: 5fr 7fr; gap: 20px; }
@@ -5709,7 +5748,7 @@ h1 em, h2 em, h3 em, h1 i, h2 i, h3 i { font-family: inherit; font-style: normal
 #page-digital-content .dc-hero > .wrap { max-width: none !important; padding: 0 !important; }
 #page-digital-content .dc-banner { min-height: min(86svh, 760px) !important; }
 #page-digital-content .dc-banner::after { display: none; }
-#page-digital-content .dc-bg { inset: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; -webkit-mask-image: none !important; mask-image: none !important; }
+#page-digital-content .dc-bg { inset: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-position: 62% 32% !important; -webkit-mask-image: none !important; mask-image: none !important; }
 #page-digital-content .dc-banner::before { background: linear-gradient(90deg, rgba(5,5,5,.74) 0%, rgba(5,5,5,.44) 45%, rgba(5,5,5,.08) 80%) !important; }
 #page-digital-content .dc-copy { margin-left: max(clamp(20px, 4vw, 64px), calc((100vw - 1240px) / 2)); padding-inline: 0 !important; }
 @media (max-width: 760px) {
@@ -5818,9 +5857,9 @@ p { text-wrap: pretty; }
 (function () {
   var h = location.hash; if (!/^#\/./.test(h)) return;
   document.body.classList.add('on-svc', 'svc-boot');
-  var HERO = { 'digital-content': ['images/dc-hero.jpg'], 'ads': ['images/ads-go-digital.jpg'], 'events': ['images/card-events-2.jpg'],
+  var HERO = { 'digital-content': ['images/card-digital-content-2.jpg'], 'ads': ['images/ads-go-digital.jpg'], 'events': ['images/card-events-2.jpg'],
     'documentary-films': ['images/work-doc-crew.jpg'], 'films': ['images/card-films-2.jpg'], 'photography': ['images/work-photo-canoe.jpg'],
-    'website-designing': ['images/web-hero-devices.webp'], 'graphics-designing': ['images/card-graphics-designing-2.jpg'], 'give-back': ['images/mazoezi-1.jpg'] };
+    'website-designing': ['images/card-website-designing-2.jpg'], 'graphics-designing': ['images/card-graphics-designing-2.jpg'], 'give-back': ['images/mazoezi-1.jpg'] };
   var f = HERO[h.slice(2).split('/')[0]]; if (!f) return;
   f.forEach(function (src, i) {
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = src;
@@ -6013,17 +6052,23 @@ p { text-wrap: pretty; }
     <div class="hs-dots" role="group" aria-label="Choose a service"><button type="button" class="hs-dot on" aria-label="Documentaries" aria-current="true"><i></i></button><button type="button" class="hs-dot" aria-label="Ads"><i></i></button><button type="button" class="hs-dot" aria-label="Films"><i></i></button><button type="button" class="hs-dot" aria-label="Events Videography"><i></i></button><button type="button" class="hs-dot" aria-label="Photography"><i></i></button><button type="button" class="hs-dot" aria-label="Digital Content"><i></i></button><button type="button" class="hs-dot" aria-label="Graphics Designing"><i></i></button><button type="button" class="hs-dot" aria-label="Website Designing"><i></i></button></div>
   </section>
 
-  <div class="partners-band">
-    <div class="partners">
-        <h2 class="eyebrow">Companies we have worked with</h2>
-        <div class="marquee">
-          <div class="track-m">
-            <ul class="logos"><li><img class="logo" src="images/partner-au-ibar.jpg" alt="AU-IBAR" title="AU-IBAR" width="300" height="268" loading="lazy" decoding="async"><span class="logo-name">AU-IBAR</span></li><li><img class="logo fill" src="images/partner-chamuka-tv.jpg" alt="Chamuka TV" title="Chamuka TV" width="400" height="400" loading="lazy" decoding="async"><span class="logo-name">Chamuka TV</span></li><li class="named"><img class="logo" src="images/partner-maurice-cakes-and-events.jpg" alt="Maurice Cakes and Events" title="Maurice Cakes and Events" width="422" height="420" loading="lazy" decoding="async"></li><li class="named"><img class="logo" src="images/partner-rotary.jpg" alt="Rotary clubs" title="Rotary clubs" width="520" height="194" loading="lazy" decoding="async"></li><li class="named"><img class="logo" src="images/partner-ngos.jpg" alt="NGOs" title="NGOs" width="520" height="275" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-production-companies.jpg" alt="Partner production companies" title="Partner production companies" width="520" height="520" loading="lazy" decoding="async"><span class="logo-name">Partner production companies</span></li></ul>
-            <ul class="logos" aria-hidden="true"><li><img class="logo" src="images/partner-au-ibar.jpg" alt="" width="300" height="268" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-chamuka-tv.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"></li><li><img class="logo" src="images/partner-maurice-cakes-and-events.jpg" alt="" width="422" height="420" loading="lazy" decoding="async"></li><li><img class="logo" src="images/partner-rotary.jpg" alt="" width="520" height="194" loading="lazy" decoding="async"></li><li><img class="logo" src="images/partner-ngos.jpg" alt="" width="520" height="275" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-production-companies.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></li></ul>
-          </div>
-        </div>
+  <section class="hm-intro" id="oeuvre-intro" aria-labelledby="hm-intro-title">
+    <div class="wrap hm-intro-grid">
+      <div>
+        <p class="hm-intro-eyebrow">Oeuvre Media Company Ltd</p>
+        <h2 id="hm-intro-title">Stories, brands and digital experiences built under one roof.</h2>
       </div>
-  </div>
+      <div class="hm-intro-copy">
+        <p>We are an audiovisual production and creative design studio based in Entebbe, partnering with brands, NGOs and communities across East Africa. From documentary films and commercial shoots to brand identity, print and mobile-first websites, our team handles every stage from concept to final delivery.</p>
+        <ul class="hm-intro-facts" aria-label="Studio highlights">
+          <li><strong>8 Creative Disciplines</strong><span>Film, ads, events, photography, social, graphics &amp; web</span></li>
+          <li><strong>Across East Africa</strong><span>Rooted in Uganda, shooting &amp; delivering regionally</span></li>
+          <li><strong>Purpose-Driven</strong><span>Commercial craft paired with community impact</span></li>
+        </ul>
+        <a class="hm-intro-more" href="#/about">More about who we are <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
 
   <section class="sec pil-sec" id="services">
     <div class="pil-head">
@@ -6032,14 +6077,14 @@ p { text-wrap: pretty; }
       <p>Film, content, photography and design, built around what your brand or cause needs. Choose a service to see how we work.</p>
     </div>
     <ul class="sc-grid" aria-label="Our services">
-      <li class="sc"><a class="sc-link" href="#/documentary-films" aria-label="Explore Documentaries"><span class="sc-fig"><img src="images/card-documentary-films-2.jpg" alt="A camera operator filming an interview with a woman seated in a garden" loading="lazy"></span><span class="sc-body"><span class="sc-t">Documentaries</span><span class="sc-d">Real stories, from research to final edit.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/ads" aria-label="Explore Ads"><span class="sc-fig"><img src="images/card-ads.jpg" alt="A camera operator filming a landscape at sunrise" loading="lazy"></span><span class="sc-body"><span class="sc-t">Ads</span><span class="sc-d">Commercials for TV, online and social.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/films" aria-label="Explore Films"><span class="sc-fig"><img src="images/card-films-2.jpg" alt="A film camera on rails recording two actors on a rainy street at night" loading="lazy"></span><span class="sc-body"><span class="sc-t">Films</span><span class="sc-d">Short and feature films, from idea to final cut.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/events" aria-label="Explore Events Videography"><span class="sc-fig"><img src="images/card-events-2.jpg" alt="A videographer with a gimbal camera at an evening wedding reception" loading="lazy"></span><span class="sc-body"><span class="sc-t">Events Videography</span><span class="sc-d">Event highlight films and full-length edits.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/photography" aria-label="Explore Photography"><span class="sc-fig"><img src="images/card-photography-2.jpg" alt="A photographer taking a studio portrait of a seated woman" loading="lazy"></span><span class="sc-body"><span class="sc-t">Photography</span><span class="sc-d">Commercial, event and portrait photography.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/digital-content" aria-label="Explore Digital Content"><span class="sc-fig"><img src="images/card-digital-content-2.jpg" alt="A presenter recording with a camera, phone and microphone in a studio" loading="lazy"></span><span class="sc-body"><span class="sc-t">Digital Content</span><span class="sc-d">Short video and social content that holds attention.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/graphics-designing" aria-label="Explore Graphics Designing"><span class="sc-fig"><img src="images/card-graphics-designing-2.jpg" alt="A designer holding an embossed card beside brand packaging and colour samples" loading="lazy"></span><span class="sc-body"><span class="sc-t">Graphics Designing</span><span class="sc-d">Logos, brand identity and print design.</span><span class="sc-btn">Learn More</span></span></a></li>
-      <li class="sc"><a class="sc-link" href="#/website-designing" aria-label="Explore Website Designing"><span class="sc-fig"><img src="images/card-website-designing-2.jpg" alt="Hands on a laptop showing a website design, with the mobile version beside it" loading="lazy"></span><span class="sc-body"><span class="sc-t">Website Designing</span><span class="sc-d">Mobile-first websites that perform well.</span><span class="sc-btn">Learn More</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/documentary-films" aria-label="Explore Documentaries"><span class="sc-fig"><img src="images/card-documentary-films-2.jpg" alt="A camera operator filming an interview with a woman seated in a garden" loading="lazy"></span><span class="sc-body"><span class="sc-t">Documentaries</span><span class="sc-d">Real stories, from research to final edit.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/ads" aria-label="Explore Ads"><span class="sc-fig"><img src="images/card-ads.jpg" alt="A camera operator filming a landscape at sunrise" loading="lazy"></span><span class="sc-body"><span class="sc-t">Ads</span><span class="sc-d">Commercials for TV, online and social.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/films" aria-label="Explore Films"><span class="sc-fig"><img src="images/card-films-2.jpg" alt="A film camera on rails recording two actors on a rainy street at night" loading="lazy"></span><span class="sc-body"><span class="sc-t">Films</span><span class="sc-d">Short and feature films, from idea to final cut.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/events" aria-label="Explore Events Videography"><span class="sc-fig"><img src="images/card-events-2.jpg" alt="A videographer with a gimbal camera at an evening wedding reception" loading="lazy"></span><span class="sc-body"><span class="sc-t">Events Videography</span><span class="sc-d">Event highlight films and full-length edits.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/photography" aria-label="Explore Photography"><span class="sc-fig"><img src="images/card-photography-2.jpg" alt="A photographer taking a studio portrait of a seated woman" loading="lazy"></span><span class="sc-body"><span class="sc-t">Photography</span><span class="sc-d">Commercial, event and portrait photography.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/digital-content" aria-label="Explore Digital Content"><span class="sc-fig"><img src="images/card-digital-content-2.jpg" alt="A presenter recording with a camera, phone and microphone in a studio" loading="lazy"></span><span class="sc-body"><span class="sc-t">Digital Content</span><span class="sc-d">Short video and social content that holds attention.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/graphics-designing" aria-label="Explore Graphics Designing"><span class="sc-fig"><img src="images/card-graphics-designing-2.jpg" alt="A designer holding an embossed card beside brand packaging and colour samples" loading="lazy"></span><span class="sc-body"><span class="sc-t">Graphics Designing</span><span class="sc-d">Logos, brand identity and print design.</span><span class="sc-btn">Explore</span></span></a></li>
+      <li class="sc"><a class="sc-link" href="#/website-designing" aria-label="Explore Website Designing"><span class="sc-fig"><img src="images/card-website-designing-2.jpg" alt="Hands on a laptop showing a website design, with the mobile version beside it" loading="lazy"></span><span class="sc-body"><span class="sc-t">Website Designing</span><span class="sc-d">Mobile-first websites that perform well.</span><span class="sc-btn">Explore</span></span></a></li>
     </ul>
   </section>
 
@@ -6157,20 +6202,37 @@ p { text-wrap: pretty; }
     </div>
   </section>
 
-  <!-- Home guide: what to get ready before hiring a film crew. The wording is edited here for now. -->
-  <section class="gd" id="guide" aria-labelledby="gd-title">
-    <div class="wrap gd-in">
-      <div class="gd-head">
-        <h2 id="gd-title">Before you hire a film crew: 5 things to get ready</h2>
-        <p>Have these in hand and your first conversation will go much further.</p>
-        <button type="button" class="btn" data-brief="Films and documentaries">Contact us</button>
+  <!-- Full-studio overview representing all Oeuvre Media disciplines together -->
+  <section class="om-studio" id="oeuvre-studio" aria-labelledby="om-studio-title">
+    <div class="wrap">
+      <div class="om-studio-head">
+        <div>
+          <p class="om-studio-eyebrow">One Studio · Every Discipline</p>
+          <h2 id="om-studio-title">Everything your brand creates, built together.</h2>
+        </div>
+        <p>Instead of juggling separate agencies for video, photography, print and web, Oeuvre Media brings filmmakers, designers and developers together around one brief.</p>
       </div>
-      <ol class="gd-list">
-        <li><div><span class="gd-n">01</span><h3>Your goal</h3><p>What should people do or feel after watching?</p></div></li>
-        <li><div><span class="gd-n">02</span><h3>Your audience</h3><p>Who is it for?</p></div></li>
-        <li><div><span class="gd-n">03</span><h3>Where it will be shown</h3><p>TV, social media, a website or a live event? This affects its length and shape.</p></div></li>
-        <li><div><span class="gd-n">04</span><h3>Your date</h3><p>When must it be ready, and is there a filming day that can’t move?</p></div></li>
-        <li><div><span class="gd-n">05</span><h3>Your budget range</h3><p>A rough figure helps the crew suggest what is realistic.</p></div></li>
+      <ol class="om-pillars">
+        <li class="om-pillar">
+          <span class="om-pillar-k">01 · Motion &amp; Cinema</span>
+          <h3>Films, Documentaries &amp; Ads</h3>
+          <p>Narrative cinema, research-led documentaries and broadcast-ready commercials—scripted, shot, graded and scored in-house.</p>
+        </li>
+        <li class="om-pillar">
+          <span class="om-pillar-k">02 · Live &amp; Still</span>
+          <h3>Events &amp; Photography</h3>
+          <p>Multi-camera coverage for conferences, galas and celebrations paired with crisp commercial, editorial and portrait photography.</p>
+        </li>
+        <li class="om-pillar">
+          <span class="om-pillar-k">03 · Identity &amp; Print</span>
+          <h3>Graphics &amp; Brand Systems</h3>
+          <p>Logos, brand guidelines, stationery, brochures, event banners and roadside billboards built inside one coherent visual system.</p>
+        </li>
+        <li class="om-pillar">
+          <span class="om-pillar-k">04 · Digital &amp; Web</span>
+          <h3>Social Content &amp; Websites</h3>
+          <p>Scroll-stopping vertical videos and fast, mobile-first websites engineered to hold attention and turn audiences into enquiries.</p>
+        </li>
       </ol>
     </div>
   </section>
@@ -6274,7 +6336,7 @@ p { text-wrap: pretty; }
     <div class="dc-hero">
       <div class="wrap">
         <div class="dc-banner">
-          <img class="dc-bg" src="images/dc-hero.jpg" width="736" height="736" alt="A phone on a tripod at a creator's desk, with a simple content workflow mapped beside it." data-cms-img="i01" loading="lazy">
+          <img class="dc-bg" src="images/card-digital-content-2.jpg" width="1152" height="896" alt="A creator speaking into a studio microphone while being filmed simultaneously on a vertical smartphone and a cinema camera" loading="lazy" decoding="async">
           <div class="dc-copy">
             
             <h1 data-cms="t01">Videos made for the feed.</h1>
@@ -7170,8 +7232,8 @@ p { text-wrap: pretty; }
       <div class="cta-row"><button data-cms="t01" type="button" class="btn" data-brief="Website design">Start a web project</button></div>
     </div>
       </div>
-      <div class="wsx-stage" role="img" aria-label="Oeuvre Media website shown on a laptop, a tablet and a phone.">
-        <img class="wsx-bgimg" src="images/web-hero-devices.webp" width="1254" height="1254" alt="" loading="lazy">
+      <div class="wsx-stage">
+        <img class="wsx-bgimg" src="images/card-website-designing-2.jpg" width="1152" height="896" alt="A web designer working on a laptop and matching smartphone in a studio with teal accent lighting" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -7355,32 +7417,20 @@ p { text-wrap: pretty; }
   <div class="gds-hero" id="gx-top">
     <div class="gds-wrap">
       <div class="gds-hero-grid">
-        <div>
+        <div class="gds-hero-copy">
           <p class="gds-eyebrow"><span class="gds-cmyk-dots" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#FFFFFF"></i></span>Graphic Design</p>
           <h1>Graphic design that gets you <span>noticed.</span></h1>
-          <p class="gds-hero-p">Logos, brand identity and print, from a business card to a billboard.</p>
-          <div class="gds-btns">
-            <button type="button" class="gds-btn gds-fill" data-brief="Graphic design">Get a logo</button>
-            <a class="gds-btn gds-ghost" href="#gds-disciplines" onclick="event.preventDefault();document.getElementById('gds-disciplines').scrollIntoView({behavior:'smooth'})">See what we design</a>
-          </div>
         </div>
         <figure class="gds-mount">
           <img src="images/card-graphics-designing-2.jpg" alt="A graphic designer reviewing embossed stationery cards alongside geometric logo artwork and colour swatches" loading="lazy" decoding="async">
         </figure>
+        <div class="gds-btns gds-hero-btns">
+          <button type="button" class="gds-btn gds-fill" data-brief="Graphic design">Get a logo</button>
+          <a class="gds-btn gds-ghost" href="#gds-disciplines" onclick="event.preventDefault();document.getElementById('gds-disciplines').scrollIntoView({behavior:'smooth'})">See what we design</a>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- 2. Editorial Manifesto -->
-  <section class="gds-sec gds-white">
-    <div class="gds-wrap gds-intro-grid">
-      <div>
-        <p class="gds-eyebrow">Identity Philosophy</p>
-        <h2 class="gds-h2">A logo is only the start.</h2>
-      </div>
-      <p>Once the mark is right, we set its colours, typography and layout rules so your brand looks the same on a business card, a poster, a vehicle or a phone screen—whoever creates the next piece.</p>
-    </div>
-  </section>
 
   <!-- 3. Eight-Discipline Studio Index -->
   <section class="gds-sec gds-light" id="gds-disciplines">
@@ -7394,68 +7444,92 @@ p { text-wrap: pretty; }
       </div>
       <ol class="gds-disc-grid">
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">01</span><span class="gds-disc-z">Logo · palette · type</span></div>
-            <h3>Logos &amp; identity</h3>
-            <p>The mark, the colours and the lettering that make you recognisable, drawn so they work from a favicon to a wall.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-01-logos.jpg" alt="Design studio desk with an embossed brand mark card, desktop display and printed colour swatches" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">01</span><span class="gds-disc-z">Logo · palette · type</span></div>
+              <h3>Logos &amp; identity</h3>
+              <p>The mark, the colours and the lettering that make you recognisable, drawn so they work from a favicon to a wall.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Logo &amp; alternate lockups</li><li>Colour palette &amp; typefaces</li><li>Usage rules for your team</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Logo &amp; alternate lockups</li><li>Colour palette &amp; typefaces</li><li>Usage rules for your team</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">02</span><span class="gds-disc-z">The rulebook</span></div>
-            <h3>Brand guidelines</h3>
-            <p>A clear document that shows anyone how to use your brand correctly, so it looks the same whoever makes the next flyer.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-02-guidelines.jpg" alt="Open hardcover brand guidelines book displaying colour swatches, typography hierarchy and logo clearspace rules" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">02</span><span class="gds-disc-z">The rulebook</span></div>
+              <h3>Brand guidelines</h3>
+              <p>A clear document that shows anyone how to use your brand correctly, so it looks the same whoever makes the next flyer.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Spacing &amp; minimum sizes</li><li>Colour &amp; type rules</li><li>Right &amp; wrong examples</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Spacing &amp; minimum sizes</li><li>Colour &amp; type rules</li><li>Right &amp; wrong examples</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">03</span><span class="gds-disc-z">Small print</span></div>
-            <h3>Stationery &amp; cards</h3>
-            <p>The pieces people hold and keep, finished with precision because they are examined up close.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-03-stationery.jpg" alt="Thick matte charcoal printed business stationery and card resting on a textured stone surface" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">03</span><span class="gds-disc-z">Small print</span></div>
+              <h3>Stationery &amp; cards</h3>
+              <p>The pieces people hold and keep, finished with precision because they are examined up close.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Business cards</li><li>Letterheads &amp; envelopes</li><li>ID cards &amp; badges</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Business cards</li><li>Letterheads &amp; envelopes</li><li>ID cards &amp; badges</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">04</span><span class="gds-disc-z">A6 to A3</span></div>
-            <h3>Flyers &amp; brochures</h3>
-            <p>Printed pieces that explain an offer quickly and leave people knowing exactly what to do next.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-04-flyers.jpg" alt="Printed tri-fold brochure, flyers and open event programme arranged on a studio table" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">04</span><span class="gds-disc-z">A6 to A3</span></div>
+              <h3>Flyers &amp; brochures</h3>
+              <p>Printed pieces that explain an offer quickly and leave people knowing exactly what to do next.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Flyers &amp; handouts</li><li>Folded brochures &amp; menus</li><li>Reports &amp; programmes</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Flyers &amp; handouts</li><li>Folded brochures &amp; menus</li><li>Reports &amp; programmes</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">05</span><span class="gds-disc-z">A3 to A0 &amp; signs</span></div>
-            <h3>Posters &amp; signage</h3>
-            <p>Bold and readable from across a street, making the one thing people must remember the hero of the layout.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-05-posters.jpg" alt="Illuminated circular architectural shop-front sign mounted on a brick building facade" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">05</span><span class="gds-disc-z">A3 to A0 &amp; signs</span></div>
+              <h3>Posters &amp; signage</h3>
+              <p>Bold and readable from across a street, making the one thing people must remember the hero of the layout.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Event &amp; campaign posters</li><li>Shop-front &amp; wall signs</li><li>Window &amp; wall graphics</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Event &amp; campaign posters</li><li>Shop-front &amp; wall signs</li><li>Window &amp; wall graphics</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">06</span><span class="gds-disc-z">For events</span></div>
-            <h3>Banners &amp; roll-ups</h3>
-            <p>Tall, portable pieces that make a stand, a stage or a lobby unmistakably yours.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-06-banners.jpg" alt="Exhibition hall trade-show booths with wide branded backdrops and suspended overhead banners" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">06</span><span class="gds-disc-z">For events</span></div>
+              <h3>Banners &amp; roll-ups</h3>
+              <p>Tall, portable pieces that make a stand, a stage or a lobby unmistakably yours.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Roll-up stands</li><li>Flex banners</li><li>Event backdrops</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Roll-up stands</li><li>Flex banners</li><li>Event backdrops</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">07</span><span class="gds-disc-z">Up to 12 m wide</span></div>
-            <h3>Billboards</h3>
-            <p>Layouts engineered for the three-second read—few words, one strong visual and bold colour tested at thumbnail size first.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-07-billboards.jpg" alt="Large-format double-sided outdoor roadside billboard mounted on a steel pole against a clear sky" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">07</span><span class="gds-disc-z">Up to 12 m wide</span></div>
+              <h3>Billboards</h3>
+              <p>Layouts engineered for the three-second read—few words, one strong visual and bold colour tested at thumbnail size first.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>Billboard artwork</li><li>Thumbnail legibility tests</li><li>Large-format press files</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>Billboard artwork</li><li>Thumbnail legibility tests</li><li>Large-format press files</li></ul>
         </li>
         <li class="gds-disc-card">
-          <div>
-            <div class="gds-disc-top"><span class="gds-disc-n">08</span><span class="gds-disc-z">Shirts · stickers · vehicles</span></div>
-            <h3>Branding &amp; merchandise</h3>
-            <p>Your identity carried cleanly onto the everyday items people wear, stick and drive.</p>
+          <figure class="gds-disc-fig"><img src="images/gds-08-merch.jpg" alt="Printmaker pulling a squeegee across a screen-printing frame to brand custom apparel" loading="lazy" decoding="async"></figure>
+          <div class="gds-disc-body">
+            <div>
+              <div class="gds-disc-top"><span class="gds-disc-n">08</span><span class="gds-disc-z">Shirts · stickers · vehicles</span></div>
+              <h3>Branding &amp; merchandise</h3>
+              <p>Your identity carried cleanly onto the everyday items people wear, stick and drive.</p>
+            </div>
+            <ul class="gds-disc-pts"><li>T-shirts, caps &amp; bags</li><li>Stickers &amp; labels</li><li>Vehicle branding</li></ul>
           </div>
-          <ul class="gds-disc-pts"><li>T-shirts, caps &amp; bags</li><li>Stickers &amp; labels</li><li>Vehicle branding</li></ul>
         </li>
       </ol>
     </div>
@@ -7478,40 +7552,43 @@ p { text-wrap: pretty; }
   </section>
 
   <!-- 5. Interactive Scale Lab: Pocket to Skyline -->
-  <section class="gds-sec gds-white" id="gx-scale">
+  <section class="gds-sec gds-white gds-scale-sec" id="gx-scale">
     <div class="gds-wrap">
       <div class="gds-head">
         <div>
           <p class="gds-eyebrow">Interactive · Scale Check</p>
           <h2 class="gds-h2">The same design, pocket to skyline.</h2>
         </div>
-        <p class="gds-lead">Drag the slider or tap a format below to see how one disciplined identity scales from a 90 mm business card to a 12-metre highway billboard.</p>
+        <p class="gds-lead">Drag the slider or tap a format to watch one identity scale from a 90 mm card to a 12-metre billboard.</p>
       </div>
       <div class="gds-scale-box">
-        <div class="gx-world" id="gx-world" role="img" aria-label="The same poster design shown at six real sizes, from a business card to a billboard, drawn to scale.">
-          <div class="gx-ground" id="gx-ground"></div>
-          <div class="gx-pole" id="gx-pole"></div>
-          <div class="gx-human" id="gx-human"><svg viewBox="0 0 50 170" aria-hidden="true"><circle cx="25" cy="12" r="10"/><path d="M12 28h26a6 6 0 0 1 6 6v40h-6V44h-2v44H14V44h-2v30H6V34a6 6 0 0 1 6-6z"/><path d="M14 86h22v84H27V108h-4v62h-9z"/></svg><b class="gx-m">You &middot; 1.7 m</b></div>
-          <div class="gx-art" id="gx-art"><i class="gx-a-ring"></i><i class="gx-a-disc"></i><span class="gx-a-t">Your<br>Brand</span><span class="gx-a-s">Tagline here</span></div>
-          <div class="gx-dim w" id="gx-dw"><span class="gx-m"></span></div>
-          <div class="gx-dim hh" id="gx-dh"><span class="gx-m"></span></div>
-          <p class="gx-read gx-m" id="gx-read"></p>
-        </div>
-        <div class="gx-ctl">
-          <div>
+        <div class="gds-scale-stage">
+          <div class="gx-world" id="gx-world" role="img" aria-label="The same poster design shown at six real sizes, from a business card to a billboard, drawn to scale.">
+            <div class="gx-ground" id="gx-ground"></div>
+            <div class="gx-pole" id="gx-pole"></div>
+            <div class="gx-human" id="gx-human"><svg viewBox="0 0 50 170" aria-hidden="true"><circle cx="25" cy="12" r="10"/><path d="M12 28h26a6 6 0 0 1 6 6v40h-6V44h-2v44H14V44h-2v30H6V34a6 6 0 0 1 6-6z"/><path d="M14 86h22v84H27V108h-4v62h-9z"/></svg><b class="gx-m">You &middot; 1.7 m</b></div>
+            <div class="gx-art" id="gx-art"><i class="gx-a-ring"></i><i class="gx-a-disc"></i><span class="gx-a-t">Your<br>Brand</span><span class="gx-a-s">Tagline here</span></div>
+            <div class="gx-dim w" id="gx-dw"><span class="gx-m"></span></div>
+            <div class="gx-dim hh" id="gx-dh"><span class="gx-m"></span></div>
+            <p class="gx-read gx-m" id="gx-read"></p>
+          </div>
+          <div class="gds-scale-ctrl">
             <input class="gx-range" id="gx-sl" type="range" min="0" max="5" step="1" value="0" aria-label="Print size, from business card to billboard">
             <div class="gx-ticks" id="gx-ticks"></div>
           </div>
-          <div class="gx-info">
+        </div>
+        <div class="gds-scale-panel gx-info">
+          <div>
+            <span class="gds-scale-k">Live format specs</span>
             <h3 id="gx-i-name">Business card</h3>
             <p class="gds-scale-note" id="gx-i-note">Fits in a palm. Everything is read up close, so the type can be small and the finish matters: edges, paper and ink.</p>
-            <dl class="gx-facts">
-              <div><dt>Size</dt><dd id="gx-f-size">90 &times; 55 mm</dd></div>
-              <div><dt>Reading distance</dt><dd id="gx-f-read">Arm’s length</dd></div>
-              <div><dt>Paper / stock</dt><dd id="gx-f-stock">350 gsm card stock</dd></div>
-              <div><dt>Resolution</dt><dd id="gx-f-dpi">300 dpi, tiny type stays sharp</dd></div>
-            </dl>
           </div>
+          <dl class="gx-facts">
+            <div><dt>Size</dt><dd id="gx-f-size">90 &times; 55 mm</dd></div>
+            <div><dt>Reading distance</dt><dd id="gx-f-read">Arm’s length</dd></div>
+            <div><dt>Paper / stock</dt><dd id="gx-f-stock">350 gsm card stock</dd></div>
+            <div><dt>Resolution</dt><dd id="gx-f-dpi">300 dpi, tiny type stays sharp</dd></div>
+          </dl>
         </div>
       </div>
     </div>
@@ -7528,7 +7605,7 @@ p { text-wrap: pretty; }
               <h3>Your Brand Here.</h3>
               <p>Crisp hierarchy, locked margins and press-safe colour built for real ink on real stock.</p>
             </div>
-            <div class="gds-proof-bot"><span>Oeuvre Design Studio</span><span>Kampala · East Africa</span></div>
+            <div class="gds-proof-bot"><span>Oeuvre Studio</span><span>Kampala · UG</span></div>
           </div>
           <span class="gx-cmyk" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#111111"></i></span>
           <i class="gx-ov bleed" aria-hidden="true"></i><i class="gx-ov trim" aria-hidden="true"></i><i class="gx-ov safe" aria-hidden="true"></i>
@@ -11118,6 +11195,17 @@ window.OMstory = function (blocks, tiles, start, flip) {
       <div class="tm-dots"><button type="button" class="tm-dot on" aria-label="Go to team member 1"></button><button type="button" class="tm-dot" aria-label="Go to team member 2"></button><button type="button" class="tm-dot" aria-label="Go to team member 3"></button><button type="button" class="tm-dot" aria-label="Go to team member 4"></button><button type="button" class="tm-dot" aria-label="Go to team member 5"></button><button type="button" class="tm-dot" aria-label="Go to team member 6"></button></div>
     </div>
   </section>
+  <section class="partners-band ab-partners" id="ab-partners" aria-labelledby="ab-partners-title">
+    <div class="partners">
+      <h2 class="eyebrow" id="ab-partners-title">Companies we have worked with</h2>
+      <div class="marquee">
+        <div class="track-m">
+          <ul class="logos"><li><img class="logo" src="images/partner-au-ibar.jpg" alt="AU-IBAR" title="AU-IBAR" width="300" height="268" loading="lazy" decoding="async"><span class="logo-name">AU-IBAR</span></li><li><img class="logo fill" src="images/partner-chamuka-tv.jpg" alt="Chamuka TV" title="Chamuka TV" width="400" height="400" loading="lazy" decoding="async"><span class="logo-name">Chamuka TV</span></li><li class="named"><img class="logo" src="images/partner-maurice-cakes-and-events.jpg" alt="Maurice Cakes and Events" title="Maurice Cakes and Events" width="422" height="420" loading="lazy" decoding="async"></li><li class="named"><img class="logo" src="images/partner-rotary.jpg" alt="Rotary clubs" title="Rotary clubs" width="520" height="194" loading="lazy" decoding="async"></li><li class="named"><img class="logo" src="images/partner-ngos.jpg" alt="NGOs" title="NGOs" width="520" height="275" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-production-companies.jpg" alt="Partner production companies" title="Partner production companies" width="520" height="520" loading="lazy" decoding="async"><span class="logo-name">Partner production companies</span></li></ul>
+          <ul class="logos" aria-hidden="true"><li><img class="logo" src="images/partner-au-ibar.jpg" alt="" width="300" height="268" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-chamuka-tv.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"></li><li><img class="logo" src="images/partner-maurice-cakes-and-events.jpg" alt="" width="422" height="420" loading="lazy" decoding="async"></li><li><img class="logo" src="images/partner-rotary.jpg" alt="" width="520" height="194" loading="lazy" decoding="async"></li><li><img class="logo" src="images/partner-ngos.jpg" alt="" width="520" height="275" loading="lazy" decoding="async"></li><li><img class="logo fill" src="images/partner-production-companies.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="ab-gb" id="ab-gb" aria-labelledby="ab-gb-t">
     <div class="wrap ab-gb-grid">
       <div><p class="eyebrow">Social responsibility</p><h2 id="ab-gb-t" class="ab-h2">Social Responsibility</h2></div>
@@ -12498,7 +12586,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
         var ppm = Math.min(W * 0.55 / s.w, H * 0.7 / s.h); aw = s.w * ppm; ah = s.h * ppm; aL = (W - aw) / 2; aB = (H - ah) / 2;
         human.style.opacity = 0; pole.style.opacity = 0; ground.style.opacity = 0;
       } else {
-        var top = s.b + s.h, p2 = Math.min((H - gh - H * 0.1) / Math.max(top, 1.7), W * 0.82 / (s.w + 1.1));
+        var top = s.b + s.h, p2 = Math.min((H - gh - H * 0.2) / Math.max(top, 1.7), W * 0.78 / (s.w + 1.1));
         aw = s.w * p2; ah = s.h * p2; var x0 = (W - (1 + s.w) * p2) / 2; aL = x0 + p2; aB = gh + s.b * p2;
         px(human, { left: x0, bottom: gh, width: 0.5 * p2, height: 1.7 * p2 }); human.style.opacity = 1;
         px(pole, { left: aL + aw / 2, bottom: gh, height: s.b * p2 }); pole.style.opacity = s.b ? 1 : 0;

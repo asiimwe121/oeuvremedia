@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Event roll-up banner stands and branded stage backdrop">
+  <defs>
+    <filter id="s6" x="-10%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#041514" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="#F2F4F5"/>
+  <!-- Lobby floor -->
+  <rect x="0" y="314" width="640" height="86" fill="#DCE3E6"/>
+  <line x1="0" y1="314" x2="640" y2="314" stroke="#093C3A" stroke-opacity=".14"/>
+  <!-- Wide Event Backdrop Wall (center-right) -->
+  <g filter="url(#s6)">
+    <rect x="218" y="76" width="356" height="236" rx="4" fill="#093C3A"/>
+    <!-- Step-and-repeat geometric motif -->
+    <g opacity=".12" fill="#1FE0D0">
+      <circle cx="272" cy="126" r="18"/><circle cx="362" cy="126" r="18"/><circle cx="452" cy="126" r="18"/><circle cx="534" cy="126" r="18"/>
+      <circle cx="316" cy="264" r="18"/><circle cx="406" cy="264" r="18"/><circle cx="496" cy="264" r="18"/>
+    </g>
+    <!-- Hero focal lockup on backdrop -->
+    <rect x="256" y="156" width="180" height="18" rx="3" fill="#FFFFFF"/>
+    <rect x="256" y="186" width="128" height="10" rx="2" fill="#1FE0D0"/>
+    <rect x="256" y="210" width="96" height="6" rx="2" fill="#FFFFFF" opacity=".6"/>
+    <circle cx="508" cy="192" r="36" fill="#1FE0D0"/>
+    <circle cx="492" cy="192" r="24" fill="#06201E"/>
+  </g>
+  <!-- Tall Roll-up Stand 1 (left foreground) -->
+  <g filter="url(#s6)">
+    <rect x="74" y="48" width="112" height="278" rx="3" fill="#FFFFFF" stroke="#121314" stroke-opacity=".1"/>
+    <rect x="74" y="48" width="112" height="96" fill="#121314"/>
+    <circle cx="130" cy="96" r="24" fill="#1FE0D0"/>
+    <rect x="90" y="164" width="80" height="10" rx="2" fill="#093C3A"/>
+    <rect x="90" y="184" width="66" height="6" rx="2" fill="#121314" opacity=".3"/>
+    <rect x="90" y="198" width="74" height="6" rx="2" fill="#121314" opacity=".3"/>
+    <rect x="90" y="212" width="58" height="6" rx="2" fill="#121314" opacity=".3"/>
+    <rect x="90" y="274" width="80" height="24" rx="4" fill="#093C3A"/>
+    <!-- Aluminium cassette base -->
+    <rect x="66" y="324" width="128" height="16" rx="4" fill="#8B969C"/>
+    <rect x="70" y="324" width="120" height="4" fill="#C4CDD1"/>
+    <rect x="86" y="340" width="14" height="6" rx="2" fill="#505A5F"/>
+    <rect x="160" y="340" width="14" height="6" rx="2" fill="#505A5F"/>
+  </g>
+  <!-- Second sleek roll-up stand accent (far right) -->
+  <g filter="url(#s6)">
+    <rect x="526" y="96" width="66" height="232" rx="3" fill="#1FE0D0"/>
+    <rect x="536" y="116" width="46" height="10" rx="2" fill="#06201E"/>
+    <rect x="536" y="136" width="34" height="6" rx="2" fill="#06201E" opacity=".6"/>
+    <circle cx="559" cy="230" r="20" fill="#093C3A"/>
+    <rect x="520" y="326" width="78" height="12" rx="3" fill="#8B969C"/>
+  </g>
+</svg>

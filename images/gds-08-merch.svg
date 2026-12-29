@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Branded merchandise flat-lay including t-shirt, tote bag, cap and vinyl stickers">
+  <defs>
+    <filter id="s8" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#061A19" flood-opacity=".26"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="#E6EBED"/>
+  <!-- Branded T-shirt (left) -->
+  <g filter="url(#s8)">
+    <path d="M108 66l44-16c12 16 44 16 56 0l44 16 38 48-34 30-16-20v202H120V124l-16 20-34-30z" fill="#093C3A"/>
+    <!-- Neckline rib -->
+    <path d="M152 50c12 20 44 20 56 0" fill="none" stroke="#062220" stroke-width="6"/>
+    <!-- Chest mark -->
+    <circle cx="204" cy="140" r="14" fill="#1FE0D0"/>
+    <circle cx="218" cy="140" r="14" fill="#FFFFFF" fill-opacity=".9"/>
+    <rect x="148" y="196" width="64" height="6" rx="2" fill="#FFFFFF" opacity=".35"/>
+  </g>
+  <!-- Canvas Tote Bag (center-right) -->
+  <g filter="url(#s8)">
+    <path d="M352 132V84c0-20 14-34 34-34h16c20 0 34 14 34 34v48" fill="none" stroke="#093C3A" stroke-width="11" stroke-linecap="round"/>
+    <rect x="312" y="128" width="164" height="202" rx="6" fill="#FFFFFF"/>
+    <rect x="312" y="128" width="164" height="12" fill="#EEF2F3"/>
+    <!-- Bold tote graphic -->
+    <circle cx="394" cy="212" r="34" fill="#093C3A"/>
+    <circle cx="412" cy="212" r="22" fill="#1FE0D0"/>
+    <rect x="352" y="268" width="84" height="9" rx="2" fill="#121314"/>
+    <rect x="366" y="286" width="56" height="5" rx="2" fill="#007A72"/>
+  </g>
+  <!-- Die-cut Vinyl Stickers & Cap Badge (far right) -->
+  <g filter="url(#s8)">
+    <circle cx="548" cy="136" r="42" fill="#FFFFFF"/>
+    <circle cx="548" cy="136" r="34" fill="#121314"/>
+    <circle cx="548" cy="136" r="14" fill="#1FE0D0"/>
+    <rect x="502" y="206" width="92" height="54" rx="27" fill="#FFFFFF"/>
+    <rect x="510" y="214" width="76" height="38" rx="19" fill="#007A72"/>
+    <rect x="524" y="229" width="48" height="8" rx="4" fill="#FFFFFF"/>
+    <polygon points="548,280 590,340 506,340" fill="#FFFFFF"/>
+    <polygon points="548,292 578,334 518,334" fill="#1FE0D0"/>
+  </g>
+</svg>

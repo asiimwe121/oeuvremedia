@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Stationery suite including letterhead, envelope, business cards and staff ID badge">
+  <defs>
+    <filter id="s3" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#051918" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="#DDE4E6"/>
+  <!-- Letterhead sheet (left) -->
+  <g filter="url(#s3)" transform="rotate(-3 180 200)">
+    <rect x="68" y="42" width="214" height="304" rx="4" fill="#FFFFFF"/>
+    <rect x="68" y="42" width="214" height="10" rx="2" fill="#093C3A"/>
+    <circle cx="98" cy="82" r="11" fill="#093C3A"/>
+    <circle cx="111" cy="82" r="11" fill="#1FE0D0" fill-opacity=".85"/>
+    <rect x="132" y="76" width="76" height="10" rx="2" fill="#121314"/>
+    <rect x="88" y="122" width="166" height="7" rx="2" fill="#121314" opacity=".75"/>
+    <rect x="88" y="142" width="174" height="5" rx="2" fill="#121314" opacity=".2"/>
+    <rect x="88" y="156" width="162" height="5" rx="2" fill="#121314" opacity=".2"/>
+    <rect x="88" y="170" width="170" height="5" rx="2" fill="#121314" opacity=".2"/>
+    <rect x="88" y="184" width="136" height="5" rx="2" fill="#121314" opacity=".2"/>
+    <rect x="88" y="214" width="168" height="5" rx="2" fill="#121314" opacity=".2"/>
+    <rect x="88" y="228" width="150" height="5" rx="2" fill="#121314" opacity=".2"/>
+    <rect x="88" y="308" width="174" height="1" fill="#093C3A" opacity=".25"/>
+    <rect x="88" y="320" width="90" height="5" rx="2" fill="#007A72"/>
+  </g>
+  <!-- Deep teal envelope (top right) -->
+  <g filter="url(#s3)" transform="rotate(2 455 128)">
+    <rect x="334" y="64" width="242" height="128" rx="5" fill="#093C3A"/>
+    <path d="M334 68l121 70 121-70" fill="none" stroke="#1FE0D0" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="455" cy="138" r="12" fill="#1FE0D0"/>
+  </g>
+  <!-- Front & Back Business Cards (bottom center-right) -->
+  <g filter="url(#s3)" transform="rotate(-4 395 278)">
+    <rect x="312" y="226" width="166" height="98" rx="6" fill="#121314"/>
+    <circle cx="344" cy="258" r="11" fill="#1FE0D0"/>
+    <circle cx="357" cy="258" r="11" fill="#FFFFFF" fill-opacity=".9"/>
+    <rect x="334" y="290" width="84" height="7" rx="2" fill="#FFFFFF"/>
+    <rect x="334" y="304" width="54" height="4" rx="2" fill="#1FE0D0"/>
+  </g>
+  <g filter="url(#s3)" transform="rotate(4 484 300)">
+    <rect x="406" y="248" width="164" height="98" rx="6" fill="#FFFFFF"/>
+    <rect x="406" y="248" width="8" height="98" rx="3" fill="#007A72"/>
+    <rect x="430" y="272" width="76" height="8" rx="2" fill="#121314"/>
+    <rect x="430" y="288" width="52" height="5" rx="2" fill="#007A72"/>
+    <rect x="430" y="312" width="108" height="4" rx="2" fill="#121314" opacity=".25"/>
+    <rect x="430" y="324" width="86" height="4" rx="2" fill="#121314" opacity=".25"/>
+  </g>
+</svg>
