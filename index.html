@@ -5295,12 +5295,12 @@ body.on-svc .om-studio { display: none; }
 #page-films .cin-hero-foot p { margin: 0; max-width: 56ch; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.68; color: rgba(255,255,255,.82); }
 #page-films .cin-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 /* 2. Manifesto & Production Slate Specs */
-#page-films .cin-manifesto { background: var(--cin-paper); color: #121314; padding-block: clamp(3rem, 7vw, 5.25rem); }
-#page-films .cin-man-grid { display: grid; gap: 2.25rem; }
-#page-films .cin-man-lead { margin: 0; font: 500 clamp(1.45rem, 2.8vw, 2.25rem)/1.28 var(--font-display); letter-spacing: -.025em; color: #121314; }
-#page-films .cin-man-sub { margin: 1.25rem 0 0; font-size: 1.04rem; line-height: 1.7; color: #3D4245; max-width: 56ch; }
-#page-films .cin-slate { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid #121314; border-left: 1px solid rgba(0,0,0,.14); }
-#page-films .cin-slate li { padding: 1.15rem 1.25rem; border-right: 1px solid rgba(0,0,0,.14); border-bottom: 1px solid rgba(0,0,0,.14); background: #FFFFFF; }
+#page-films .cin-manifesto { background: var(--cin-paper); color: #121314; padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+#page-films .cin-man-grid { display: grid; gap: 2rem; }
+#page-films .cin-man-lead { margin: 0; font: 600 clamp(1.35rem, 2.05vw, 1.85rem)/1.28 var(--font-display); letter-spacing: -.025em; color: #121314; }
+#page-films .cin-man-sub { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; color: #3D4245; max-width: 58ch; }
+#page-films .cin-slate { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; border-top: 2px solid #121314; border-left: 1px solid rgba(0,0,0,.14); }
+#page-films .cin-slate li { display: flex; flex-direction: column; justify-content: center; padding: 1.35rem 1.45rem; border-right: 1px solid rgba(0,0,0,.14); border-bottom: 1px solid rgba(0,0,0,.14); background: #FFFFFF; }
 #page-films .cin-slate span { display: block; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--cin-teal); margin-bottom: .45rem; }
 #page-films .cin-slate b { display: block; font: 600 clamp(1.05rem, 1.8vw, 1.3rem)/1.2 var(--font-display); color: #121314; }
 #page-films .cin-slate small { display: block; margin-top: .3rem; font-size: .85rem; color: #4A5054; }
@@ -5422,7 +5422,7 @@ body.on-svc .om-studio { display: none; }
 }
 @media (min-width: 900px) {
   #page-films .cin-hero-foot { grid-template-columns: 1fr auto; align-items: center; }
-  #page-films .cin-man-grid { grid-template-columns: 6fr 5fr; column-gap: 4.5rem; align-items: start; }
+  #page-films .cin-man-grid { grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 4.5vw, 4rem); align-items: stretch; }
   #page-films .cin-cut-head, #page-films .cin-pipe-head { grid-template-columns: 5fr 6fr; column-gap: 4.5rem; align-items: end; }
   #page-films .cin-mon-stage { grid-template-columns: 7fr 5fr; }
   #page-films .cin-mon-fig { height: 100%; }
@@ -6870,7 +6870,6 @@ p { text-wrap: pretty; }
         <p>By blending deep research and intentional screenwriting with evocative cinematography and production, we produce compelling narrative films rooted in authentic human experiences.</p>
         <div class="cin-actions">
           <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Start a film project</button>
-          <a class="cin-btn cin-ghost" href="#cin-cutroom" onclick="event.preventDefault();document.getElementById('cin-cutroom').scrollIntoView({behavior:'smooth'})">Enter the cutting room</a>
         </div>
       </div>
     </div>
@@ -14229,6 +14228,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   var img = document.getElementById('cin-img'), scene = document.getElementById('cin-scene');
   var title = document.getElementById('cin-title'), cap = document.getElementById('cin-cap');
   var paceEl = document.getElementById('cin-pace'), paceLab = document.getElementById('cin-pace-lab');
+  var page = document.getElementById('page-films');
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var REELS = [
     { scene: 'REEL 01 · DRAMA · INT. NIGHT · 24 FPS', title: 'Captivating Dramas', cap: 'A character wants something and the film makes us wait. The pace is slower, the camera holds on the face, and the feeling builds.', img: 'images/work-film-bts-1.jpg', alt: 'Crew shaping warm tungsten light on an interior drama set', lab: 'Slow, patient cuts', shots: [7, 5, 8, 4, 9, 6] },
@@ -14236,7 +14236,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     { scene: 'REEL 03 · COMEDY · STUDIO · 24 FPS', title: 'Heartwarming Comedies', cap: 'Setup and payoff, again and again. The edit is built around performance chemistry and timing down to the single frame.', img: 'images/work-film-studio.jpg', alt: 'Crew and director filming an actor in a brightly lit studio set', lab: 'Setup and payoff cuts', shots: [3, 1, 4, 2, 1, 3, 1, 2, 4, 1, 2, 3] },
     { scene: 'REEL 04 · FICTION · EXT. DAY · 24 FPS', title: 'Thought-Provoking Fictions', cap: 'Original worlds and unforgettable visuals crafted with deliberate production design, evocative lenses and lasting resonance.', img: 'images/work-film-bts-4.jpg', alt: 'Camera operator filming costumed actresses on a stylized set', lab: 'Measured, atmospheric cuts', shots: [6, 3, 5, 7, 2, 6, 4] }
   ];
-  var cur = 0, timer = 0, vis = false, hov = false;
+  var cur = 0, timer = 0, hov = false;
   function show(n) {
     cur = n; var r = REELS[n]; if (!r) return;
     btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
@@ -14250,16 +14250,25 @@ document.querySelectorAll('.copy').forEach(function (btn) {
       paceEl.innerHTML = '<div class="l">' + h + '</div><div class="l l1">' + h + '</div>';
     }
   }
-  function stop() { clearInterval(timer); timer = 0; }
-  function start() { stop(); if (rm || !vis || hov) return; timer = setInterval(function () { show((cur + 1) % REELS.length); }, 5000); }
-  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); start(); }); });
+  function tick() {
+    if (hov || document.hidden || (page && page.hidden)) return;
+    show((cur + 1) % REELS.length);
+  }
+  function start() {
+    clearInterval(timer);
+    timer = setInterval(tick, 4000);
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(i); start(); });
+  });
   var mon = group.closest('.cin-monitor');
   if (mon) {
-    mon.addEventListener('mouseenter', function () { hov = true; stop(); });
-    mon.addEventListener('mouseleave', function () { hov = false; start(); });
-    if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; start(); }).observe(mon); else { vis = true; start(); }
+    mon.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hov = true; });
+    mon.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hov = false; });
   }
+  window.addEventListener('hashchange', start);
   show(0);
+  start();
 })();
 </script>
 </body>
