@@ -5365,7 +5365,8 @@ body.on-svc .om-studio { display: none; }
 :is(#page-films, #page-documentary-films) .cin-cutroom { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(2.5rem, 5vw, 4rem); min-width: 0; max-width: 100%; overflow: hidden; }
 :is(#page-films, #page-documentary-films) .cin-cut-head { display: grid; gap: .65rem; margin-bottom: clamp(1.35rem, 2.6vw, 2rem); }
 :is(#page-films, #page-documentary-films) .cin-cut-head p { margin: 0; font: 400 clamp(.96rem, 1.2vw, 1.06rem)/1.6 var(--font-body); color: rgba(255, 255, 255, .76); max-width: 56ch; }
-#page-films .cin-genre-marquee { position: relative; overflow: hidden; width: 100%; max-width: 100%; padding-block: 6px 10px; }
+#page-films .cin-genre-marquee { position: relative; overflow: hidden; width: 100%; max-width: 100%; padding-block: 6px 10px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+#page-films .cin-genre-marquee.is-drag { cursor: grabbing; }
 #page-films .cin-genre-marquee::before, #page-films .cin-genre-marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 2; pointer-events: none; }
 #page-films .cin-genre-marquee::before { left: 0; background: linear-gradient(90deg, var(--cin-ink) 0%, rgba(11, 11, 12, 0) 100%); }
 #page-films .cin-genre-marquee::after { right: 0; background: linear-gradient(270deg, var(--cin-ink) 0%, rgba(11, 11, 12, 0) 100%); }
@@ -5373,7 +5374,7 @@ body.on-svc .om-studio { display: none; }
 #page-films .cin-genre-card { flex: 0 0 clamp(290px, 28vw, 390px); min-width: 0; display: flex; flex-direction: column; background: #141416; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .75); transition: transform .3s ease, border-color .3s ease; }
 #page-films .cin-genre-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .3); }
 #page-films .cin-genre-media { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #080809; }
-#page-films .cin-genre-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+#page-films .cin-genre-media img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
 #page-films .cin-genre-card:hover .cin-genre-media img { transform: scale(1.05); }
 #page-films .cin-genre-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .55rem; padding: 1.35rem 1.4rem 1.55rem; }
 #page-films .cin-genre-body h3 { margin: 0; font: 600 clamp(1.12rem, 1.45vw, 1.3rem)/1.2 var(--font-display); letter-spacing: -.015em; color: #FFFFFF; }
@@ -14293,7 +14294,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     new MutationObserver(style).observe(h, { childList: true });
   });
 })();
-/* Films page: truly endless card-by-card right-to-left conveyor for Film Genres */
+/* Films page: truly endless right-to-left + touch/drag swipeable conveyor for Film Genres */
 (function () {
   var rail = document.getElementById('cin-genre-rail'); if (!rail) return;
   var marquee = rail.parentElement, page = document.getElementById('page-films');
@@ -14306,34 +14307,113 @@ document.querySelectorAll('.copy').forEach(function (btn) {
       rail.appendChild(clone);
     });
   }
-  var offset = 0, last = 0, paused = false;
-  if (marquee) {
-    marquee.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paused = true; });
-    marquee.addEventListener('pointerleave', function () { paused = false; });
+  var offset = 0, last = 0, hoverPaused = false, dragging = false, momentum = 0;
+  var startX = 0, startY = 0, lastX = 0, lastMoveTime = 0, axis = '';
+
+  function getGap() {
+    var cs = getComputedStyle(rail);
+    return parseFloat(cs.columnGap || cs.gap) || 22;
   }
+  function recycle() {
+    var gap = getGap(), guard = 0;
+    var first = rail.firstElementChild;
+    while (first && guard++ < 16) {
+      var fw = first.getBoundingClientRect().width;
+      if (!fw) break;
+      var step = fw + gap;
+      if (offset < step) break;
+      rail.appendChild(first);
+      offset -= step;
+      first = rail.firstElementChild;
+    }
+    guard = 0;
+    while (offset < 0 && guard++ < 16) {
+      var tail = rail.lastElementChild;
+      if (!tail) break;
+      var tw = tail.getBoundingClientRect().width;
+      if (!tw) break;
+      rail.insertBefore(tail, rail.firstElementChild);
+      offset += tw + gap;
+    }
+    rail.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)';
+  }
+
+  if (marquee) {
+    marquee.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverPaused = true; });
+    marquee.addEventListener('pointerleave', function () { hoverPaused = false; });
+
+    /* Touch swipe (phones & tablets) */
+    marquee.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      startX = lastX = t.clientX; startY = t.clientY;
+      lastMoveTime = performance.now();
+      axis = ''; dragging = false; momentum = 0;
+    }, { passive: true });
+    marquee.addEventListener('touchmove', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      var dx = t.clientX - startX, dy = t.clientY - startY;
+      if (!axis) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        if (axis === 'x') { dragging = true; marquee.classList.add('is-drag'); }
+      }
+      if (axis !== 'x') return;
+      e.preventDefault();
+      var now = performance.now(), stepDt = Math.max(0.008, (now - lastMoveTime) / 1000);
+      var delta = t.clientX - lastX;
+      lastX = t.clientX; lastMoveTime = now;
+      offset -= delta;
+      momentum = Math.max(-1400, Math.min(1400, -delta / stepDt));
+      recycle();
+    }, { passive: false });
+    function endTouch() {
+      if (dragging) marquee.classList.remove('is-drag');
+      dragging = false; axis = '';
+    }
+    marquee.addEventListener('touchend', endTouch, { passive: true });
+    marquee.addEventListener('touchcancel', endTouch, { passive: true });
+
+    /* Mouse drag (desktop) */
+    marquee.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      dragging = true; lastX = e.clientX; lastMoveTime = performance.now(); momentum = 0;
+      marquee.classList.add('is-drag');
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      var now = performance.now(), stepDt = Math.max(0.008, (now - lastMoveTime) / 1000);
+      var delta = e.clientX - lastX;
+      lastX = e.clientX; lastMoveTime = now;
+      offset -= delta;
+      momentum = Math.max(-1400, Math.min(1400, -delta / stepDt));
+      recycle();
+    });
+    window.addEventListener('mouseup', function () {
+      if (!dragging) return;
+      dragging = false;
+      marquee.classList.remove('is-drag');
+    });
+  }
+
   function tick(now) {
     requestAnimationFrame(tick);
     if (!last) { last = now; return; }
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (paused || document.hidden || (page && page.hidden)) return;
-    var first = rail.firstElementChild;
-    if (!first) return;
-    var cardW = first.getBoundingClientRect().width;
-    if (!cardW) return;
-    var cs = getComputedStyle(rail);
-    var gap = parseFloat(cs.columnGap || cs.gap) || 22;
+    if (dragging || document.hidden || (page && page.hidden)) return;
+    if (Math.abs(momentum) > 12) {
+      offset += momentum * dt;
+      momentum *= Math.pow(0.04, dt);
+      recycle();
+      return;
+    }
+    momentum = 0;
+    if (hoverPaused) return;
     var speed = window.innerWidth <= 700 ? 24 : 32;
     offset += speed * dt;
-    var step = cardW + gap;
-    while (step > 0 && offset >= step) {
-      rail.appendChild(first);
-      offset -= step;
-      first = rail.firstElementChild;
-      cardW = first ? first.getBoundingClientRect().width : 0;
-      step = cardW ? cardW + gap : 0;
-    }
-    rail.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)';
+    recycle();
   }
   requestAnimationFrame(tick);
 })();
