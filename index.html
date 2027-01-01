@@ -5033,15 +5033,15 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 #services .sc-link:focus-visible { outline: 3px solid #F2692F; outline-offset: 2px; }
 #services .sc-fig { position: absolute; inset: 0; aspect-ratio: auto; }
 #services .sc-fig img { top: 0 !important; height: 100% !important; translate: none !important; }
-#services .sc-fig::after { background: linear-gradient(to top, rgba(0,0,0,.84) 0%, rgba(0,0,0,.48) 34%, rgba(0,0,0,0) 64%); }
-#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: end; gap: .6rem; padding: 1.5rem; }
-#services .sc-t { position: static; grid-column: auto; font: 600 .74rem/1.3 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #F2692F; }
-#services .sc-d { font: 400 1.08rem/1.4 var(--font-body); letter-spacing: 0; color: #FFFFFF !important; max-width: 28ch; }
-#services .sc-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; min-height: 40px; margin: .35rem 0 0; padding: .62rem 1.35rem; border: 0; border-radius: 999px; background: #FFFFFF; color: #08090A; font: 600 .75rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
+#services .sc-fig::after { background: linear-gradient(to top, rgba(8, 8, 9, .95) 0%, rgba(8, 8, 9, .72) 40%, rgba(8, 8, 9, .18) 68%, rgba(8, 8, 9, 0) 84%); }
+#services .sc-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: end; gap: .45rem; padding: 1.5rem; }
+#services .sc-t { position: static; grid-column: auto; font: 600 clamp(1.18rem, 1.55vw, 1.4rem)/1.16 var(--font-display); letter-spacing: -.02em; text-transform: none; color: #FFFFFF; text-shadow: 0 2px 14px rgba(0, 0, 0, .65); }
+#services .sc-d { font: 400 .94rem/1.45 var(--font-body); letter-spacing: 0; color: rgba(255, 255, 255, .86) !important; max-width: 28ch; }
+#services .sc-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; min-height: 40px; margin: .45rem 0 0; padding: .62rem 1.35rem; border: 0; border-radius: 999px; background: #FFFFFF; color: #08090A; font: 600 .75rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
 #services .sc-btn::before, #services .sc-btn::after { content: none; }
 #services .sc-btn > * { display: inline; }
-#services .sc-link:hover .sc-btn, #services .sc-link:focus-visible .sc-btn { background: #F2692F; color: #0B0B0C; transform: translateY(-1px); }
-@media (max-width: 560px) { #services .sc-d { font-size: 1.15rem; } #services .sc-body { padding: 1.35rem; } }
+#services .sc-link:hover .sc-btn, #services .sc-link:focus-visible .sc-btn { background: #F2692F; color: #FFFFFF; transform: translateY(-1px); }
+@media (max-width: 560px) { #services .sc-t { font-size: 1.25rem; } #services .sc-d { font-size: .95rem; } #services .sc-body { padding: 1.35rem; } }
 /* keep the person or laptop in view when the card crops the photo */
 #services .sc-link[href="#/documentary-films"] .sc-fig img { object-position: 68% 50%; }
 #services .sc-link[href="#/graphics-designing"] .sc-fig img { object-position: 58% 50%; }
@@ -5051,28 +5051,36 @@ section.svx-work[data-svx="work"]:not(#page-ads section):not(#page-documentary-f
 #services .sc-link[href="#/digital-content"] .sc-fig img { object-position: 66% 50%; }
 #services .sc-link[href="#/website-designing"] .sc-fig img { object-position: 58% 50%; }
 /* Home full-bleed cinematic video welcome banner (hm-hero) */
-.hero.hm-hero { position: relative; overflow: hidden; border: 0; background: #0E0E10; color: #FFFFFF; --fg: #FFFFFF; min-height: min(88svh, 740px); display: flex; align-items: center; padding-top: 73px; }
+.hero.hm-hero { position: relative; overflow: hidden; border: 0; background: #0E0E10; color: #FFFFFF; --fg: #FFFFFF; min-height: min(88svh, 760px); display: flex; align-items: flex-end; padding-top: 73px; }
 body:not(.on-svc) .hero.hm-hero { padding-top: 73px; }
 body.on-svc .hero.hm-hero { display: none !important; }
 .hm-hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-.hm-hero-bg img, .hm-hero-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; opacity: 1; }
-.hm-hero-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(4,16,15,.45) 0%, rgba(4,16,15,.18) 38%, rgba(4,16,15,.36) 72%, rgba(4,16,15,.72) 100%); }
-.hero.hm-hero > .wrap.hm-hero-in { position: relative; z-index: 2; width: 100%; padding-block: clamp(3.5rem, 8vw, 6rem); }
-.hm-hero-copy { display: grid; gap: 1.15rem; justify-items: center; text-align: center; max-width: 720px; margin-inline: auto; }
-.hero.hm-hero h1 { margin: 0; font: 700 clamp(2.8rem, 6.4vw, 5.2rem)/.98 var(--font-display); letter-spacing: -.04em; text-transform: none; color: #FFFFFF; text-shadow: 0 4px 28px rgba(0,0,0,.55); }
+.hm-hero-bg img, .hm-hero-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; display: block; opacity: 1; pointer-events: none; }
+.hm-hero-bg video { opacity: 0; transition: opacity .45s ease; }
+.hm-hero-bg video.is-playing { opacity: 1; }
+.hm-hero-bg video::-webkit-media-controls,
+.hm-hero-bg video::-webkit-media-controls-start-playback-button,
+.hm-hero-bg video::-webkit-media-controls-play-button,
+.hm-hero-bg video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+.hm-hero-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(8,8,9,.14) 0%, rgba(8,8,9,.04) 44%, rgba(8,8,9,.64) 74%, rgba(8,8,9,.9) 100%); }
+.hero.hm-hero > .wrap.hm-hero-in { position: relative; z-index: 2; width: 100%; padding-block: clamp(10rem, 22svh, 15rem) clamp(2.5rem, 5vw, 3.75rem); }
+.hm-hero-copy { display: grid; gap: .8rem; justify-items: center; text-align: center; max-width: 680px; margin-inline: auto; }
+.hero.hm-hero h1 { margin: 0; font: 700 clamp(2.3rem, 5vw, 4.25rem)/1 var(--font-display); letter-spacing: -.04em; text-transform: none; color: #FFFFFF; text-shadow: 0 4px 24px rgba(0,0,0,.55); }
 .hero.hm-hero h1 span { display: block; color: #F2692F; }
-.hm-hero-sub { margin: 0; font: 500 clamp(1.02rem, 1.45vw, 1.2rem)/1.55 var(--font-body); color: rgba(255,255,255,.94); max-width: 40ch; text-shadow: 0 2px 16px rgba(0,0,0,.65); }
-.hm-hero-act { display: flex; justify-content: center; margin-top: .65rem; }
-.hm-hbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.9rem; border-radius: 999px; font: 700 .78rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .22s ease, border-color .22s ease, color .22s ease, transform .22s ease; }
-.hm-hbtn-pri { background: #F2692F; border: 1.5px solid #F2692F; color: #0B0B0C; box-shadow: 0 10px 28px -10px rgba(0,0,0,.6); }
+.hm-hero-sub { margin: 0; font: 400 clamp(.94rem, 1.25vw, 1.1rem)/1.5 var(--font-body); color: rgba(255,255,255,.9); max-width: 38ch; text-shadow: 0 2px 14px rgba(0,0,0,.65); }
+.hm-hero-act { display: flex; justify-content: center; margin-top: .55rem; }
+.hm-hbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.85rem; border-radius: 999px; font: 700 .76rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .22s ease, border-color .22s ease, color .22s ease, transform .22s ease; }
+.hm-hbtn-pri { background: #F2692F; border: 1.5px solid #F2692F; color: #FFFFFF; box-shadow: 0 10px 28px -10px rgba(0,0,0,.6); }
 .hm-hbtn-pri:hover, .hm-hbtn-pri:focus-visible { background: #FFFFFF; border-color: #FFFFFF; color: #0B0B0C; transform: translateY(-1px); }
 @media (max-width: 640px) {
-  body:not(.on-svc) .hero.hm-hero { padding-top: 63px; min-height: 70svh; align-items: center; }
-  .hm-hero-bg::after { background: linear-gradient(to bottom, rgba(4,16,15,.46) 0%, rgba(4,16,15,.26) 45%, rgba(4,16,15,.68) 100%); }
-  .hero.hm-hero > .wrap.hm-hero-in { padding-block: 3rem 3.5rem; }
-  .hm-hero-copy { gap: 1rem; }
-  .hm-hero-act { margin-top: .75rem; }
-  .hm-hbtn { min-height: 46px; padding: 0 1.65rem; font-size: .75rem; }
+  body:not(.on-svc) .hero.hm-hero { padding-top: 63px; min-height: 78svh; align-items: flex-end; }
+  .hm-hero-bg::after { background: linear-gradient(to bottom, rgba(8,8,9,.08) 0%, rgba(8,8,9,.04) 46%, rgba(8,8,9,.72) 72%, rgba(8,8,9,.94) 100%); }
+  .hero.hm-hero > .wrap.hm-hero-in { padding-block: 14.5rem 2.25rem; }
+  .hero.hm-hero h1 { font-size: clamp(1.95rem, 8.6vw, 2.65rem); line-height: 1.04; }
+  .hm-hero-sub { font-size: .9rem; line-height: 1.48; max-width: 32ch; }
+  .hm-hero-copy { gap: .6rem; }
+  .hm-hero-act { margin-top: .5rem; }
+  .hm-hbtn { min-height: 44px; padding: 0 1.55rem; font-size: .74rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-hero-bg video { display: none; }
@@ -5331,7 +5339,7 @@ body.on-svc .om-studio { display: none; }
 :is(#page-films, #page-documentary-films) .cin-intro h2 span { color: #F2692F; }
 :is(#page-films, #page-documentary-films) .cin-intro p { margin: 0; font: 400 clamp(1rem, 1.3vw, 1.12rem)/1.68 var(--font-body); color: #3F4245; max-width: 56ch; }
 /* 2. The Process — 35mm Film Strip */
-:is(#page-films, #page-documentary-films) .cin-pipe { background: #F6F6F6; color: #121314; padding-block: clamp(2.5rem, 5vw, 4rem); }
+:is(#page-films, #page-documentary-films) .cin-pipe { background: #FFFFFF; color: #121314; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgba(11, 11, 12, .07); }
 :is(#page-films, #page-documentary-films) .cin-pipe > .cin-wrap { width: min(1360px, 100% - clamp(28px, 6vw, 96px)); }
 :is(#page-films, #page-documentary-films) .cin-pipe-head { margin-bottom: clamp(1.35rem, 2.5vw, 2rem); }
 :is(#page-films, #page-documentary-films) .cin-strip-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
@@ -5341,14 +5349,11 @@ body.on-svc .om-studio { display: none; }
 :is(#page-films, #page-documentary-films) .cin-strip::before { top: 14px; }
 :is(#page-films, #page-documentary-films) .cin-strip::after { bottom: 14px; }
 :is(#page-films, #page-documentary-films) .cin-acts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-:is(#page-films, #page-documentary-films) .cin-acts li { display: flex; flex-direction: column; background: #151517; border: 1px solid rgba(255, 255, 255, .15); border-radius: 11px; overflow: hidden; transition: transform .28s ease, border-color .28s ease; }
-:is(#page-films, #page-documentary-films) .cin-acts li:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, .36); }
-:is(#page-films, #page-documentary-films) .cin-frame-img { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #080809; }
-:is(#page-films, #page-documentary-films) .cin-frame-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-:is(#page-films, #page-documentary-films) .cin-acts li:hover .cin-frame-img img { transform: scale(1.06); }
-:is(#page-films, #page-documentary-films) .cin-frame-body { padding: 1.05rem 1.05rem 1.2rem; display: grid; gap: .38rem; }
-:is(#page-films, #page-documentary-films) .cin-acts h3 { margin: 0; font: 600 .98rem/1.25 var(--font-display); letter-spacing: -.015em; color: #FFFFFF; }
-:is(#page-films, #page-documentary-films) .cin-acts p { margin: 0; font-size: .88rem; line-height: 1.5; color: rgba(255, 255, 255, .76); }
+:is(#page-films, #page-documentary-films) .cin-acts li { display: flex; flex-direction: column; justify-content: center; min-height: 152px; background: #151517; border: 1px solid rgba(255, 255, 255, .15); border-radius: 10px; overflow: hidden; transition: transform .28s ease, border-color .28s ease, background-color .28s ease; }
+:is(#page-films, #page-documentary-films) .cin-acts li:hover { transform: translateY(-3px); background: #1B1B1E; border-color: rgba(255, 255, 255, .36); }
+:is(#page-films, #page-documentary-films) .cin-frame-body { padding: 1.35rem 1.2rem; display: grid; gap: .5rem; }
+:is(#page-films, #page-documentary-films) .cin-acts h3 { margin: 0; font: 600 1.04rem/1.25 var(--font-display); letter-spacing: -.015em; color: #FFFFFF; }
+:is(#page-films, #page-documentary-films) .cin-acts p { margin: 0; font-size: .9rem; line-height: 1.55; color: rgba(255, 255, 255, .76); }
 /* 3. Film Genres & Documentary Areas */
 :is(#page-films, #page-documentary-films) .cin-cutroom { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(2.5rem, 5vw, 4rem); }
 :is(#page-films, #page-documentary-films) .cin-cut-head { margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem); }
@@ -6232,10 +6237,29 @@ p.eyebrow:not(.gb-more .eyebrow),
   <section class="hero hm-hero" aria-labelledby="hm-hero-title">
     <div class="hm-hero-bg" aria-hidden="true">
       <img src="images/films-studio.jpg" alt="" fetchpriority="high" decoding="async">
-      <video autoplay muted loop playsinline preload="metadata" poster="images/films-studio.jpg" tabindex="-1">
+      <video id="hm-hero-vid" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
         <source src="images/films-banner.mp4" type="video/mp4">
       </video>
     </div>
+    <script>
+      (function () {
+        var v = document.getElementById('hm-hero-vid');
+        if (!v) return;
+        v.muted = true; v.defaultMuted = true; v.playsInline = true;
+        var mark = function () { if (!v.paused && v.readyState >= 2) v.classList.add('is-playing'); };
+        v.addEventListener('playing', mark);
+        v.addEventListener('timeupdate', function onT() { if (v.currentTime > 0) { v.classList.add('is-playing'); v.removeEventListener('timeupdate', onT); } });
+        function tryPlay() {
+          var p = v.play();
+          if (p && typeof p.then === 'function') p.then(mark).catch(function () {});
+        }
+        tryPlay();
+        var unlock = function () { tryPlay(); if (!v.paused) { window.removeEventListener('touchstart', unlock); window.removeEventListener('pointerdown', unlock); window.removeEventListener('click', unlock); } };
+        window.addEventListener('touchstart', unlock, { passive: true });
+        window.addEventListener('pointerdown', unlock, { passive: true });
+        window.addEventListener('click', unlock, { passive: true });
+      })();
+    </script>
     <div class="wrap hm-hero-in">
       <div class="hm-hero-copy">
         <h1 id="hm-hero-title">With us, <span>be ahead.</span></h1>
@@ -6889,42 +6913,7 @@ p.eyebrow:not(.gb-more .eyebrow),
     </div>
   </section>
 
-  <!-- 2. Our Process — 35mm Film Strip -->
-  <section class="cin-pipe">
-    <div class="cin-wrap">
-      <div class="cin-pipe-head">
-        <h2 class="cin-h2">Our Process</h2>
-      </div>
-      <div class="cin-strip-scroll" aria-label="Documentary production process">
-        <div class="cin-strip">
-          <ol class="cin-acts">
-            <li>
-              <figure class="cin-frame-img"><img src="images/work-doc-meeting.jpg" alt="Community members meeting with researchers before filming" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Research &amp; Story</h3><p>Time with people and places first.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/mood-doc-outdoor.jpg" alt="Crew preparing an outdoor documentary location" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Preproduction</h3><p>Interviews, locations and crew plan.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/mood-doc-interview.jpg" alt="Documentary interview filmed in natural light" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Production</h3><p>Small crew, natural light, honest interviews.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/mood-film-edit.jpg" alt="Post-production editing and colour grading suite" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Post Production</h3><p>Editing, sound mix and colour.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/work-doc-village-night.jpg" alt="Community screening at night" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Deliverables</h3><p>Master film, trailer, stills and subtitles.</p></div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Areas We Document -->
+  <!-- 2. Areas We Document -->
   <section class="cin-cutroom cin-dark">
     <div class="cin-wrap">
       <div class="cin-cut-head">
@@ -6952,7 +6941,7 @@ p.eyebrow:not(.gb-more .eyebrow),
     </div>
   </section>
 
-  <!-- 4. Types of Documentaries -->
+  <!-- 3. Types of Documentaries -->
   <section class="cin-dossier">
     <div class="cin-wrap">
       <h2 class="cin-h2">Types of Documentaries</h2>
@@ -6979,6 +6968,26 @@ p.eyebrow:not(.gb-more .eyebrow),
           </ul>
           <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Start a feature documentary</button>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Our Process — 35mm Film Strip -->
+  <section class="cin-pipe">
+    <div class="cin-wrap">
+      <div class="cin-pipe-head">
+        <h2 class="cin-h2">Our Process</h2>
+      </div>
+      <div class="cin-strip-scroll" aria-label="Documentary production process">
+        <div class="cin-strip">
+          <ol class="cin-acts">
+            <li><div class="cin-frame-body"><h3>Research &amp; Story</h3><p>Time with people and places first.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Preproduction</h3><p>Interviews, locations and crew plan.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Production</h3><p>Small crew, natural light, honest interviews.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Post Production</h3><p>Editing, sound mix and colour.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Deliverables</h3><p>Master film, trailer, stills and subtitles.</p></div></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -7045,42 +7054,7 @@ p.eyebrow:not(.gb-more .eyebrow),
     </div>
   </section>
 
-  <!-- 2. The Process — 35mm Film Strip -->
-  <section class="cin-pipe">
-    <div class="cin-wrap">
-      <div class="cin-pipe-head">
-        <h2 class="cin-h2">Our Process</h2>
-      </div>
-      <div class="cin-strip-scroll" aria-label="Film production process">
-        <div class="cin-strip">
-          <ol class="cin-acts">
-            <li>
-              <figure class="cin-frame-img"><img src="images/work-film-bts-5.jpg" alt="Director reviewing story and playback on set" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Development</h3><p>Story research and screenplay.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/work-film-bts-3.jpg" alt="Crew shaping light on location during preparation" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Preproduction</h3><p>Casting, locations and schedule.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/work-film-bts-6.jpg" alt="Night film set with dolly track and lighting rig" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Production</h3><p>Cinematography, sound and direction.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/mood-film-edit.jpg" alt="Post-production editing and colour grading suite" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Post Production</h3><p>Editing, sound mix and colour.</p></div>
-            </li>
-            <li>
-              <figure class="cin-frame-img"><img src="images/work-film-bts-2.jpg" alt="Cinema camera capturing the final screen-ready frame" loading="lazy" decoding="async"></figure>
-              <div class="cin-frame-body"><h3>Deliverables</h3><p>Master film, trailer and posters.</p></div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Film Genres — Interactive Director's Monitor -->
+  <!-- 2. Film Genres — Interactive Director's Monitor -->
   <section class="cin-cutroom cin-dark" id="cin-cutroom">
     <div class="cin-wrap">
       <div class="cin-cut-head">
@@ -7122,7 +7096,7 @@ p.eyebrow:not(.gb-more .eyebrow),
     </div>
   </section>
 
-  <!-- 4. Types of Films: Short Film vs Feature Film -->
+  <!-- 3. Types of Films: Short Film vs Feature Film -->
   <section class="cin-dossier">
     <div class="cin-wrap">
       <h2 class="cin-h2">Types of Films</h2>
@@ -7149,6 +7123,26 @@ p.eyebrow:not(.gb-more .eyebrow),
           </ul>
           <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Start a feature film</button>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Our Process — 35mm Film Strip -->
+  <section class="cin-pipe">
+    <div class="cin-wrap">
+      <div class="cin-pipe-head">
+        <h2 class="cin-h2">Our Process</h2>
+      </div>
+      <div class="cin-strip-scroll" aria-label="Film production process">
+        <div class="cin-strip">
+          <ol class="cin-acts">
+            <li><div class="cin-frame-body"><h3>Development</h3><p>Story research and screenplay.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Preproduction</h3><p>Casting, locations and schedule.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Production</h3><p>Cinematography, sound and direction.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Post Production</h3><p>Editing, sound mix and colour.</p></div></li>
+            <li><div class="cin-frame-body"><h3>Deliverables</h3><p>Master film, trailer and posters.</p></div></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
