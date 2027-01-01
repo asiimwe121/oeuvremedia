@@ -5365,11 +5365,11 @@ body.on-svc .om-studio { display: none; }
 :is(#page-films, #page-documentary-films) .cin-cutroom { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(2.5rem, 5vw, 4rem); min-width: 0; max-width: 100%; overflow: hidden; }
 :is(#page-films, #page-documentary-films) .cin-cut-head { display: grid; gap: .65rem; margin-bottom: clamp(1.35rem, 2.6vw, 2rem); }
 :is(#page-films, #page-documentary-films) .cin-cut-head p { margin: 0; font: 400 clamp(.96rem, 1.2vw, 1.06rem)/1.6 var(--font-body); color: rgba(255, 255, 255, .76); max-width: 56ch; }
-#page-films .cin-genre-marquee { position: relative; display: flex; flex-wrap: nowrap; overflow: hidden; width: 100%; max-width: 100%; padding-block: 6px 10px; }
+#page-films .cin-genre-marquee { position: relative; overflow: hidden; width: 100%; max-width: 100%; padding-block: 6px 10px; }
 #page-films .cin-genre-marquee::before, #page-films .cin-genre-marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 2; pointer-events: none; }
 #page-films .cin-genre-marquee::before { left: 0; background: linear-gradient(90deg, var(--cin-ink) 0%, rgba(11, 11, 12, 0) 100%); }
 #page-films .cin-genre-marquee::after { right: 0; background: linear-gradient(270deg, var(--cin-ink) 0%, rgba(11, 11, 12, 0) 100%); }
-#page-films .cin-genre-group { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 22px; padding-right: 22px; flex: 0 0 auto; -webkit-animation: cinGenreScroll 52s linear infinite; animation: cinGenreScroll 52s linear infinite; }
+#page-films .cin-genre-rail { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 22px; }
 #page-films .cin-genre-card { flex: 0 0 clamp(290px, 28vw, 390px); min-width: 0; display: flex; flex-direction: column; background: #141416; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .75); transition: transform .3s ease, border-color .3s ease; }
 #page-films .cin-genre-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .3); }
 #page-films .cin-genre-media { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #080809; }
@@ -5378,8 +5378,6 @@ body.on-svc .om-studio { display: none; }
 #page-films .cin-genre-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .55rem; padding: 1.35rem 1.4rem 1.55rem; }
 #page-films .cin-genre-body h3 { margin: 0; font: 600 clamp(1.12rem, 1.45vw, 1.3rem)/1.2 var(--font-display); letter-spacing: -.015em; color: #FFFFFF; }
 #page-films .cin-genre-body p { margin: 0; font-size: .94rem; line-height: 1.56; color: rgba(255, 255, 255, .76); }
-@keyframes cinGenreScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-@media (hover: hover) { #page-films .cin-genre-marquee:hover .cin-genre-group { -webkit-animation-play-state: paused; animation-play-state: paused; } }
 #page-documentary-films .cin-areas-layout { display: grid; gap: clamp(1.75rem, 4vw, 3.25rem); align-items: center; }
 #page-documentary-films .cin-area-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 #page-documentary-films .cin-area-pics figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #111113; }
@@ -5446,7 +5444,7 @@ body.on-svc .om-studio { display: none; }
   :is(#page-films, #page-documentary-films) .cin-acts li:not(:last-child) .cin-frame-body::after { top: auto; right: auto; left: 50%; bottom: -45px; margin: 0 0 0 -15px; transform: rotate(90deg); }
   #page-films .cin-genre-marquee { padding-block: 4px 8px; }
   #page-films .cin-genre-marquee::before, #page-films .cin-genre-marquee::after { display: none; }
-  #page-films .cin-genre-group { gap: 14px; padding-right: 14px; -webkit-animation-duration: 46s; animation-duration: 46s; }
+  #page-films .cin-genre-rail { gap: 14px; }
   #page-films .cin-genre-card { flex: 0 0 clamp(235px, 68vw, 270px); border-radius: 12px; }
   #page-films .cin-genre-body { padding: 1rem 1.05rem 1.15rem; gap: .4rem; }
   #page-films .cin-genre-body h3 { font-size: 1rem; line-height: 1.22; }
@@ -7197,7 +7195,7 @@ p.eyebrow:not(.gb-more .eyebrow),
       </div>
     </div>
     <div class="cin-genre-marquee" aria-label="Film genres">
-      <div class="cin-genre-group">
+      <div class="cin-genre-rail" id="cin-genre-rail">
         <article class="cin-genre-card">
           <figure class="cin-genre-media">
             <img src="images/work-film-bts-1.jpg" alt="Crew shaping warm tungsten light on an interior drama set" decoding="async">
@@ -7228,44 +7226,6 @@ p.eyebrow:not(.gb-more .eyebrow),
         <article class="cin-genre-card">
           <figure class="cin-genre-media">
             <img src="images/work-film-bts-4.jpg" alt="Camera operator filming costumed actresses on a stylized set" decoding="async">
-          </figure>
-          <div class="cin-genre-body">
-            <h3>Thought-Provoking Fictions</h3>
-            <p>Original worlds shaped with atmospheric lenses and bold design.</p>
-          </div>
-        </article>
-      </div>
-      <div class="cin-genre-group" aria-hidden="true">
-        <article class="cin-genre-card">
-          <figure class="cin-genre-media">
-            <img src="images/work-film-bts-1.jpg" alt="" decoding="async">
-          </figure>
-          <div class="cin-genre-body">
-            <h3>Captivating Dramas</h3>
-            <p>Patient pacing and close performances that let emotion build naturally.</p>
-          </div>
-        </article>
-        <article class="cin-genre-card">
-          <figure class="cin-genre-media">
-            <img src="images/work-film-night.jpg" alt="" decoding="async">
-          </figure>
-          <div class="cin-genre-body">
-            <h3>Exhilarating Thrillers</h3>
-            <p>Tight cuts and tension timed to keep audiences leaning forward.</p>
-          </div>
-        </article>
-        <article class="cin-genre-card">
-          <figure class="cin-genre-media">
-            <img src="images/work-film-studio.jpg" alt="" decoding="async">
-          </figure>
-          <div class="cin-genre-body">
-            <h3>Heartwarming Comedies</h3>
-            <p>Sharp comedic timing built around chemistry and clean setups.</p>
-          </div>
-        </article>
-        <article class="cin-genre-card">
-          <figure class="cin-genre-media">
-            <img src="images/work-film-bts-4.jpg" alt="" decoding="async">
           </figure>
           <div class="cin-genre-body">
             <h3>Thought-Provoking Fictions</h3>
@@ -14332,6 +14292,50 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     style();
     new MutationObserver(style).observe(h, { childList: true });
   });
+})();
+/* Films page: truly endless card-by-card right-to-left conveyor for Film Genres */
+(function () {
+  var rail = document.getElementById('cin-genre-rail'); if (!rail) return;
+  var marquee = rail.parentElement, page = document.getElementById('page-films');
+  var originals = [].slice.call(rail.children);
+  for (var c = 0; c < 2; c++) {
+    originals.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      var im = clone.querySelector('img'); if (im) im.alt = '';
+      rail.appendChild(clone);
+    });
+  }
+  var offset = 0, last = 0, paused = false;
+  if (marquee) {
+    marquee.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paused = true; });
+    marquee.addEventListener('pointerleave', function () { paused = false; });
+  }
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!last) { last = now; return; }
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (paused || document.hidden || (page && page.hidden)) return;
+    var first = rail.firstElementChild;
+    if (!first) return;
+    var cardW = first.getBoundingClientRect().width;
+    if (!cardW) return;
+    var cs = getComputedStyle(rail);
+    var gap = parseFloat(cs.columnGap || cs.gap) || 22;
+    var speed = window.innerWidth <= 700 ? 24 : 32;
+    offset += speed * dt;
+    var step = cardW + gap;
+    while (step > 0 && offset >= step) {
+      rail.appendChild(first);
+      offset -= step;
+      first = rail.firstElementChild;
+      cardW = first ? first.getBoundingClientRect().width : 0;
+      step = cardW ? cardW + gap : 0;
+    }
+    rail.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)';
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
