@@ -5362,18 +5362,18 @@ body.on-svc .om-studio { display: none; }
 :is(#page-films, #page-documentary-films) .cin-acts h3 { margin: .15rem 0 0; font: 600 1.05rem/1.22 var(--font-display); letter-spacing: -.015em; color: #FFFFFF; }
 :is(#page-films, #page-documentary-films) .cin-acts p { margin: 0; font-size: .92rem; line-height: 1.52; color: rgba(255, 255, 255, .78); }
 /* 3. Film Genres & Documentary Areas */
-:is(#page-films, #page-documentary-films) .cin-cutroom { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(2.5rem, 5vw, 4rem); }
+:is(#page-films, #page-documentary-films) .cin-cutroom { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(2.5rem, 5vw, 4rem); min-width: 0; max-width: 100%; overflow: hidden; }
 :is(#page-films, #page-documentary-films) .cin-cut-head { display: grid; gap: .65rem; margin-bottom: clamp(1.35rem, 2.6vw, 2rem); }
 :is(#page-films, #page-documentary-films) .cin-cut-head p { margin: 0; font: 400 clamp(.96rem, 1.2vw, 1.06rem)/1.6 var(--font-body); color: rgba(255, 255, 255, .76); max-width: 56ch; }
-#page-films .cin-genre-marquee { position: relative; overflow: hidden; width: 100%; padding-block: 6px 10px; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%); }
-#page-films .cin-genre-track { display: flex; width: max-content; will-change: transform; animation: cinGenreScroll 28s linear infinite; }
+#page-films .cin-genre-marquee { position: relative; overflow: hidden; width: 100%; max-width: 100%; padding-block: 6px 10px; contain: layout paint; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%); }
+#page-films .cin-genre-track { display: flex; width: max-content; will-change: transform; -webkit-animation: cinGenreScroll 28s linear infinite; animation: cinGenreScroll 28s linear infinite; }
 #page-films .cin-genre-group { display: flex; align-items: stretch; gap: 22px; padding-right: 22px; flex-shrink: 0; }
-#page-films .cin-genre-card { flex: 0 0 clamp(290px, 28vw, 400px); display: flex; flex-direction: column; background: #141416; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .75); transition: transform .3s ease, border-color .3s ease; }
+#page-films .cin-genre-card { flex: 0 0 clamp(290px, 28vw, 400px); min-width: 0; display: flex; flex-direction: column; background: #141416; border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .75); transition: transform .3s ease, border-color .3s ease; }
 #page-films .cin-genre-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .3); }
 #page-films .cin-genre-media { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #080809; }
 #page-films .cin-genre-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
 #page-films .cin-genre-card:hover .cin-genre-media img { transform: scale(1.05); }
-#page-films .cin-genre-body { flex: 1; display: flex; flex-direction: column; gap: .55rem; padding: 1.35rem 1.4rem 1.55rem; }
+#page-films .cin-genre-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .55rem; padding: 1.35rem 1.4rem 1.55rem; }
 #page-films .cin-genre-body h3 { margin: 0; font: 600 clamp(1.12rem, 1.45vw, 1.3rem)/1.2 var(--font-display); letter-spacing: -.015em; color: #FFFFFF; }
 #page-films .cin-genre-body p { margin: 0; font-size: .94rem; line-height: 1.56; color: rgba(255, 255, 255, .76); }
 @keyframes cinGenreScroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
@@ -5442,10 +5442,13 @@ body.on-svc .om-studio { display: none; }
   :is(#page-films, #page-documentary-films) .cin-hero-in .cin-btn { min-height: 44px; padding: 0 1.45rem; font-size: .74rem; }
   :is(#page-films, #page-documentary-films) .cin-acts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   :is(#page-films, #page-documentary-films) .cin-acts li:not(:last-child) .cin-frame-body::after { top: auto; right: auto; left: 50%; bottom: -45px; margin: 0 0 0 -15px; transform: rotate(90deg); }
-  #page-films .cin-genre-track { animation-duration: 22s; }
-  #page-films .cin-genre-group { gap: 16px; padding-right: 16px; }
-  #page-films .cin-genre-card { flex: 0 0 280px; }
-  #page-films .cin-genre-body { padding: 1.15rem 1.2rem 1.3rem; }
+  #page-films .cin-genre-marquee { -webkit-mask-image: none; mask-image: none; padding-block: 4px 8px; }
+  #page-films .cin-genre-track { -webkit-animation-duration: 24s; animation-duration: 24s; }
+  #page-films .cin-genre-group { gap: 14px; padding-right: 14px; }
+  #page-films .cin-genre-card { flex: 0 0 clamp(235px, 68vw, 270px); border-radius: 12px; }
+  #page-films .cin-genre-body { padding: 1rem 1.05rem 1.15rem; gap: .4rem; }
+  #page-films .cin-genre-body h3 { font-size: 1rem; line-height: 1.22; }
+  #page-films .cin-genre-body p { font-size: .86rem; line-height: 1.48; }
 }
 @media (max-width: 560px) {
   #page-documentary-films .cin-areas { grid-template-columns: minmax(0, 1fr); }
@@ -5460,7 +5463,7 @@ body.on-svc .om-studio { display: none; }
 }
 /* Every subpage follows one order: banner, what we do, process, who it is for,
    what you get, why us, questions, often booked together, closing message */
-.svc-page:not([hidden]), .svc-page .gx { display: flex; flex-direction: column; }
+.svc-page:not([hidden]), .svc-page .gx { display: flex; flex-direction: column; min-width: 0; max-width: 100%; overflow-x: clip; }
 .svc-page .svx { display: contents; }
 .svc-page :is(section, .gx-sec) { order: 20; }
 .svc-page :is(.dm-edit, .ax-light, .fl-sec, .ev2-edit, .ph4-process), .svc-page .dc-sec:has(.dc-steps), .svc-page .wsx-sec:has(.wsx-steps) { order: 40; }
@@ -12989,7 +12992,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
 
   function frame() {
     ticking = false;
-    var y = window.scrollY, vh = window.innerHeight;
+    var y = window.scrollY, vh = window.innerHeight, m = document.documentElement.scrollHeight - vh;
 
     /* parallax: each tile photo drifts against the scroll inside its frame */
     for (var k = 0; k < par.length; k++) {
