@@ -5090,19 +5090,19 @@ body.on-svc .hero.hm-hero { display: none !important; }
   .hm-hero-bg video { display: none; }
   .hm-hbtn { transition: none; }
 }
-/* Home general introduction band (sits between Hero and Services) */
-.hm-intro { background: #FFFFFF; color: #121314; padding-block: clamp(3rem, 6.5vw, 5rem); border-bottom: 1px solid rgba(0,0,0,.08); }
+/* Home general introduction band (blends dark Hero seamlessly into dark Services) */
+.hm-intro { background: linear-gradient(180deg, #0E0E10 0%, #141416 50%, #0E0E10 100%); color: #FFFFFF; padding-block: clamp(2.5rem, 5vw, 3.75rem); border-top: 1px solid rgba(255, 255, 255, .08); border-bottom: 1px solid rgba(255, 255, 255, .08); }
 .hm-intro-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
-.hm-intro-eyebrow { margin: 0 0 .85rem; font: 600 .74rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #D94612; }
-.hm-intro h2 { margin: 0; font: 700 clamp(1.75rem, 3.2vw, 2.65rem)/1.12 var(--font-display); letter-spacing: -.03em; color: #08090A; max-width: 18ch; }
-.hm-intro-copy { display: grid; gap: 1.5rem; }
-.hm-intro-copy p { margin: 0; font: 400 clamp(1.02rem, 1.35vw, 1.16rem)/1.65 var(--font-body); color: #3D4245; max-width: 58ch; }
-.hm-intro-facts { list-style: none; margin: 0; padding: 1.35rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 1.5rem; border-top: 1px solid rgba(0,0,0,.1); }
-.hm-intro-facts li { display: grid; gap: .3rem; align-content: start; }
-.hm-intro-facts strong { font: 700 1.05rem/1.2 var(--font-display); letter-spacing: -.015em; color: #0B0B0C; }
-.hm-intro-facts span { font: 400 .9rem/1.45 var(--font-body); color: #55595C; }
-@media (max-width: 860px) { .hm-intro-grid { grid-template-columns: minmax(0, 1fr); } .hm-intro h2 { max-width: none; } }
-@media (max-width: 600px) { .hm-intro-facts { grid-template-columns: minmax(0, 1fr); gap: .9rem; } }
+.hm-intro-eyebrow { margin: 0 0 .85rem; font: 600 .74rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #F2692F; }
+.hm-intro h2 { margin: 0; font: 700 clamp(1.75rem, 3.2vw, 2.55rem)/1.12 var(--font-display); letter-spacing: -.03em; color: #FFFFFF; max-width: 18ch; }
+.hm-intro h2 span { color: #F2692F; }
+.hm-intro-copy { display: grid; gap: 1.5rem; padding-left: clamp(1.25rem, 2.5vw, 2rem); border-left: 2px solid #F2692F; }
+.hm-intro-copy p { margin: 0; font: 400 clamp(.98rem, 1.25vw, 1.12rem)/1.68 var(--font-body); color: rgba(255, 255, 255, .8); max-width: 56ch; }
+@media (max-width: 860px) {
+  .hm-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .hm-intro h2 { max-width: none; }
+  .hm-intro-copy { padding-left: 1rem; }
+}
 body.on-svc .hm-intro { display: none; }
 /* Home full-studio Oeuvre overview (replaces single-service film checklist) */
 .om-studio { background: #0B0B0C; color: #FFFFFF; padding-block: clamp(3.5rem, 7vw, 5.75rem); }
@@ -6321,7 +6321,7 @@ p.eyebrow:not(.gb-more .eyebrow),
     <div class="wrap hm-intro-grid">
       <div>
         <p class="hm-intro-eyebrow">Oeuvre Media Company Ltd</p>
-        <h2 id="hm-intro-title">Stories, brands and digital experiences built under one roof.</h2>
+        <h2 id="hm-intro-title">Stories, brands and digital experiences built <span>under one roof.</span></h2>
       </div>
       <div class="hm-intro-copy">
         <p>We are an audiovisual production and creative design studio based in Entebbe, partnering with brands, NGOs and communities around the world. From documentary films and commercial shoots to brand identity, print and mobile-first websites, our team handles every stage from concept to final delivery.</p>
