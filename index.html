@@ -3521,11 +3521,10 @@ body[data-svc="digital-content"] { --strip: #0B0B0C; }
 .dr-list { margin-top: .25rem; padding: 0 1.5rem; counter-reset: dr; }
 .dr-list > li { counter-increment: dr; border-bottom: 1px solid var(--ds-line-d); }
 .drawer .dr-list > li > a, .drawer .dr-row > a { display: flex; align-items: baseline; gap: .9rem; padding: 1rem 0; font: 600 1.3rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ds-on-dark); }
-.drawer .dr-list > li > a::before, .drawer .dr-row > a::before { content: counter(dr, decimal-leading-zero); font: 500 .66rem/1 var(--font-mono); letter-spacing: .1em; color: var(--ds-teal); }
 .drawer .dr-list a:hover, .drawer a[aria-current] { color: var(--ds-teal); }
 .drawer .dr-tog { width: 44px; height: 44px; background: transparent; color: #FFFFFF; border: 1px solid var(--ds-line-d); }
 .drawer .dr-tog svg { width: 18px; height: 18px; }
-.drawer .dr-sub { padding: 0 0 .75rem 1.85rem; }
+.drawer .dr-sub { padding: 0 0 .75rem .9rem; }
 .drawer .dr-list .dr-sub a { padding: .55rem 0; border-top: 0; font: 500 1rem/1.3 var(--font-body); color: rgba(255,255,255,.7); }
 .drawer .dr-list .dr-sub a:hover { color: #FFFFFF; }
 .dr-foot { display: grid; gap: 1.1rem; padding: 2rem 1.5rem 0; }
@@ -6231,7 +6230,6 @@ p.eyebrow:not(.gb-more .eyebrow),
           <a class="btn" href="#contact" data-brief="">Start a project</a>
           <a class="btn ghost" href="https://wa.me/256760215006" target="_blank" rel="noopener">WhatsApp</a>
         </div>
-        <p class="dr-mail"><a href="mailto:support@oeuvremedia.org">support@oeuvremedia.org</a></p>
         <!-- Social buttons: links come from Site settings in Sanity. Any link that is only a platform's home page is hidden. -->
         <div class="dr-soc">
           <a href="https://www.facebook.com/share/19fzWG2XWz/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
