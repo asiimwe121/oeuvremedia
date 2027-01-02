@@ -5392,24 +5392,26 @@ body.on-svc .om-studio { display: none; }
 #page-documentary-films .cin-areas li { display: flex; align-items: center; padding: 1.02rem 0; border-bottom: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .92); font: 500 clamp(.94rem, 1.15vw, 1.04rem)/1.35 var(--font-body); transition: color .2s ease, border-color .2s ease; }
 #page-documentary-films .cin-areas li:nth-child(-n+2) { border-top: 1px solid rgba(255, 255, 255, .14); }
 #page-documentary-films .cin-areas li:hover { color: #FFFFFF; border-bottom-color: rgba(255, 255, 255, .36); }
-/* 4. Short vs Feature Formats */
+/* 4. Short vs Feature Formats — Editorial Cinema Showcase Cards */
 :is(#page-films, #page-documentary-films) .cin-dossier { background: #F6F6F6; color: #121314; padding-block: clamp(2.75rem, 5.5vw, 4.5rem); }
-:is(#page-films, #page-documentary-films) .cin-dos-grid { display: grid; gap: clamp(1.1rem, 2.5vw, 1.75rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-:is(#page-films, #page-documentary-films) .cin-sheet { display: flex; flex-direction: column; padding: clamp(1.65rem, 3.2vw, 2.35rem); border: 1px solid rgba(11, 11, 12, .1); border-radius: 1.4rem; background: #FFFFFF; color: #121314; box-shadow: 0 16px 36px -26px rgba(11, 11, 12, .28); }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat { background: #0B0B0C; border-color: rgba(242, 105, 47, .2); color: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(5, 26, 24, .58); }
-:is(#page-films, #page-documentary-films) .cin-sheet-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,.09); }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat .cin-sheet-top { border-bottom-color: rgba(255,255,255,.14); }
-:is(#page-films, #page-documentary-films) .cin-sheet-k { font: 600 .72rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--cin-teal); }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat .cin-sheet-k { color: var(--cin-cyan); }
-:is(#page-films, #page-documentary-films) .cin-sheet-badge { padding: .38rem .85rem; border-radius: 999px; background: #FFF1EB; color: #0B0B0C; font: 600 .68rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat .cin-sheet-badge { background: var(--cin-cyan); color: #0B0B0C; }
-:is(#page-films, #page-documentary-films) .cin-sheet h3 { margin: 0 0 1.25rem; font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.12 var(--font-display); color: inherit; }
-:is(#page-films, #page-documentary-films) .cin-sheet > p { margin: 0 0 1.25rem; font-size: .98rem; line-height: 1.55; color: #4A5256; }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat > p { color: rgba(255,255,255,.78); }
-:is(#page-films, #page-documentary-films) .cin-sheet ul { list-style: none; margin: 0 0 1.85rem; padding: 0; border-top: 1px solid rgba(0, 0, 0, .08); display: grid; gap: 0; flex: 1; }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat ul { border-top-color: rgba(255, 255, 255, .12); }
-:is(#page-films, #page-documentary-films) .cin-sheet li { padding: .68rem 0; border-bottom: 1px solid rgba(0, 0, 0, .08); font-size: .96rem; line-height: 1.48; }
-:is(#page-films, #page-documentary-films) .cin-sheet-feat li { border-bottom-color: rgba(255, 255, 255, .12); }
+:is(#page-films, #page-documentary-films) .cin-dos-grid { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+:is(#page-films, #page-documentary-films) .cin-sheet { display: flex; flex-direction: column; padding: 0; border: 1px solid rgba(11, 11, 12, .11); border-radius: 0; background: #FFFFFF; color: #121314; overflow: hidden; box-shadow: 0 2px 6px rgba(11, 11, 12, .06), 0 22px 44px -22px rgba(11, 11, 12, .26); transition: transform .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease; }
+:is(#page-films, #page-documentary-films) .cin-sheet:hover { transform: translateY(-5px); box-shadow: 0 8px 18px rgba(11, 11, 12, .1), 0 30px 56px -22px rgba(11, 11, 12, .34); }
+:is(#page-films, #page-documentary-films) .cin-sheet-media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #0B0B0C; }
+:is(#page-films, #page-documentary-films) .cin-sheet-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+:is(#page-films, #page-documentary-films) .cin-sheet:hover .cin-sheet-media img { transform: scale(1.05); }
+:is(#page-films, #page-documentary-films) .cin-sheet-media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 8, 9, .06) 0%, rgba(8, 8, 9, .04) 40%, rgba(8, 8, 9, .62) 72%, rgba(8, 8, 9, .9) 100%); }
+:is(#page-films, #page-documentary-films) .cin-sheet-media h3 { position: absolute; left: clamp(1.35rem, 2.6vw, 1.9rem); right: clamp(1.35rem, 2.6vw, 1.9rem); bottom: clamp(1.15rem, 2.2vw, 1.55rem); z-index: 2; margin: 0; padding-left: .85rem; border-left: 3px solid #F2692F; font: 700 clamp(1.45rem, 2.3vw, 1.95rem)/1.1 var(--font-display); letter-spacing: -.025em; color: #FFFFFF; }
+:is(#page-films, #page-documentary-films) .cin-sheet-body { flex: 1; display: flex; flex-direction: column; gap: 1.35rem; padding: clamp(1.4rem, 2.8vw, 1.95rem); }
+:is(#page-films, #page-documentary-films) .cin-sheet-lead { margin: 0; font-size: .98rem; line-height: 1.58; color: #45484C; }
+:is(#page-films, #page-documentary-films) .cin-sheet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1.35rem; flex: 1; align-content: start; }
+:is(#page-films, #page-documentary-films) .cin-sheet li { padding: .68rem 0 0; border-top: 1px solid rgba(11, 11, 12, .11); font-size: .92rem; line-height: 1.45; color: #1E2022; }
+:is(#page-films, #page-documentary-films) .cin-sheet-act { margin-top: .25rem; display: flex; }
+:is(#page-films, #page-documentary-films) .cin-sheet .cin-btn { min-height: 44px; padding: 0 1.55rem; border-radius: 0; background: #0B0B0C; border-color: #0B0B0C; color: #FFFFFF; font-size: .73rem; letter-spacing: .15em; }
+:is(#page-films, #page-documentary-films) .cin-sheet .cin-btn:hover { background: #F2692F; border-color: #F2692F; color: #FFFFFF; }
+@media (max-width: 560px) {
+  :is(#page-films, #page-documentary-films) .cin-sheet ul { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+}
 /* 5. Why Work With Us */
 :is(#page-films, #page-documentary-films) .cin-collab { background: var(--cin-ink); color: #FFFFFF; padding-block: clamp(2.75rem, 5.5vw, 4.5rem); border-top: 1px solid rgba(255, 255, 255, .12); }
 :is(#page-films, #page-documentary-films) .cin-collab-grid { display: grid; gap: 2.25rem; align-items: center; }
@@ -7083,26 +7085,42 @@ p.eyebrow:not(.gb-more .eyebrow),
       <h2 class="cin-h2">Types of Documentaries</h2>
       <div class="cin-dos-grid">
         <article class="cin-sheet">
-          <h3>Short Documentary</h3>
-          <ul>
-            <li>5–30 min finished film</li>
-            <li>15–45 sec trailer</li>
-            <li>100 selected stills</li>
-            <li>Designed film poster</li>
-            <li>Subtitles &amp; online versions</li>
-          </ul>
-          <button type="button" class="cin-btn cin-darkbtn" data-brief="Films and documentaries">Start a short documentary</button>
+          <figure class="cin-sheet-media">
+            <img src="images/work-doc-meeting.jpg" alt="Community storytelling circle gathered outdoors under shade trees" loading="lazy" decoding="async">
+            <h3>Short Documentary</h3>
+          </figure>
+          <div class="cin-sheet-body">
+            <p class="cin-sheet-lead">Focused, human-centred stories shaped for donor reports, campaigns, and screenings.</p>
+            <ul>
+              <li>5–30 min finished film</li>
+              <li>15–45 sec trailer</li>
+              <li>100 selected stills</li>
+              <li>Designed film poster</li>
+              <li>Subtitles &amp; online versions</li>
+            </ul>
+            <div class="cin-sheet-act">
+              <button type="button" class="cin-btn" data-brief="Films and documentaries">Start a short documentary</button>
+            </div>
+          </div>
         </article>
-        <article class="cin-sheet cin-sheet-feat">
-          <h3>Feature Documentary</h3>
-          <ul>
-            <li>45–90 min finished feature</li>
-            <li>15–90 sec trailer</li>
-            <li>100+ selected stills</li>
-            <li>2 designed film posters</li>
-            <li>BTS compiled film (10–30 mins)</li>
-          </ul>
-          <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Start a feature documentary</button>
+        <article class="cin-sheet">
+          <figure class="cin-sheet-media">
+            <img src="images/work-doc-crew.jpg" alt="Oeuvre Media documentary crew filming real stories on location" loading="lazy" decoding="async">
+            <h3>Feature Documentary</h3>
+          </figure>
+          <div class="cin-sheet-body">
+            <p class="cin-sheet-lead">In-depth documentary cinema following people and journeys over a full narrative arc.</p>
+            <ul>
+              <li>45–90 min finished feature</li>
+              <li>15–90 sec trailer</li>
+              <li>100+ selected stills</li>
+              <li>2 designed film posters</li>
+              <li>BTS compiled film (10–30 mins)</li>
+            </ul>
+            <div class="cin-sheet-act">
+              <button type="button" class="cin-btn" data-brief="Films and documentaries">Start a feature documentary</button>
+            </div>
+          </div>
         </article>
       </div>
     </div>
@@ -7246,26 +7264,42 @@ p.eyebrow:not(.gb-more .eyebrow),
       <h2 class="cin-h2">Types of Films</h2>
       <div class="cin-dos-grid">
         <article class="cin-sheet">
-          <h3>Short Film</h3>
-          <ul>
-            <li>0–30 min finished film (sound &amp; colour)</li>
-            <li>15–45 sec trailer</li>
-            <li>30 branded set stills</li>
-            <li>Designed film poster</li>
-            <li>Script, casting, locations &amp; crew</li>
-          </ul>
-          <button type="button" class="cin-btn cin-darkbtn" data-brief="Films and documentaries">Start a short film</button>
+          <figure class="cin-sheet-media">
+            <img src="images/work-film-sunset.jpg" alt="Oeuvre Media camera and boom sound crew filming on location at golden hour" loading="lazy" decoding="async">
+            <h3>Short Film</h3>
+          </figure>
+          <div class="cin-sheet-body">
+            <p class="cin-sheet-lead">Tight, festival-ready narrative films crafted with full cinema lighting, sound, and grade.</p>
+            <ul>
+              <li>0–30 min finished film (sound &amp; colour)</li>
+              <li>15–45 sec trailer</li>
+              <li>30 branded set stills</li>
+              <li>Designed film poster</li>
+              <li>Script, casting, locations &amp; crew</li>
+            </ul>
+            <div class="cin-sheet-act">
+              <button type="button" class="cin-btn" data-brief="Films and documentaries">Start a short film</button>
+            </div>
+          </div>
         </article>
-        <article class="cin-sheet cin-sheet-feat">
-          <h3>Feature Film</h3>
-          <ul>
-            <li>45–90 min finished feature film</li>
-            <li>15–90 sec trailer &amp; 10–30 min BTS video</li>
-            <li>30+ branded stills &amp; 2 film posters</li>
-            <li>5 character posters &amp; 6 cast/crew interviews</li>
-            <li>3-month social media release campaign</li>
-          </ul>
-          <button type="button" class="cin-btn cin-primary" data-brief="Films and documentaries">Start a feature film</button>
+        <article class="cin-sheet">
+          <figure class="cin-sheet-media">
+            <img src="images/work-film-bts-6.jpg" alt="Full night film production set with cinema dolly, overhead lighting and cast" loading="lazy" decoding="async">
+            <h3>Feature Film</h3>
+          </figure>
+          <div class="cin-sheet-body">
+            <p class="cin-sheet-lead">Full-length motion pictures built for theatrical screenings, streaming, and release campaigns.</p>
+            <ul>
+              <li>45–90 min finished feature film</li>
+              <li>15–90 sec trailer &amp; 10–30 min BTS video</li>
+              <li>30+ branded stills &amp; 2 film posters</li>
+              <li>5 character posters &amp; 6 cast/crew interviews</li>
+              <li>3-month social media release campaign</li>
+            </ul>
+            <div class="cin-sheet-act">
+              <button type="button" class="cin-btn" data-brief="Films and documentaries">Start a feature film</button>
+            </div>
+          </div>
         </article>
       </div>
     </div>
